@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi" data-register="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orderbook — Sổ lệnh</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+  .ob text { font-family: var(--font-mono, monospace); font-size: 13px; fill: currentColor; }
+  .ob .lbl { font-size: 12px; opacity: .75; }
+  .ob .ask { fill: #c0504d; opacity: .85; }
+  .ob .bid { fill: #3a8a5f; opacity: .85; }
+  .ob .eat { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 5 4; }
+  .ob .mid { stroke: currentColor; stroke-width: 1; opacity: .5; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  table.t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  table.t td, table.t th { padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; }
+  table.t td.n, table.t th.n { text-align: right; }
+  details { margin: 8px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 6px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .tag { font-size: 12px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; margin-right: 6px; }
+  .note { font-size: 14px; opacity: .8; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Orderbook: giá chỉ đi được tới chỗ có người chờ đối ứng</h1>
+  <p><strong>Một câu:</strong> Orderbook là danh sách mọi lệnh mua và bán đang <em>chờ</em> ở từng mức giá; giá di chuyển khi lệnh vào ngay (lệnh thị trường) ăn hết hàng đang chờ ở một mức.</p>
+  <p class="note">Sau trang này anh sẽ: (1) đọc được một orderbook, (2) tính được trượt giá khi vào lệnh lớn, (3) biết vì sao orderbook XAUUSD trên sàn CFD khác orderbook thật của vàng.</p>
+</header>
+
+<section>
+  <h2>Hình 1. Sổ lệnh là hai hàng người chờ, mặt đối mặt</h2>
+  <figure>
+    <svg class="ob" viewBox="0 0 640 300" role="img" aria-label="Orderbook với bên bán phía trên và bên mua phía dưới">
+      <text x="20" y="22" class="lbl">GIÁ (giả định)</text>
+      <text x="360" y="22" class="lbl">KHỐI LƯỢNG ĐANG CHỜ (lot)</text>
+      <text x="20" y="50">2650.60</text><rect class="ask" x="130" y="38" width="200" height="18"/><text x="340" y="52">10</text>
+      <text x="20" y="76">2650.40</text><rect class="ask" x="130" y="64" width="60" height="18"/><text x="200" y="78">3</text>
+      <text x="20" y="102">2650.30</text><rect class="ask" x="130" y="90" width="100" height="18"/><text x="240" y="104">5  ← ASK tốt nhất (giá bán thấp nhất)</text>
+      <line class="mid" x1="20" y1="122" x2="620" y2="122"/>
+      <text x="20" y="142" class="lbl">SPREAD = 2650.30 − 2650.10 = 0.20</text>
+      <line class="mid" x1="20" y1="152" x2="620" y2="152"/>
+      <text x="20" y="176">2650.10</text><rect class="bid" x="130" y="164" width="80" height="18"/><text x="220" y="178">4  ← BID tốt nhất (giá mua cao nhất)</text>
+      <text x="20" y="202">2650.00</text><rect class="bid" x="130" y="190" width="160" height="18"/><text x="300" y="204">8</text>
+      <text x="20" y="228">2649.80</text><rect class="bid" x="130" y="216" width="240" height="18"/><text x="380" y="230">12</text>
+      <text x="420" y="70" class="lbl">▲ Bên BÁN (ask)</text>
+      <text x="420" y="88" class="lbl">người muốn bán, chờ giá lên</text>
+      <text x="420" y="200" class="lbl">▼ Bên MUA (bid)</text>
+      <text x="420" y="218" class="lbl">người muốn mua, chờ giá xuống</text>
+      <text x="20" y="280" class="lbl">Thanh dài = nhiều lệnh chờ = khó xuyên qua. Số liệu minh họa, không phải giá thật.</text>
+    </svg>
+    <figcaption>Fig. 1 — Lệnh chờ (limit) xếp theo giá. Khoảng trống giữa bán rẻ nhất và mua đắt nhất là spread.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Giải thích theo 3 bậc</h2>
+  <p><span class="tag">Bậc 1</span> Có người chờ mua, có người chờ bán. Ai vội thì phải chấp nhận giá của người đang chờ.</p>
+  <p><span class="tag">Bậc 2</span> Có hai kiểu lệnh. <strong>Lệnh chờ (limit order)</strong> nói "tôi chỉ mua/bán ở giá này" và nằm trong sổ. <strong>Lệnh thị trường (market order)</strong> nói "khớp ngay, giá nào cũng được" và ăn vào lệnh chờ của phía bên kia, từ giá tốt nhất trở đi. Mức giá nằm trong sổ lâu mà không ai ăn hết thì giá chưa qua được. Khi một mức bị ăn hết, giá nhảy sang mức kế tiếp. <strong>Đó là cách giá di chuyển.</strong></p>
+  <p><span class="tag">Bậc 3</span> Lượng lệnh chờ ở mỗi mức gọi là <strong>độ sâu (depth)</strong>. Sổ mỏng → một lệnh thị trường nhỏ cũng đẩy giá xa (trượt giá lớn). Sổ dày → giá khó đi. Nhưng lệnh chờ là <em>ý định</em>, có thể rút bất cứ lúc nào; lệnh <em>đã khớp</em> mới là tiền thật. Vì vậy dân chuyên đọc cả sổ lệnh (ý định) lẫn dòng lệnh đã khớp (order flow / footprint).</p>
+
+  <h3>So sánh đời thường</h3>
+  <p>Giống chợ đầu mối: một dãy người bán treo bảng giá, một dãy người mua giơ giá. Người mua vội phải mua của người bán rẻ nhất; hết hàng ở sạp đó thì sang sạp đắt hơn. <strong>Khác ở chỗ:</strong> ở chợ, hàng trên sạp là thật; trong orderbook, người treo giá có thể rút bảng trong một phần nghìn giây.</p>
+</section>
+
+<section>
+  <h2>Hình 2. Một lệnh mua lớn "ăn" qua ba mức giá</h2>
+  <div class="grid2">
+    <figure>
+      <svg class="ob" viewBox="0 0 300 170" role="img" aria-label="Trước khi khớp">
+        <text x="10" y="18" class="lbl">TRƯỚC: lệnh MUA thị trường 12 lot</text>
+        <text x="10" y="50">2650.60</text><rect class="ask" x="90" y="38" width="150" height="16"/><text x="245" y="51">10</text>
+        <text x="10" y="76">2650.40</text><rect class="ask" x="90" y="64" width="45" height="16"/><text x="140" y="77">3</text>
+        <text x="10" y="102">2650.30</text><rect class="ask" x="90" y="90" width="75" height="16"/><text x="170" y="103">5</text>
+        <rect class="eat" x="85" y="34" width="210" height="76"/>
+        <text x="10" y="140" class="lbl">Khung nét đứt = phần sẽ bị ăn</text>
+      </svg>
+      <figcaption>Fig. 2a — Cần 12 lot, mức tốt nhất chỉ có 5.</figcaption>
+    </figure>
+    <figure>
+      <svg class="ob" viewBox="0 0 300 170" role="img" aria-label="Sau khi khớp">
+        <text x="10" y="18" class="lbl">SAU: ask tốt nhất mới = 2650.60</text>
+        <text x="10" y="50">2650.60</text><rect class="ask" x="90" y="38" width="90" height="16"/><text x="185" y="51">6 còn lại</text>
+        <text x="10" y="76">2650.40</text><text x="90" y="77" class="lbl">hết</text>
+        <text x="10" y="102">2650.30</text><text x="90" y="103" class="lbl">hết</text>
+        <text x="10" y="140" class="lbl">Giá "nhảy" 0.30 chỉ vì 1 lệnh</text>
+      </svg>
+      <figcaption>Fig. 2b — Hai mức bị ăn sạch, giá ask nhảy lên.</figcaption>
+    </figure>
+  </div>
+
+  <table class="t">
+    <tr><th>Khớp ở giá</th><th class="n">Lot</th><th class="n">Tính</th></tr>
+    <tr><td>2650.30</td><td class="n">5</td><td class="n">5 × 0.30 = 1.50</td></tr>
+    <tr><td>2650.40</td><td class="n">3</td><td class="n">3 × 0.40 = 1.20</td></tr>
+    <tr><td>2650.60</td><td class="n">4</td><td class="n">4 × 0.60 = 2.40</td></tr>
+    <tr><td><strong>Giá khớp trung bình</strong></td><td class="n">12</td><td class="n">2650 + 5.10 ÷ 12 = <strong>2650.425</strong></td></tr>
+  </table>
+  <p>Trượt giá so với ask tốt nhất: 2650.425 − 2650.30 = 0.125 USD/oz. Với 1 lot vàng = 100 oz: 0.125 × 100 × 12 = <strong>150 USD</strong> mất ngay khi vào lệnh. <span class="note">(Quy ước 1 lot = 100 oz phổ biến ở broker CFD; kiểm tra lại với broker của anh.)</span></p>
+</section>
+
+<section>
+  <h2>Hình 3. XAUUSD trên sàn CFD không có một sổ lệnh chung</h2>
+  <figure>
+    <svg class="ob" viewBox="0 0 640 200" role="img" aria-label="So sánh vàng giao ngay OTC và hợp đồng tương lai COMEX">
+      <text x="20" y="22" class="lbl">VÀNG GIAO NGAY / XAUUSD (OTC)</text>
+      <rect x="20" y="34" width="120" height="30" fill="none" stroke="currentColor"/><text x="30" y="54">Ngân hàng A</text>
+      <rect x="20" y="74" width="120" height="30" fill="none" stroke="currentColor"/><text x="30" y="94">Ngân hàng B</text>
+      <rect x="20" y="114" width="120" height="30" fill="none" stroke="currentColor"/><text x="30" y="134">Broker của anh</text>
+      <text x="150" y="94" class="lbl">mua bán trực tiếp từng cặp,</text>
+      <text x="150" y="110" class="lbl">không ai thấy toàn bộ sổ</text>
+      <line class="mid" x1="320" y1="20" x2="320" y2="180"/>
+      <text x="340" y="22" class="lbl">VÀNG TƯƠNG LAI COMEX (mã GC, sàn CME)</text>
+      <rect x="380" y="70" width="200" height="40" fill="none" stroke="currentColor" stroke-width="2"/><text x="400" y="95">1 sổ lệnh trung tâm</text>
+      <text x="340" y="140" class="lbl">mọi lệnh đi qua một hệ thống →</text>
+      <text x="340" y="156" class="lbl">độ sâu (DOM) phản ánh cả thị trường</text>
+    </svg>
+    <figcaption>Fig. 3 — Muốn đọc orderbook "thật" của vàng, nhìn sổ lệnh COMEX GC, không phải DOM của broker CFD.</figcaption>
+  </figure>
+  <p class="note"><strong>Sự thật:</strong> vàng giao ngay giao dịch OTC song phương; COMEX là sổ lệnh tập trung (Hội đồng Vàng Thế giới, CME). <strong>Suy luận:</strong> DOM mà broker CFD hiển thị chỉ là lệnh của nhà cung cấp thanh khoản họ kết nối, nên không đại diện cho toàn thị trường.</p>
+</section>
+
+<section>
+  <h2>Lầm tưởng và sự thật</h2>
+  <table class="t">
+    <tr><th>Lầm tưởng</th><th>Sự thật (theo cơ chế)</th></tr>
+    <tr><td>Thấy tường lệnh mua lớn → giá chắc chắn bật lên.</td><td>Lệnh chờ rút được bất cứ lúc nào. Tường có thể là mồi (spoofing — hành vi bị cấm ở thị trường có quản lý). Chỉ tin khi lệnh <em>đã khớp</em> vào đó mà giá vẫn giữ.</td></tr>
+    <tr><td>Giá đi lên vì "nhiều người mua hơn người bán".</td><td>Mỗi giao dịch luôn có đúng 1 mua và 1 bán. Giá lên vì bên <em>vội</em> (lệnh thị trường) là bên mua, ăn hết lệnh chờ bán.</td></tr>
+    <tr><td>Orderbook trên app broker XAUUSD là sổ lệnh của cả thị trường vàng.</td><td>Vàng giao ngay không có sổ chung. Sổ tập trung thật là COMEX GC futures.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Áp dụng ngay</h2>
+  <ol>
+    <li>Trước tin mạnh (NFP, CPI), sổ lệnh mỏng đi, spread giãn → vào lệnh thị trường dễ trượt giá. Cân nhắc giảm khối lượng hoặc đứng ngoài.</li>
+    <li>Vào lệnh lớn: chia nhỏ hoặc dùng lệnh chờ để không tự đẩy giá chống lại mình.</li>
+    <li>Muốn xem độ sâu thật của vàng: mở DOM của GC (COMEX) trên nền tảng có dữ liệu CME, đối chiếu với các vùng giá anh đang theo dõi.</li>
+    <li>Coi tường lệnh là <em>gợi ý</em>; xác nhận bằng dữ liệu đã khớp (footprint, volume tại giá).</li>
+    <li>Ghi nhật ký: mỗi lần thấy tường lệnh lớn, ghi lại nó bị rút hay bị ăn → sau 20 lần anh có thống kê của riêng mình.</li>
+  </ol>
+  <p class="note"><strong>Lưu ý:</strong> Nội dung mang tính giáo dục, không phải khuyến nghị đầu tư. Giao dịch vàng và CFD có rủi ro mất vốn.</p>
+</section>
+
+<section>
+  <h2>Tự kiểm tra</h2>
+  <details><summary>1. Lệnh nào nằm trong orderbook: lệnh chờ hay lệnh thị trường?</summary><p>Lệnh chờ (limit). Lệnh thị trường khớp ngay nên không nằm lại trong sổ.</p></details>
+  <details><summary>2. Ask tốt nhất 2650.30 có 5 lot. Anh mua thị trường 3 lot. Giá ask có đổi không?</summary><p>Không. Mức 2650.30 còn 2 lot, ask tốt nhất vẫn là 2650.30.</p></details>
+  <details><summary>3. Vì sao sổ mỏng làm trượt giá lớn?</summary><p>Mỗi mức có ít lot, lệnh thị trường phải ăn qua nhiều mức giá xa hơn để đủ khối lượng.</p></details>
+  <details><summary>4. Tường lệnh bán 500 lot biến mất ngay khi giá chạm. Khả năng là gì?</summary><p>Lệnh bị rút, không bị khớp. Có thể là thao túng (spoofing) hoặc người đặt đổi ý. Nó không phải kháng cự thật.</p></details>
+  <details><summary>5. Muốn xem sổ lệnh tập trung của vàng, xem ở đâu?</summary><p>Hợp đồng tương lai vàng COMEX (mã GC) trên sàn CME.</p></details>
+</section>
+
+<section>
+  <h2>Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://www.optiver.com/insights/explainers/orders-and-the-order-book/">Optiver — Orders and the order book</a></li>
+    <li><a href="https://www.coinbase.com/learn/advanced-trading/what-is-an-order-book">Coinbase Learn — What is an order book?</a></li>
+    <li><a href="https://www.theblock.co/learn/markets/what-is-order-book-depth-and-why-does-it-matter-251471">The Block — Order book depth</a></li>
+    <li><a href="https://www.gold.org/what-we-do/gold-market-structure/gold-trading-exchange-vs-otc">World Gold Council — Exchange vs OTC</a></li>
+    <li><a href="https://www.gold.org/gold-market-structure/gold-trading-wholesale-market">World Gold Council — Wholesale gold market</a></li>
+  </ul>
+  <p class="note">Số liệu giá trong các hình là giả định để minh họa. Không chèn ảnh chụp thật vì chưa tìm được ảnh có bản quyền rõ ràng.</p>
+</section>
+
+</main>
+</body>
+</html>
