@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi" data-register="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity với gói Ultra</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+  .d text { font-size: 14px; fill: currentColor; }
+  .d .s { font-size: 12px; opacity: .75; }
+  .d .box { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .d .key { fill: none; stroke: #2f6fb0; stroke-width: 2.5; }
+  .d .g { fill: #2f6fb0; opacity: .85; }
+  .d .c { fill: #c4703a; opacity: .85; }
+  .d .empty { fill: currentColor; opacity: .12; }
+  .d .arr { stroke: currentColor; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t td, table.t th { padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; }
+  details { margin: 8px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 6px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .tag { font-size: 12px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; margin-right: 6px; }
+  .note { font-size: 14px; opacity: .8; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Gói Google AI Ultra mở được Antigravity, và trong đó có cả Claude</h1>
+  <p><strong>Một câu:</strong> Antigravity là phần mềm để AI tự làm việc (viết code, chạy thử, sửa lỗi); gói Ultra của anh cho dùng nó với cả Gemini lẫn Claude Sonnet/Opus 5.5, mỗi bên một hạn mức riêng.</p>
+  <p class="note">Sau trang này anh sẽ: (1) hiểu Antigravity là gì, (2) biết tiền của anh mua được những gì, (3) biết khi nào dùng Antigravity, khi nào dùng Claude Code.</p>
+</header>
+
+<section>
+  <h2>Hình 1. Anh trả 1 gói, mở được 1 xưởng, chọn được nhiều thợ</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 680 250" role="img" aria-label="Gói Ultra dẫn vào Antigravity, trong đó chọn model Gemini hoặc Claude">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <rect class="box" x="10" y="95" width="140" height="56" rx="6"/><text x="22" y="118">Gói Google</text><text x="22" y="138">AI Ultra (anh có)</text>
+      <path class="arr" d="M150,123 L215,123"/><text x="158" y="112" class="s">mở khóa</text>
+      <rect class="key" x="220" y="70" width="180" height="106" rx="6"/><text x="236" y="98">Google Antigravity</text><text x="236" y="120" class="s">phần mềm cho AI tự làm:</text><text x="236" y="138" class="s">lên kế hoạch → viết →</text><text x="236" y="156" class="s">chạy thử → sửa</text>
+      <path class="arr" d="M400,100 L470,55"/><path class="arr" d="M400,123 L470,123"/><path class="arr" d="M400,146 L470,195"/>
+      <text x="410" y="70" class="s">chọn thợ</text>
+      <rect class="box" x="475" y="30" width="190" height="44" rx="6"/><rect class="g" x="475" y="30" width="8" height="44"/><text x="492" y="57">Gemini (của Google)</text>
+      <rect class="box" x="475" y="101" width="190" height="44" rx="6"/><rect class="c" x="475" y="101" width="8" height="44"/><text x="492" y="128">Claude Sonnet 5.5</text>
+      <rect class="box" x="475" y="173" width="190" height="44" rx="6"/><rect class="c" x="475" y="173" width="8" height="44"/><text x="492" y="200">Claude Opus 5.5</text>
+      <text x="10" y="240" class="s">Không cần tài khoản Anthropic hay khóa API riêng: Google trả tiền Claude thay anh, tính vào gói Ultra.</text>
+    </svg>
+    <figcaption>Fig. 1 — Ultra → Antigravity → anh chọn model trong menu. Màu xanh = Gemini, màu cam = Claude.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Hình 2. Hai ví hạn mức riêng: hết ví này vẫn còn ví kia</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 680 210" role="img" aria-label="Hai thanh hạn mức riêng cho Gemini và Claude">
+      <text x="10" y="30">Ví Gemini</text><text x="10" y="48" class="s">nạp lại mỗi 5 giờ + giới hạn tuần</text>
+      <rect class="empty" x="240" y="18" width="420" height="30" rx="4"/><rect class="g" x="240" y="18" width="320" height="30" rx="4"/>
+      <text x="570" y="38" class="s">rộng rãi</text>
+      <text x="10" y="110">Ví Claude / GPT</text><text x="10" y="128" class="s">nạp lại mỗi 5 giờ + giới hạn tuần</text>
+      <rect class="empty" x="240" y="98" width="420" height="30" rx="4"/><rect class="c" x="240" y="98" width="110" height="30" rx="4"/>
+      <text x="360" y="118" class="s">? — Google không công bố con số</text>
+      <text x="10" y="180" class="s">Độ dài thanh là minh họa tương đối theo phản ánh người dùng, KHÔNG phải số chính thức.</text>
+      <text x="10" y="198" class="s">Xem số thật: Antigravity → Settings → Usage (2 thanh % còn lại).</text>
+    </svg>
+    <figcaption>Fig. 2 — Gemini và Claude bị trừ ở hai ví khác nhau. Claude trong Antigravity được báo là hết nhanh.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Giải thích theo 3 bậc</h2>
+  <p><span class="tag">Bậc 1</span> Antigravity là cái xưởng. Gói Ultra là vé vào xưởng. Trong xưởng anh chọn thợ Gemini hoặc thợ Claude.</p>
+  <p><span class="tag">Bậc 2</span> Bình thường anh hỏi AI, AI trả lời chữ. Trong Antigravity, anh <em>giao việc</em>: "làm cho tôi trang web điểm tin vàng". AI tự lập kế hoạch, tự viết file, tự mở trình duyệt chạy thử, thấy lỗi tự sửa. Loại AI làm việc thay người như vậy gọi là <strong>agent</strong>. Claude Code mà anh đang dùng ở đây cũng là một agent, của Anthropic.</p>
+  <p><span class="tag">Bậc 3</span> Mỗi model tốn "xăng" khác nhau. Google gom Gemini vào một ví, Claude và GPT vào ví thứ hai, mỗi ví tính theo 5 giờ và theo tuần, giống cách Claude Max tính. Claude trong Antigravity là Google <em>mua lại</em> từ Anthropic, nên Google cho ít hơn Gemini là hợp lý về chi phí (<em>suy luận của tôi</em>).</p>
+  <h3>So sánh đời thường</h3>
+  <p>Giống thẻ hội viên phòng gym có thêm vài buổi PT (huấn luyện viên riêng) thuê từ phòng gym khác. Máy tập của nhà (Gemini) dùng thoải mái. Buổi PT thuê ngoài (Claude) có hạn. <strong>Khác ở chỗ:</strong> phòng gym ghi rõ số buổi PT, còn Google không ghi rõ hạn mức Claude.</p>
+</section>
+
+<section>
+  <h2>Hình 3. Antigravity và Claude Code: hai xưởng, hai hóa đơn</h2>
+  <div class="grid2">
+    <figure>
+      <svg class="d" viewBox="0 0 300 190" role="img" aria-label="Antigravity">
+        <rect class="key" x="10" y="10" width="280" height="170" rx="6"/>
+        <text x="24" y="36">Google Antigravity</text>
+        <text x="24" y="62" class="s">Trả bằng: gói Google AI Ultra</text>
+        <text x="24" y="84" class="s">Thợ mạnh nhất: Gemini (dùng nhiều)</text>
+        <text x="24" y="106" class="s">Claude: có, nhưng hạn mức ít</text>
+        <text x="24" y="128" class="s">Hợp: việc giao cho Gemini,</text>
+        <text x="24" y="146" class="s">dự phòng khi Claude Max hết lượt</text>
+      </svg>
+      <figcaption>Fig. 3a — Dùng Gemini là chính.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 300 190" role="img" aria-label="Claude Code">
+        <rect class="box" x="10" y="10" width="280" height="170" rx="6"/>
+        <text x="24" y="36">Claude Code (đang dùng)</text>
+        <text x="24" y="62" class="s">Trả bằng: gói Claude Max</text>
+        <text x="24" y="84" class="s">Thợ: Claude, hạn mức rõ ràng</text>
+        <text x="24" y="106" class="s">Đã có skill riêng của anh:</text>
+        <text x="24" y="124" class="s">điểm tin, nhận định vàng, hoc-sau…</text>
+        <text x="24" y="146" class="s">Hợp: việc nặng, việc cần Claude</text>
+      </svg>
+      <figcaption>Fig. 3b — Việc chính vẫn ở đây.</figcaption>
+    </figure>
+  </div>
+  <p>Hai bên <strong>không trừ hạn mức của nhau</strong>. Dùng Claude trong Antigravity không làm hao Claude Max, và ngược lại.</p>
+</section>
+
+<section>
+  <h2>Lầm tưởng và sự thật</h2>
+  <table class="t">
+    <tr><th>Lầm tưởng</th><th>Sự thật</th></tr>
+    <tr><td>Muốn dùng Claude trong Antigravity phải có tài khoản hoặc khóa API Anthropic.</td><td>Không cần. Google đã gộp Claude vào gói Ultra.</td></tr>
+    <tr><td>Ultra là gói cao nhất nên Claude dùng thoải mái.</td><td>Claude có ví riêng, Google không công bố hạn mức. Có người dùng phản ánh một phiên đã ngốn khoảng 60% (ý kiến cá nhân, chưa kiểm chứng).</td></tr>
+    <tr><td>Có Ultra rồi thì bỏ Claude Max được.</td><td>Chưa nên. Các skill của anh nằm bên Claude Code, và hạn mức Claude ở Max rõ ràng hơn. Thử dùng thực tế 1–2 tuần rồi mới quyết.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Áp dụng ngay</h2>
+  <ol>
+    <li>Mở Antigravity, đăng nhập bằng tài khoản Google đang có Ultra.</li>
+    <li>Vào Settings → Usage, chụp lại 2 thanh hạn mức lúc bắt đầu.</li>
+    <li>Giao một việc nhỏ cho <strong>Gemini</strong> (ví dụ: làm trang HTML lịch tin tuần). Xem thanh Gemini giảm bao nhiêu.</li>
+    <li>Giao cùng việc đó cho <strong>Claude Sonnet</strong>. So mức giảm ở thanh Claude.</li>
+    <li>Ghi lại kết quả. Sau 1–2 tuần, quyết định có giữ cả hai gói hay không.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Tự kiểm tra</h2>
+  <details><summary>1. Gói Ultra có cho dùng Claude trong Antigravity không?</summary><p>Có: Claude Sonnet 5.5 và Opus 5.5, theo trang giá chính thức của Google.</p></details>
+  <details><summary>2. Dùng Claude trong Antigravity có trừ vào Claude Max không?</summary><p>Không. Hai công ty, hai gói, hai hạn mức riêng.</p></details>
+  <details><summary>3. Hết ví Claude trong Antigravity thì làm sao?</summary><p>Chuyển sang Gemini (ví riêng), hoặc chờ 5 giờ nạp lại, hoặc làm việc đó bên Claude Code.</p></details>
+  <details><summary>4. "Agent" khác chatbot thường ở đâu?</summary><p>Agent tự làm nhiều bước (lập kế hoạch, viết, chạy thử, sửa), không chỉ trả lời chữ.</p></details>
+</section>
+
+<section>
+  <h2>Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://antigravity.google/pricing/">Google Antigravity — Pricing (chính thức)</a> — <strong>sự thật</strong>: model có trong Ultra</li>
+    <li><a href="https://en.wikipedia.org/wiki/Google_Antigravity">Wikipedia — Google Antigravity</a></li>
+    <li><a href="https://planyield.dev/limits/antigravity/">Planyield — Antigravity Limits (11/2026)</a> — nguồn bên thứ ba về 2 ví hạn mức</li>
+    <li><a href="https://antigravitylab.net/en/articles/antigravity/usage-and-pricing">Antigravity Lab — Usage and pricing</a></li>
+    <li><a href="https://discuss.ai.google.dev/t/ultra-subscription-claude-model-quota-even-worse-than-pro/135870">Google AI Developers Forum — phản ánh hạn mức Claude</a> — <strong>ý kiến</strong> một người dùng</li>
+  </ul>
+  <p class="note">Chưa chèn ảnh chụp giao diện Antigravity vì chưa có ảnh nguồn rõ ràng. Nếu anh gửi ảnh chụp màn hình Antigravity của anh, tôi chú thích từng nút trên đó.</p>
+</section>
+
+</main>
+</body>
+</html>
