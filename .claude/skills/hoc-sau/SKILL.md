@@ -55,7 +55,7 @@ Dùng skill `visual-explainer` để tạo 1 trang HTML. Cấu trúc trang:
 9. **Nguồn tham khảo** có link.
 
 Chọn `data-register` là `paper` (mặc định cho bài học), `blueprint` (kỹ thuật), `editorial` hoặc `instrument`. Render theo hướng dẫn trong `visual-explainer/SKILL.md` (`node .claude/skills/visual-explainer/kit/render.mjs <ten>.src.html`).
-Lưu file vào `hoc-tap/<YYYY-MM-DD>-<chu-de-khong-dau>.html` trong repo. Sau đó gửi trang cho user (SendUserFile, display render) hoặc publish Artifact nếu user muốn link chia sẻ.
+Lưu file vào `hoc-tap/<YYYY-MM-DD>-<chu-de-khong-dau>.html` trong repo. **Luôn publish file `.html` đã render (KHÔNG phải `.src.html`) bằng Artifact** và đưa link `claude.ai/artifact/...` cho user — user không đọc code, chỉ bấm link để xem.
 
 ## Bước 4 — Trả lời trong chat (ngắn)
 
