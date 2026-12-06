@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi" data-register="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học · Claude Code + Antigravity</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+  .d text { font-size: 14px; fill: currentColor; }
+  .d .s { font-size: 12px; opacity: .78; }
+  .d .box { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .d .cl { fill: none; stroke: #c4703a; stroke-width: 2.5; }
+  .d .gm { fill: none; stroke: #2f6fb0; stroke-width: 2.5; }
+  .d .sh { fill: currentColor; opacity: .07; stroke: currentColor; stroke-dasharray: 5 4; }
+  .d .arr { stroke: currentColor; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t td, table.t th { padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; }
+  details { margin: 8px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 6px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .tag { font-size: 12px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; margin-right: 6px; }
+  .note { font-size: 14px; opacity: .8; }
+  pre { overflow-x: auto; padding: 10px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Claude Code làm trưởng nhóm, Antigravity làm thợ phụ: hai bên dùng chung một bộ quy tắc</h1>
+  <p><strong>Một câu:</strong> Claude Code ra lệnh cho Antigravity qua dòng lệnh <code>agy -p "…"</code>, giao cho Gemini những việc nặng tay ít suy nghĩ, còn Claude giữ việc cần phán đoán. Hai bên đọc chung một bộ skill và quy tắc nên "hiểu nhau".</p>
+  <p class="note">Sau trang này anh sẽ: (1) biết mỗi công cụ mạnh ở đâu, (2) hiểu cách Claude Code điều khiển Antigravity, (3) có kế hoạch 4 bước để dựng hệ thống này trên máy anh.</p>
+</header>
+
+<section>
+  <h2>Hình 1. Kiến trúc: một trưởng nhóm, một thợ phụ, một tủ hồ sơ chung</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 700 330" role="img" aria-label="Claude Code giao việc cho Antigravity qua agy -p, cả hai đọc chung skill và quy tắc">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <rect class="box" x="10" y="20" width="110" height="50" rx="6"/><text x="30" y="50">Anh Đạt</text>
+      <path class="arr" d="M120,45 L185,45"/><text x="128" y="36" class="s">giao 1 việc</text>
+      <rect class="cl" x="190" y="10" width="210" height="80" rx="6"/><text x="204" y="36">① Claude Code</text><text x="204" y="56" class="s">trưởng nhóm: chia việc,</text><text x="204" y="73" class="s">kiểm tra, quyết định</text>
+      <path class="arr" d="M400,40 L470,40"/><text x="412" y="30" class="s">agy -p</text>
+      <path class="arr" d="M470,70 L400,70"/><text x="408" y="88" class="s">kết quả</text>
+      <rect class="gm" x="475" y="10" width="215" height="80" rx="6"/><text x="489" y="36">② Antigravity CLI (agy)</text><text x="489" y="56" class="s">thợ phụ: chạy Gemini,</text><text x="489" y="73" class="s">làm việc nặng, tốn ít</text>
+      <path class="arr" d="M295,90 L295,170"/><path class="arr" d="M580,90 L580,170"/>
+      <text x="305" y="135" class="s">đọc</text><text x="590" y="135" class="s">đọc</text>
+      <rect class="sh" x="190" y="175" width="500" height="110" rx="6"/>
+      <text x="204" y="200">③ Tủ hồ sơ chung trong repo</text>
+      <text x="204" y="224" class="s">Skill (SKILL.md): .claude/skills ⇄ .agents/skills (cùng định dạng)</text>
+      <text x="204" y="244" class="s">Quy tắc: CLAUDE.md ⇄ AGENTS.md / GEMINI.md (cùng nội dung)</text>
+      <text x="204" y="264" class="s">Kết quả: thư mục chung (hoc-tap/, bai-viet/…) — ai làm cũng lưu một chỗ</text>
+      <text x="10" y="315" class="s">Cam = dùng hạn mức Claude Max · Xanh = dùng hạn mức Google Ultra. Hai ví riêng, cộng lại nhiều hơn.</text>
+    </svg>
+    <figcaption>Fig. 1 — Claude Code gọi Antigravity như gọi một lệnh trong terminal. "Hiểu nhau" đến từ tủ hồ sơ chung, không phải từ việc hai AI nói chuyện với nhau.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Giải thích theo 3 bậc</h2>
+  <p><span class="tag">Bậc 1</span> Claude Code là người quản lý giỏi suy nghĩ. Antigravity là đội thợ của Google, đông người và rẻ. Quản lý giao việc tay chân cho đội thợ, rồi tự kiểm tra kết quả.</p>
+  <p><span class="tag">Bậc 2</span> Antigravity có hai bộ mặt: <strong>phần mềm có giao diện</strong> (để anh tự làm) và <strong>dòng lệnh <code>agy</code></strong> (để máy gọi máy). Lệnh <code>agy -p "viết nháp 5 caption về vàng"</code> chạy một việc rồi in kết quả ra, không cần ai bấm. Claude Code biết chạy lệnh trong terminal, nên nó gọi được <code>agy</code> y như anh gõ tay. Đó là toàn bộ "cây cầu".</p>
+  <p><span class="tag">Bậc 3</span> Hai AI không tự hiểu nhau. Chúng hiểu nhau vì <strong>đọc cùng tài liệu</strong>. May mắn: Antigravity dùng <strong>cùng định dạng skill SKILL.md</strong> với Claude Code. Chỉ cần nối thư mục <code>.claude/skills</code> sang <code>.agents/skills</code>, và chép quy tắc từ <code>CLAUDE.md</code> sang <code>AGENTS.md</code>. Khi đó, giao cho bên nào thì bên đó cũng viết đúng giọng "Chuẩn Đạt Trading", cũng nhớ disclaimer, cũng lưu đúng thư mục.</p>
+  <h3>So sánh đời thường</h3>
+  <p>Giống một chủ nhà hàng (Claude Code) thuê thêm bếp phụ (Antigravity). Hai bếp dùng chung một cuốn công thức (skill + quy tắc) nên món ra cùng vị. Chủ nhà hàng nếm lại trước khi ra món. <strong>Khác ở chỗ:</strong> bếp phụ ở đây không nhớ gì giữa các lần gọi. Mỗi việc giao phải ghi đủ thông tin trong lệnh, hoặc nằm sẵn trong cuốn công thức.</p>
+</section>
+
+<section>
+  <h2>Hình 2. Ba cách làm việc: chọn theo loại việc</h2>
+  <div class="grid3">
+    <figure>
+      <svg class="d" viewBox="0 0 230 150" role="img" aria-label="Chỉ Claude Code">
+        <rect class="cl" x="10" y="10" width="210" height="130" rx="6"/>
+        <text x="22" y="34">A. Chỉ Claude Code</text>
+        <text x="22" y="60" class="s">Nhận định vàng, chiến lược,</text>
+        <text x="22" y="78" class="s">viết skill, việc cần phán đoán,</text>
+        <text x="22" y="96" class="s">việc dùng skill riêng của anh</text>
+        <text x="22" y="124" class="s">→ chất lượng cao nhất</text>
+      </svg>
+      <figcaption>Fig. 2a — Mặc định cho việc quan trọng.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 230 150" role="img" aria-label="Chỉ Antigravity">
+        <rect class="gm" x="10" y="10" width="210" height="130" rx="6"/>
+        <text x="22" y="34">B. Chỉ Antigravity</text>
+        <text x="22" y="60" class="s">Làm app/web có giao diện,</text>
+        <text x="22" y="78" class="s">anh muốn tự xem và bấm,</text>
+        <text x="22" y="96" class="s">thử nghiệm nhanh với Gemini</text>
+        <text x="22" y="124" class="s">→ trực quan, tốn ví Google</text>
+      </svg>
+      <figcaption>Fig. 2b — Khi anh muốn tự lái.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 230 150" role="img" aria-label="Kết hợp">
+        <rect class="cl" x="10" y="10" width="105" height="130" rx="6"/><rect class="gm" x="115" y="10" width="105" height="130" rx="6"/>
+        <text x="22" y="34">C. Kết hợp</text>
+        <text x="22" y="60" class="s">Claude: chia việc,</text><text x="22" y="78" class="s">duyệt, chốt</text>
+        <text x="125" y="60" class="s">Gemini: tóm tắt</text><text x="125" y="78" class="s">tài liệu dài, nháp</text><text x="125" y="96" class="s">hàng loạt, dịch</text>
+        <text x="22" y="124" class="s">→ tiết kiệm hạn mức Claude</text>
+      </svg>
+      <figcaption>Fig. 2c — Cho việc khối lượng lớn.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Ví dụ: làm 20 kịch bản short-video trong một tuần</h2>
+  <table class="t">
+    <tr><th>Bước</th><th>Ai làm</th><th>Vì sao</th></tr>
+    <tr><td>1. Chọn 20 chủ đề, chốt hook</td><td>Claude Code</td><td>Cần hiểu thương hiệu, cần phán đoán</td></tr>
+    <tr><td>2. Đọc 10 bài báo, tóm tắt dữ kiện cho từng chủ đề</td><td>Antigravity (<code>agy -p</code>)</td><td>Đọc nhiều, ít suy nghĩ → dùng ví Gemini</td></tr>
+    <tr><td>3. Viết nháp 20 kịch bản theo skill <code>script-short-video</code></td><td>Antigravity</td><td>Cùng skill nên cùng giọng</td></tr>
+    <tr><td>4. Duyệt, sửa, lọc mùi AI, xuất Excel</td><td>Claude Code</td><td>Khâu chất lượng cuối</td></tr>
+  </table>
+  <p><strong>Ước tính (suy luận, chưa đo):</strong> bước 2–3 thường chiếm phần lớn lượng đọc/viết. Chuyển sang Gemini có thể giảm đáng kể lượng hạn mức Claude dùng cho việc này. Anh nên đo thật bằng cách xem thanh Usage hai bên trước và sau.</p>
+  <p>Lệnh Claude Code sẽ tự chạy ở bước 2 trông như sau:</p>
+  <pre>agy -p "Đọc các file trong nguon/ và tóm tắt dữ kiện cho chủ đề: Fed giữ lãi suất. Trả JSON." --output-format json</pre>
+</section>
+
+<section>
+  <h2>Kế hoạch dựng hệ thống (4 bước, trên máy tính của anh)</h2>
+  <ol>
+    <li><strong>Cài <code>agy</code></strong> (Antigravity CLI) và đăng nhập bằng tài khoản Google Ultra một lần. Lệnh chạy ngầm dùng lại lần đăng nhập này.</li>
+    <li><strong>Nối tủ hồ sơ chung:</strong> trỏ <code>.agents/skills</code> về <code>.claude/skills</code>, tạo <code>AGENTS.md</code> có cùng quy tắc với <code>CLAUDE.md</code>.</li>
+    <li><strong>Tạo skill cầu nối <code>giao-gemini</code></strong> trong Claude Code: quy định việc nào được giao, cách gọi <code>agy -p</code>, và luôn tự kiểm tra kết quả trả về.</li>
+    <li><strong>Chạy thử 1 tuần</strong> với một loại việc (ví dụ tóm tắt tin), ghi lại hạn mức hai bên, rồi mới mở rộng.</li>
+  </ol>
+  <p class="note"><strong>Giới hạn:</strong> việc này phải làm trên máy tính của anh. Phiên Claude Code trên cloud (như phiên này) không có tài khoản Google của anh để đăng nhập <code>agy</code>.</p>
+</section>
+
+<section>
+  <h2>Lầm tưởng và sự thật</h2>
+  <table class="t">
+    <tr><th>Lầm tưởng</th><th>Sự thật</th></tr>
+    <tr><td>Kết nối xong thì hai AI tự hiểu nhau, tự trao đổi.</td><td>Chúng chỉ trao đổi qua lệnh và file. "Hiểu nhau" = đọc chung skill và quy tắc. Không có chung thì lệch giọng ngay.</td></tr>
+    <tr><td>Giao hết cho Gemini cho đỡ tốn.</td><td>Việc cần phán đoán (nhận định, chiến lược) vẫn nên để Claude. Giao sai việc thì tốn thời gian sửa nhiều hơn số hạn mức tiết kiệm được.</td></tr>
+    <tr><td>Bật chế độ tự duyệt mọi lệnh cho nhanh.</td><td>Cờ tự duyệt (<code>--dangerously-skip-permissions</code>) cho phép AI tự ghi file, chạy lệnh. Chỉ dùng trong thư mục riêng, kèm <code>--sandbox</code>.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Rủi ro cần biết</h2>
+  <ul>
+    <li><strong>Điều khoản:</strong> một nguồn thứ ba cho biết điều khoản Antigravity (cập nhật 01/12/2026) cho phép gọi <code>agy -p</code> từ công cụ khác. <em>Chưa kiểm chứng trực tiếp</em> trên trang điều khoản của Google; anh nên đọc lại trước khi dùng nhiều.</li>
+    <li><strong>Tên lệnh có thể đổi</strong> theo phiên bản. Sau khi cài, chạy <code>agy --help</code> để chắc.</li>
+    <li><strong>Hai nơi lưu dữ liệu:</strong> nội dung giao cho Antigravity đi qua Google. Không đưa dữ liệu khách hàng nhạy cảm vào.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Tự kiểm tra</h2>
+  <details><summary>1. Claude Code điều khiển Antigravity bằng cách nào?</summary><p>Chạy lệnh <code>agy -p "…"</code> trong terminal, đọc kết quả in ra.</p></details>
+  <details><summary>2. Vì sao hai bên "hiểu nhau"?</summary><p>Vì đọc chung skill (cùng định dạng SKILL.md) và chung quy tắc (CLAUDE.md / AGENTS.md).</p></details>
+  <details><summary>3. Việc nhận định vàng hằng ngày nên giao cho ai?</summary><p>Claude Code. Đây là việc cần phán đoán và dùng skill riêng của anh.</p></details>
+  <details><summary>4. Vì sao không làm được trong phiên cloud này?</summary><p>Cần đăng nhập <code>agy</code> bằng tài khoản Google của anh trên máy anh.</p></details>
+</section>
+
+<section>
+  <h2>Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://antigravity.google/docs/cli/reference/">Antigravity — CLI commands (chính thức)</a></li>
+    <li><a href="https://antigravity.google/docs/skills">Antigravity — Agent skills (chính thức)</a></li>
+    <li><a href="https://antigravity.google/docs/features/">Antigravity — Feature overview (chính thức)</a></li>
+    <li><a href="https://codelabs.developers.google.com/getting-started-with-antigravity-skills">Google Codelab — Authoring Antigravity Skills</a></li>
+    <li><a href="https://codelabs.developers.google.com/autonomous-ai-developer-pipelines-antigravity">Google Codelab — agents.md và skills.md</a></li>
+    <li><a href="https://aq.dev/agents/antigravity/">aq.dev — Antigravity CLI explained</a> (nguồn thứ ba, về điều khoản gọi từ công cụ khác)</li>
+    <li><a href="https://www.aibuilderclub.com/blog/antigravity-cli-guide">AI Builder Club — agy commands, auto-approve</a></li>
+    <li><a href="https://continuumcode.ai/guides/antigravity-cli/">Continuum — Antigravity CLI install & commands</a></li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
