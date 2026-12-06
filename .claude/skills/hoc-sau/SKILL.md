@@ -76,3 +76,9 @@ User nói "nhanh", "tóm tắt thôi", hoặc câu hỏi nhỏ → bỏ Bước 
 - [ ] Tách sự thật / suy luận / ý kiến
 - [ ] Có phần áp dụng + câu hỏi tự kiểm tra
 - [ ] Chủ đề trading: không phím lệnh, có disclaimer ngắn
+
+## Sắp xếp thư viện (bắt buộc sau mỗi bài)
+
+- `<title>` của bài: `Học · <Chủ đề ngắn>` để các bài đứng cạnh nhau trong mục Artifacts.
+- Thêm 1 dòng vào `hoc-tap/index.html` (đúng nhóm chủ đề: Trading / Công cụ AI / Kinh doanh / Khác; tạo nhóm mới nếu cần), gồm tên bài, ngày, 1 dòng mô tả, link artifact, và `data-k` là từ khóa tiếng Việt không/có dấu.
+- Publish lại `hoc-tap/index.html` (giữ link cũ: https://claude.ai/artifact/EqWjhzc72UGy1qfFwYDDb5) và nhắc user link mục lục.
