@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi" data-register="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học · Stop Run Heatmap</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+  .d text { font-size: 13px; fill: currentColor; }
+  .d .s { font-size: 11.5px; opacity: .8; }
+  .d .ask { fill: #c0504d; opacity: .85; }
+  .d .bid { fill: #3a8a5f; opacity: .85; }
+  .d .stop { fill: none; stroke: #c0504d; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .d .stopg { fill: none; stroke: #3a8a5f; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .d .px { stroke: currentColor; stroke-width: 2.5; fill: none; }
+  .d .gone { fill: currentColor; opacity: .1; }
+  .d .arr { stroke: currentColor; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t td, table.t th { padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; }
+  details { margin: 8px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 6px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .tag { font-size: 12px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; margin-right: 6px; }
+  .note { font-size: 14px; opacity: .85; }
+  .shot img { width: 100%; height: auto; border-radius: 6px; display: block; }
+  ol.lbl li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Stop Run: hàng loạt lệnh cắt lỗ ẩn bị kích hoạt cùng lúc, biến thành lệnh thị trường và quét giá trong vài mili-giây</h1>
+  <p><strong>Một câu:</strong> Lệnh dừng (stop) không hiện trên heatmap. Khi giá chạm mức đặt stop, chúng đồng loạt thành lệnh thị trường, ăn sạch thanh khoản phía trước. Bookmap đánh dấu khoảnh khắc đó là <strong>Buy Stop Run</strong> (stop mua, giá vọt lên) hoặc <strong>Sell Stop Run</strong> (stop bán, giá cắm xuống).</p>
+  <p class="note">Sau trang này anh sẽ: (1) hiểu vì sao stop run làm giá giật mạnh, (2) đọc được ô "Buy Stop Run" trên ảnh của anh, (3) phân biệt stop run dẫn tới <em>tiếp diễn</em> hay <em>đảo chiều</em>.</p>
+</header>
+
+<section>
+  <h2>Ảnh thật của anh: các thành phần trên màn hình</h2>
+  <figure class="shot">
+    <img src="heatmap-stop-run.png" alt="Ảnh chụp Bookmap XAU 09/12/2026 có ô Buy Stop Run tại 3812.1">
+    <figcaption>Fig. 1 — Ảnh chụp Bookmap anh gửi, 09/12/2026 17:06 giờ VN.</figcaption>
+  </figure>
+  <ol class="lbl">
+    <li><strong>Dải màu ngang (cam/xanh/trắng):</strong> lệnh chờ (limit) đang nằm ở mức giá đó theo thời gian. Càng sáng/đậm = càng nhiều lệnh chờ. Dải đỏ cam trên cùng là vùng thanh khoản rất dày.</li>
+    <li><strong>Bong bóng xanh / đỏ:</strong> lệnh <em>đã khớp</em>. Xanh = bên mua chủ động, đỏ = bên bán chủ động. Bong bóng to = khối lượng lớn.</li>
+    <li><strong>Ô "Buy Stop Run at 3812.1":</strong> Bookmap phát hiện một chuỗi lệnh stop mua bị kích hoạt ở 3812.1. Ô hiển thị: <code>#: 22</code> (khoảng 22 lệnh stop trong chuỗi), <code>T: 1 ms</code> (cả chuỗi khớp trong 1 phần nghìn giây), <code>115</code> (tổng khối lượng của chuỗi). <em>Dòng <code>R: 22</code> tôi chưa xác nhận được ý nghĩa trong tài liệu Bookmap — anh rê chuột/mở cài đặt add-on để xem chú thích.</em></li>
+    <li><strong>Tam giác có số (36, 46, 33…):</strong> thường là đánh dấu lệnh khớp lớn hoặc iceberg tùy add-on đang bật. <em>Suy luận, cần kiểm tra trong danh sách add-on của anh.</em></li>
+    <li><strong>Ô Market Vol. và Avg. Liquidity:</strong> khối lượng khớp 10 giây gần nhất (Ask/Bid) và thanh khoản trung bình 10 mức giá gần nhất của sổ lệnh.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Hình 2. Cơ chế Buy Stop Run, 4 bước</h2>
+  <div class="grid4">
+    <figure>
+      <svg class="d" viewBox="0 0 210 180" role="img" aria-label="Bước 1">
+        <text x="6" y="16" class="s">① Stop mua nằm ẩn trên đỉnh</text>
+        <rect class="stopg" x="20" y="30" width="170" height="20"/><text x="28" y="44" class="s">stop mua 3812.1 (ẩn)</text>
+        <rect class="ask" x="20" y="60" width="60" height="12"/><text x="86" y="70" class="s">ask mỏng</text>
+        <rect class="ask" x="20" y="78" width="40" height="12"/>
+        <rect class="bid" x="20" y="110" width="90" height="12"/>
+        <path class="px" d="M20,160 L60,140 L100,150 L140,105"/>
+        <text x="6" y="176" class="s">heatmap KHÔNG thấy stop</text>
+      </svg>
+      <figcaption>Người bán khống đặt cắt lỗ trên đỉnh cũ. Người chờ phá đỉnh đặt lệnh mua stop.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 210 180" role="img" aria-label="Bước 2">
+        <text x="6" y="16" class="s">② Giá chạm 3812.1</text>
+        <rect class="stopg" x="20" y="30" width="170" height="20" style="stroke-width:3"/><text x="28" y="44" class="s">22 lệnh stop kích hoạt</text>
+        <path class="px" d="M20,160 L60,140 L100,150 L140,105 L170,52"/>
+        <text x="6" y="176" class="s">stop → thành lệnh MUA thị trường</text>
+      </svg>
+      <figcaption>Stop không còn là "ý định": nó thành lệnh mua phải khớp ngay.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 210 180" role="img" aria-label="Bước 3">
+        <text x="6" y="16" class="s">③ Quét sạch ask trong 1 ms</text>
+        <rect class="gone" x="20" y="60" width="60" height="12"/><rect class="gone" x="20" y="78" width="40" height="12"/>
+        <text x="86" y="76" class="s">ask bị ăn hết</text>
+        <path class="px" d="M20,160 L60,140 L100,150 L140,105 L170,52 L185,25"/>
+        <text x="120" y="30" class="s">giá vọt</text>
+        <text x="6" y="176" class="s">115 khối lượng khớp liền mạch</text>
+      </svg>
+      <figcaption>Ăn hết mức này sang mức khác → giá giật lên, bong bóng xanh lớn.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 210 180" role="img" aria-label="Bước 4">
+        <text x="6" y="16" class="s">④ Hết nhiên liệu</text>
+        <path class="px" d="M20,150 L80,40 L120,60 L190,130"/>
+        <text x="90" y="34" class="s">không ai mua tiếp</text>
+        <text x="6" y="176" class="s">→ đảo chiều HOẶC → đi tiếp</text>
+      </svg>
+      <figcaption>Stop đã dùng hết. Câu hỏi: có người mua mới vào tiếp không?</figcaption>
+    </figure>
+  </div>
+  <p class="note"><strong>Sell Stop Run</strong> là y hệt nhưng lộn ngược: stop bán nằm ẩn <em>dưới</em> đáy cũ, giá chạm → thành lệnh bán thị trường → quét bid → giá cắm xuống.</p>
+</section>
+
+<section>
+  <h2>Giải thích theo 3 bậc</h2>
+  <p><span class="tag">Bậc 1</span> Nhiều người cùng đặt "nếu giá tới đây thì mua/bán giùm tôi". Giá tới là tất cả cùng bấm nút một lúc, giá giật mạnh.</p>
+  <p><span class="tag">Bậc 2</span> Lệnh stop khác lệnh chờ ở Orderbook: nó <strong>không nằm trong sổ</strong> nên heatmap không vẽ được. Chỉ khi bị kích hoạt và khớp, nó mới lộ ra. Bookmap đọc dữ liệu từng lệnh (gọi là MBO — Market By Order: mỗi lệnh có mã riêng) nên nhận ra chuỗi lệnh khớp liên tiếp là stop, rồi gắn nhãn Stop Run. Vì vậy stop run luôn được phát hiện <em>sau khi</em> nó xảy ra, không báo trước.</p>
+  <p><span class="tag">Bậc 3</span> Ai đặt buy stop trên đỉnh? (a) người bán khống cắt lỗ, (b) người mua phá đỉnh (breakout). Cả hai đều phải mua, nên khi kích hoạt, giá bị đẩy lên rất nhanh. Người lớn cần bán khối lượng lớn thường <em>chờ</em> khoảnh khắc này, vì đó là lúc có nhiều người mua nhất để họ bán vào. Đây là lý do stop run hay đi kèm đảo chiều — nhưng không phải luôn luôn.</p>
+  <h3>So sánh đời thường</h3>
+  <p>Giống một đám đông xếp hàng sau cánh cửa đóng. Cửa vừa mở (giá chạm mức stop), cả đám ùa vào cùng lúc, chen lấn đẩy giá. Vào hết rồi thì ngoài cửa không còn ai. <strong>Khác ở chỗ:</strong> trong thị trường, có thể có người đứng sẵn bên trong chờ "đón" đám đông (lệnh bán lớn, iceberg) — đó là điều quyết định giá có quay đầu không.</p>
+</section>
+
+<section>
+  <h2>Hình 3. Sau stop run: tiếp diễn hay đảo chiều?</h2>
+  <div class="grid2">
+    <figure>
+      <svg class="d" viewBox="0 0 300 170" role="img" aria-label="Đảo chiều">
+        <text x="8" y="18">A. Đảo chiều (bẫy)</text>
+        <rect class="ask" x="150" y="30" width="140" height="14"/><text x="152" y="26" class="s">tường bán / iceberg đón</text>
+        <path class="px" d="M10,140 L100,110 L150,40 L200,90 L280,140"/>
+        <text x="8" y="164" class="s">bong bóng mua to nhưng giá không giữ được</text>
+      </svg>
+      <figcaption>Dấu hiệu: giá đứng lại ngay mức stop, bong bóng xanh to mà giá không lên thêm, thanh khoản bán phía trên không bị ăn.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 300 170" role="img" aria-label="Tiếp diễn">
+        <text x="8" y="18">B. Tiếp diễn (phá thật)</text>
+        <path class="px" d="M10,140 L100,110 L150,60 L180,75 L230,40 L290,25"/>
+        <text x="8" y="164" class="s">có lệnh mua mới vào tiếp sau stop</text>
+      </svg>
+      <figcaption>Dấu hiệu: sau stop run vẫn có bong bóng mua mới, giá giữ trên mức stop, thanh khoản phía trên mỏng hoặc bị rút.</figcaption>
+    </figure>
+  </div>
+  <p class="note"><strong>Ảnh của anh (suy luận, không phải khuyến nghị):</strong> sau Buy Stop Run ở 3812.1, giá không tiếp tục lên vùng thanh khoản dày phía trên, mà có đánh dấu sau đó ở 3801.3 và 3799.5 thấp hơn. Hình ảnh này gần với kịch bản A hơn. Cần xem thêm diễn biến sau đó để kết luận.</p>
+</section>
+
+<section>
+  <h2>Lầm tưởng và sự thật</h2>
+  <table class="t">
+    <tr><th>Lầm tưởng</th><th>Sự thật</th></tr>
+    <tr><td>Thấy Stop Run là vào lệnh ngược lại ngay.</td><td>Stop run chỉ cho biết nhiên liệu đã cháy. Đảo chiều cần thêm bằng chứng: có bên đón (iceberg, tường lệnh không bị ăn), và giá không giữ được mức.</td></tr>
+    <tr><td>Heatmap cho thấy trước stop nằm ở đâu.</td><td>Không. Stop ẩn, chỉ lộ khi khớp. Vị trí "có thể có stop" là suy luận từ đỉnh/đáy rõ ràng.</td></tr>
+    <tr><td>Công cụ này dùng được với mọi nguồn dữ liệu XAUUSD.</td><td>Add-on Stops &amp; Icebergs của Bookmap cần dữ liệu MBO của CME (vàng tương lai GC), không áp dụng cho XAUUSD của broker CFD.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Áp dụng ngay</h2>
+  <ol>
+    <li>Đánh dấu đỉnh/đáy rõ ràng trên chart: đó là nơi stop thường tập trung.</li>
+    <li>Khi Bookmap báo Stop Run, <strong>đừng vào lệnh ngay</strong>. Quan sát 30–60 giây: giá giữ được mức hay bị đẩy ngược?</li>
+    <li>Xem phía trên/dưới mức stop có tường lệnh hoặc iceberg "đón" không.</li>
+    <li>Ghi nhật ký 20 lần stop run: mấy lần đảo chiều, mấy lần đi tiếp, đặc điểm mỗi loại.</li>
+    <li>Đặt stop của chính anh <em>không</em> sát ngay đỉnh/đáy hiển nhiên mà mọi người cùng đặt.</li>
+  </ol>
+  <p class="note"><strong>Lưu ý:</strong> Nội dung mang tính giáo dục, không phải khuyến nghị đầu tư. Giao dịch vàng có rủi ro mất vốn.</p>
+</section>
+
+<section>
+  <h2>Tự kiểm tra</h2>
+  <details><summary>1. Vì sao heatmap không thấy lệnh stop trước khi nó chạy?</summary><p>Stop không nằm trong sổ lệnh; nó chỉ thành lệnh thật khi giá chạm mức kích hoạt.</p></details>
+  <details><summary>2. Buy Stop Run khác Sell Stop Run thế nào?</summary><p>Buy: stop mua trên đỉnh bị kích hoạt, giá vọt lên. Sell: stop bán dưới đáy bị kích hoạt, giá cắm xuống.</p></details>
+  <details><summary>3. Ô báo "#: 22, T: 1 ms, 115" nói gì?</summary><p>Khoảng 22 lệnh stop khớp liên tiếp trong 1 mili-giây, tổng khối lượng 115.</p></details>
+  <details><summary>4. Dấu hiệu nào nghiêng về đảo chiều sau stop run?</summary><p>Giá không giữ được mức, có tường/iceberg đón, bong bóng to nhưng giá không đi thêm.</p></details>
+</section>
+
+<section>
+  <h2>Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://bookmap.com/blog/stops-and-icebergs-how-to-detect-hidden-orders-using-mbo-data">Bookmap — Stops and Icebergs: detect hidden orders using MBO data</a></li>
+    <li><a href="https://bookmap.com/blog/detecting-stop-runs-using-cvd-and-iceberg-absorption-for-strategic-trading">Bookmap — Detecting stop runs using CVD and iceberg absorption</a></li>
+    <li><a href="https://bookmap.com/learning-center/add-ons/mbo-bundle-addons/stop-icebergs-on-chart">Bookmap — Stops &amp; Icebergs On-Chart</a></li>
+    <li><a href="https://bookmap.com/blog/bookmaps-stop-iceberg-sub-chart-with-mbo-data">Bookmap — Stop/Iceberg Sub-Chart</a></li>
+    <li><a href="https://bookmap.com/blog/the-complete-guide-to-stops/">Bookmap — The complete guide to stops</a></li>
+    <li><a href="https://bookmap.com/forum/viewtopic.php?p=4450">Bookmap Forum — cách nhận diện stop qua mã lệnh</a> (ý kiến người dùng)</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
