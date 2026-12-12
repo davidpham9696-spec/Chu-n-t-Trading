@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi" data-register="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học · Claude Duet</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+  .d text { font-size: 13.5px; fill: currentColor; }
+  .d .s { font-size: 11.5px; opacity: .8; }
+  .d .box { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .d .key { fill: none; stroke: #c4703a; stroke-width: 2.5; }
+  .d .gate { fill: #c4703a; opacity: .15; stroke: #c4703a; }
+  .d .arr { stroke: currentColor; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t td, table.t th { padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; }
+  details { margin: 8px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 6px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .tag { font-size: 12px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; margin-right: 6px; }
+  .note { font-size: 14px; opacity: .85; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Claude Duet: Claude chủ động làm việc trên máy tính riêng trên đám mây, tự nhắn anh khi xong hoặc khi cần anh quyết</h1>
+  <p><strong>Một câu:</strong> Duet là app riêng của Anthropic (ra mắt 10/2026, nay đã bỏ danh sách chờ). Anh giao việc bằng một tin nhắn ngắn, Duet tự chạy trên một máy ảo có trình duyệt, dùng các app anh đã kết nối, và <strong>nhắn anh trước</strong> — kể cả bản tin buổi sáng.</p>
+  <p class="note">Sau trang này anh sẽ: (1) hiểu Duet khác Claude chat và Claude Code ở đâu, (2) biết nó tự làm gì và khi nào phải hỏi anh, (3) có 3 việc cụ thể để thử cho Chuẩn Đạt Trading, (4) biết giới hạn và chi phí hạn mức.</p>
+</header>
+
+<section>
+  <h2>Hình 1. Đảo chiều cuộc trò chuyện: Duet nhắn anh trước</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 700 300" role="img" aria-label="Luồng làm việc của Claude Duet">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <rect class="box" x="10" y="20" width="160" height="150" rx="6"/>
+      <text x="22" y="44">App đã kết nối</text>
+      <text x="22" y="68" class="s">Gmail · Lịch · Drive</text>
+      <text x="22" y="86" class="s">Slack · Notion · Canva…</text>
+      <text x="22" y="104" class="s">+ memory, skill, connector</text>
+      <text x="22" y="122" class="s">sẵn có trong tài khoản</text>
+      <text x="22" y="140" class="s">Claude của anh</text>
+      <path class="arr" d="M170,95 L235,95"/><text x="176" y="86" class="s">theo dõi</text>
+      <rect class="key" x="240" y="20" width="220" height="150" rx="6"/>
+      <text x="254" y="44">Claude Duet</text>
+      <text x="254" y="66" class="s">máy ảo riêng trên đám mây</text>
+      <text x="254" y="84" class="s">có trình duyệt, chạy tiếp</text>
+      <text x="254" y="102" class="s">khi anh đã tắt app</text>
+      <text x="254" y="124" class="s">tự chia bước, tự chọn app</text>
+      <text x="254" y="146" class="s">mô hình: Claude Opus 5.5</text>
+      <rect class="gate" x="490" y="20" width="200" height="70" rx="6"/>
+      <text x="502" y="42">Cổng xin phép</text>
+      <text x="502" y="62" class="s">gửi tin · thanh toán · ký · xoá</text>
+      <text x="502" y="78" class="s">→ phải hỏi anh trước</text>
+      <path class="arr" d="M460,60 L485,55"/>
+      <rect class="box" x="490" y="110" width="200" height="60" rx="6"/>
+      <text x="502" y="134">Nhắn anh</text>
+      <text x="502" y="154" class="s">bản tin sáng · xong việc · cần quyết</text>
+      <path class="arr" d="M460,140 L485,140"/>
+      <rect class="box" x="240" y="215" width="220" height="50" rx="6"/>
+      <text x="254" y="240">Anh: 1 tin nhắn ngắn giao việc</text>
+      <text x="254" y="256" class="s">hoặc duyệt / chỉnh hướng</text>
+      <path class="arr" d="M350,215 L350,175"/>
+      <path class="arr" d="M590,170 L590,240 L465,240"/>
+    </svg>
+    <figcaption>Fig. 1 — Anh giao một lần; Duet theo dõi, làm, và chỉ quay lại hỏi ở những bước có rủi ro.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Giải thích theo 3 bậc</h2>
+  <p><span class="tag">Bậc 1</span> Claude chat là người anh phải hỏi mới trả lời. Duet là trợ lý tự đi làm, tự báo cáo, chỉ gõ cửa khi cần chữ ký của anh.</p>
+  <p><span class="tag">Bậc 2</span> Duet có <strong>máy tính riêng trên đám mây</strong> với trình duyệt. Việc nhiều bước vẫn chạy khi anh đã đóng app. Nó dùng luôn tài khoản Claude của anh: memory, skill và các connector đã kết nối — nên không bắt đầu từ con số 0. Những việc rủi ro (gửi tin, trả tiền, ký, xoá) luôn phải anh duyệt; mua hàng dùng thẻ dùng một lần cho đúng giao dịch đó. Theo Anthropic, mô hình không thấy mật khẩu đăng nhập của anh.</p>
+  <p><span class="tag">Bậc 3</span> Điểm mới không nằm ở trí thông minh mà ở <strong>quyền chủ động</strong>: Duet được phép kiểm tra định kỳ các app và tự mở việc. Đổi lại, nó có thể <strong>đánh giá sai mức khẩn</strong> hoặc <strong>bỏ sót việc đến giữa hai lần kiểm tra</strong> (Anthropic tự nêu). Và mọi việc chạy nền đều <strong>trừ vào hạn mức chung</strong> của tài khoản Claude — cùng ví với Claude chat và Claude Code mà anh đang dùng.</p>
+  <h3>So sánh đời thường</h3>
+  <p>Giống thuê một thư ký văn phòng làm ca sáng: đến sớm đọc thư, xếp lịch, soạn sẵn việc, để giấy trên bàn anh. Việc cần ký thì chờ anh. <strong>Khác ở chỗ:</strong> thư ký này đi "tuần tra" theo chu kỳ, không ngồi canh liên tục, và mỗi giờ làm việc của họ được trả bằng hạn mức Claude Max của anh.</p>
+</section>
+
+<section>
+  <h2>Hình 2. Ba công cụ Claude, ba vai</h2>
+  <div class="grid3">
+    <figure>
+      <svg class="d" viewBox="0 0 220 150" role="img" aria-label="Claude chat">
+        <rect class="box" x="6" y="6" width="208" height="138" rx="6"/>
+        <text x="18" y="30">Claude (chat / app)</text>
+        <text x="18" y="56" class="s">Anh hỏi → Claude trả lời</text>
+        <text x="18" y="76" class="s">Suy nghĩ, viết, phân tích</text>
+        <text x="18" y="96" class="s">Anh ngồi cùng suốt</text>
+        <text x="18" y="128" class="s">Người bạn suy nghĩ</text>
+      </svg>
+      <figcaption>Fig. 2a — Bị động, đồng hành.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 220 150" role="img" aria-label="Claude Code">
+        <rect class="box" x="6" y="6" width="208" height="138" rx="6"/>
+        <text x="18" y="30">Claude Code</text>
+        <text x="18" y="56" class="s">Làm trong thư mục/dự án</text>
+        <text x="18" y="76" class="s">File, code, skill, video,</text>
+        <text x="18" y="96" class="s">trang học như trang này</text>
+        <text x="18" y="128" class="s">Thợ chính trong xưởng</text>
+      </svg>
+      <figcaption>Fig. 2b — Sản xuất, theo yêu cầu.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 220 150" role="img" aria-label="Claude Duet">
+        <rect class="key" x="6" y="6" width="208" height="138" rx="6"/>
+        <text x="18" y="30">Claude Duet</text>
+        <text x="18" y="56" class="s">Tự theo dõi app, tự mở việc</text>
+        <text x="18" y="76" class="s">Nhắn anh trước, bản tin sáng</text>
+        <text x="18" y="96" class="s">Chạy nền khi anh vắng</text>
+        <text x="18" y="128" class="s">Thư ký chủ động</text>
+      </svg>
+      <figcaption>Fig. 2c — Chủ động, chạy nền.</figcaption>
+    </figure>
+  </div>
+  <p>Cả ba dùng chung tài khoản, chung memory và skill, và <strong>chung hạn mức</strong>.</p>
+</section>
+
+<section>
+  <h2>Ví dụ áp dụng cho Chuẩn Đạt Trading (ý kiến của tôi, cần thử thật)</h2>
+  <table class="t">
+    <tr><th>Việc giao Duet</th><th>Duet tự làm</th><th>Anh chỉ cần</th></tr>
+    <tr><td>"Mỗi sáng 7h, chuẩn bị bài Điểm tin sáng"</td><td>Đọc lịch tin, soạn bài theo skill <code>diem-tin-sang</code> có sẵn trong tài khoản</td><td>Đọc, sửa 1–2 câu, duyệt đăng</td></tr>
+    <tr><td>"Theo dõi hộp thư, gom tin nhắn khách IB"</td><td>Lọc thư khách, soạn nháp trả lời, xếp lịch hẹn</td><td>Duyệt gửi (Duet luôn hỏi trước khi gửi)</td></tr>
+    <tr><td>"Xử lý backlog nội dung tuần này"</td><td>Soạn nháp caption, kịch bản short theo plan tuần</td><td>Chọn bản dùng, thu voice</td></tr>
+  </table>
+  <p class="note">Bảng trên là gợi ý dựa trên mô tả tính năng. Mức độ Duet dùng đúng skill riêng của anh cần kiểm tra bằng một tuần chạy thử.</p>
+</section>
+
+<section>
+  <h2>Lầm tưởng và sự thật</h2>
+  <table class="t">
+    <tr><th>Lầm tưởng</th><th>Sự thật</th></tr>
+    <tr><td>Duet là mô hình AI mới.</td><td>Duet là <strong>app</strong>; theo các nguồn tin, bên dưới chạy Claude Opus 5.5.</td></tr>
+    <tr><td>Duet tự làm hết, kể cả gửi thư, trả tiền.</td><td>Gửi tin, thanh toán, ký, xoá luôn phải anh duyệt.</td></tr>
+    <tr><td>Duet canh liên tục, không sót gì.</td><td>Nó kiểm tra theo chu kỳ; có thể sót việc đến giữa hai lần kiểm tra và đánh giá sai mức khẩn.</td></tr>
+    <tr><td>Duet miễn phí, không ảnh hưởng gói Max.</td><td>Việc chạy nền trừ vào <strong>hạn mức chung</strong> với Claude và Claude Code.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Bắt đầu thế nào</h2>
+  <ol>
+    <li>Mở <strong>claude.ai/duet</strong> trên trình duyệt, hoặc tải app Claude Duet (iOS, Android, macOS). Gói Max của anh nằm trong danh sách được dùng. <em>Việt Nam có trong hơn 150 nước được mở hay không, tôi chưa xác nhận được — anh mở thử là biết.</em></li>
+    <li>Kết nối 2–3 app quan trọng nhất trước (Gmail, Lịch, Drive). Đừng kết nối mọi thứ ngay.</li>
+    <li>Giao <strong>một</strong> việc lặp lại mỗi ngày (ví dụ bản tin sáng) và chạy 1 tuần.</li>
+    <li>Theo dõi thanh hạn mức Claude Max mỗi ngày: Duet chạy nền có làm hụt hạn mức cho Claude Code không.</li>
+    <li>Sau 1 tuần: giữ, mở rộng, hoặc tắt.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Rủi ro</h2>
+  <ul>
+    <li><strong>Hạn mức:</strong> việc chạy nền ăn chung ví với công việc chính. Giao quá nhiều việc cho Duet có thể làm anh hết lượt Claude Code giữa ngày.</li>
+    <li><strong>Quyền truy cập:</strong> kết nối email/lịch là cho Duet đọc dữ liệu nhạy cảm. Chỉ kết nối app cần cho việc đã giao.</li>
+    <li><strong>Đánh giá sai:</strong> Duet có thể bỏ sót hoặc báo nhầm việc khẩn. Việc quan trọng vẫn cần anh tự kiểm.</li>
+    <li><strong>Sản phẩm còn mới:</strong> tính năng, nước hỗ trợ và hạn mức có thể thay đổi; xem trang chính thức của Anthropic.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Tự kiểm tra</h2>
+  <details><summary>1. Duet khác Claude chat ở điểm cốt lõi nào?</summary><p>Duet chủ động: tự theo dõi app, tự mở việc, nhắn anh trước; chạy trên máy ảo riêng kể cả khi anh tắt app.</p></details>
+  <details><summary>2. Những việc nào Duet luôn phải hỏi anh?</summary><p>Gửi tin nhắn, thanh toán, ký tài liệu, xoá bất cứ thứ gì.</p></details>
+  <details><summary>3. Dùng Duet có tốn hạn mức Claude Max không?</summary><p>Có. Việc chạy nền trừ vào hạn mức chung với Claude và Claude Code.</p></details>
+  <details><summary>4. Duet có dùng được skill anh đã tạo không?</summary><p>Theo mô tả, Duet dùng memory, skill và connector của tài khoản Claude. Cần chạy thử để biết nó dùng đúng skill riêng tới đâu.</p></details>
+</section>
+
+<section>
+  <h2>Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://claude.com/product/claude-duet">Anthropic — Claude Duet (trang sản phẩm)</a></li>
+    <li><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Anthropic — Work has a new rhythm with Claude Duet (bỏ danh sách chờ)</a></li>
+    <li><a href="https://claude.com/resources/webinars/meet-claude-duet">Anthropic — Webinar: Meet Claude Duet</a></li>
+    <li><a href="https://techcrunch.com/2026/10/22/claude-duet-app-is-anthropics-bet-on-agents/">TechCrunch — Claude Duet app is Anthropic's bet on agents</a></li>
+    <li><a href="https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/">The Decoder — ra mắt hơn 150 nước</a></li>
+    <li><a href="https://www.datacamp.com/blog/claude-duet">DataCamp — Claude Duet: AI agent that messages you first</a></li>
+    <li><a href="https://www.techradar.com/ai-platforms-assistants/anthropic-finally-ends-the-wait-list-for-its-proactive-claude-duet-ai-agent-but-some-users-arent-happy-it-comes-as-a-separate-app">TechRadar — bỏ danh sách chờ, app riêng</a></li>
+    <li><a href="https://www.testingcatalog.com/anthropic-takes-claude-duet-out-of-research-preview/">TestingCatalog — ra khỏi research preview</a></li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
