@@ -4,30 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thư viện học tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f7f6f2; --fg:#1d1d1b; --mute:#6b6a65; --line:#dcd9d0; --acc:#2f6fb0; --card:#ffffff; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#171716; --fg:#ecebe6; --mute:#a3a29c; --line:#34332f; --acc:#7fb0e6; --card:#1f1f1d; } }
-  :root[data-theme="dark"] { --bg:#171716; --fg:#ecebe6; --mute:#a3a29c; --line:#34332f; --acc:#7fb0e6; --card:#1f1f1d; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 Georgia, "Times New Roman", serif; }
-  main { max-width:760px; margin:0 auto; padding:40px 16px 60px; }
-  h1 { font-size:34px; margin:0 0 6px; }
-  .sub { color:var(--mute); margin:0 0 24px; font-family: system-ui, sans-serif; font-size:14px; }
-  input { width:100%; box-sizing:border-box; padding:10px 12px; font-size:16px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); margin-bottom:20px; }
-  h2 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); font-family: system-ui, sans-serif; margin:28px 0 8px; }
-  a.item { display:block; padding:14px 0; border-bottom:1px solid var(--line); color:var(--fg); text-decoration:none; }
-  a.item:hover .t { color:var(--acc); text-decoration:underline; }
-  .t { font-size:19px; }
-  .m { color:var(--mute); font-size:14px; font-family: system-ui, sans-serif; margin-top:2px; }
+  :root{--bg:#f4f6fa;--card:#fff;--fg:#131722;--mute:#5d6577;--line:#dfe3eb;--soft:#eef1f6;--acc:#b7860b;--acc2:#f0b90b}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e14;--card:#141a25;--fg:#e6e9f0;--mute:#8b93a7;--line:#232a38;--soft:#1a2130;--acc:#f0b90b;--acc2:#f0b90b}}
+  :root[data-theme="dark"]{--bg:#0b0e14;--card:#141a25;--fg:#e6e9f0;--mute:#8b93a7;--line:#232a38;--soft:#1a2130;--acc:#f0b90b;--acc2:#f0b90b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:36px 16px 70px}
+  h1{font-size:clamp(26px,4vw,36px);font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--mute);margin:0 0 20px;font-size:14px}
+  .tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:14px}
+  .tabs button{flex:1;padding:11px 10px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .tabs button span{display:inline-block;margin-left:6px;font-size:12px;padding:1px 7px;border-radius:10px;background:var(--soft);color:var(--mute)}
+  input{width:100%;padding:11px 14px;font:16px "Be Vietnam Pro",sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);margin-bottom:8px}
+  .desc{color:var(--mute);font-size:14px;margin:6px 0 0}
+  h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:26px 0 10px}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  @media (min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  a.item{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);text-decoration:none}
+  a.item:hover{border-color:var(--acc2)}
+  .t{font-size:16.5px;font-weight:600;line-height:1.35}
+  .m{color:var(--mute);font-size:13.5px;margin-top:4px}
+  .empty{color:var(--mute);font-size:14px;padding:14px 0}
 </style>
 </head>
 <body>
 <main>
   <h1>Thư viện học tập</h1>
-  <p class="sub">Mục lục mọi bài học. Bấm tên bài để mở. Gõ vào ô dưới để tìm.</p>
-  <input id="q" type="search" placeholder="Tìm bài học… (ví dụ: vàng, AI)" aria-label="Tìm bài học">
+  <p class="sub">Hai nhánh: tài liệu của DMC và kiến thức học chung. Gõ vào ô tìm để tìm trong cả hai nhánh.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-n="dmc" aria-selected="true">DMC <span>3</span></button>
+    <button role="tab" data-n="chung" aria-selected="false">Học chung <span>9</span></button>
+  </div>
+  <input id="q" type="search" placeholder="Tìm bài học… (ví dụ: vwap, AI, bảo mật)" aria-label="Tìm bài học">
 
   <div id="list">
-    <h2>Khoá DMC</h2>
+  <section data-nhanh="dmc">
+    <p class="desc">Giáo trình và tài liệu của DMC. Kiến thức của thầy; bản nào thầy đã review sẽ ghi rõ trong tài liệu.</p>
+<h2>Khoá chính</h2>
+<div class="grid">
     <a class="item" href="https://claude.ai/artifact/UXTHfEeNBMRErMsmEPJV3K" target="_blank" data-k="dmc buổi 1 buoi 1 chu kỳ đấu giá vùng giá trị từ chối chấp nhận volume profile">
       <div class="t">DMC · Buổi 1 — Chu kỳ đấu giá</div>
       <div class="m">7 bài · vùng giá trị, từ chối, chấp nhận, lực cản, chu kỳ 4 giai đoạn</div>
@@ -41,7 +59,12 @@
       <div class="m">8 bài · POC/VA phiên, hộp phiên, dòng lệnh, chặng R, nhật ký 100 lệnh</div>
     </a>
 
-    <h2>Bảo mật AI</h2>
+</div>
+  </section>
+  <section data-nhanh="chung" hidden>
+    <p class="desc">Bài tự học theo chủ đề: trading nói chung, công cụ AI, bảo mật, vĩ mô.</p>
+<h2>Bảo mật AI</h2>
+<div class="grid">
     <a class="item" href="https://claude.ai/artifact/YMg4sM9xDRYfVEYRnQ6HKv" target="_blank" data-k="bảo mật ai bao mat an ninh mạng doanh nghiệp dữ liệu lộ trình 4 tuần prompt injection deepfake">
       <div class="t">Bảo mật AI trong công ty 10–80 người · lộ trình 4 tuần</div>
       <div class="m">20 buổi · dữ liệu đi đâu, tám rủi ro, luật (đợt 2), tập nói</div>
@@ -49,9 +72,9 @@
     <a class="item" href="https://claude.ai/artifact/DvT2mDf5p6smpkQ4M6UXg4" target="_blank" data-k="bảo mật ai hỏi đáp chủ doanh nghiệp luật 91 nghị định 330 phạt">
       <div class="t">Bảo mật AI · 17 câu chủ doanh nghiệp hay hỏi</div>
       <div class="m">lời nói mẫu, ba màu biết dừng, câu không nên nói</div>
-    </a>
-
-    <h2>Trading</h2>
+    </a></div>
+<h2>Trading</h2>
+<div class="grid">
     <a class="item" href="https://claude.ai/artifact/5ogrYy1dckYBVUfyKVaHrT" target="_blank" data-k="orderbook sổ lệnh vàng xauusd trading trượt giá">
       <div class="t">Orderbook — sổ lệnh hoạt động thế nào</div>
       <div class="m">06/12/2026 · bid/ask, trượt giá, sổ lệnh vàng COMEX</div>
@@ -59,9 +82,9 @@
     <a class="item" href="https://claude.ai/artifact/7ZR7c1S92tybDh4dN7yQ4G" target="_blank" data-k="stop run buy sell heatmap bookmap stop loss cắt lỗ quét giá iceberg">
       <div class="t">Buy / Sell Stop Run trên Heatmap</div>
       <div class="m">09/12/2026 · lệnh stop ẩn bị kích hoạt, đọc ảnh Bookmap thật, đảo chiều hay tiếp diễn</div>
-    </a>
-
-    <h2>Công cụ AI</h2>
+    </a></div>
+<h2>Công cụ AI</h2>
+<div class="grid">
     <a class="item" href="https://claude.ai/artifact/BNqVQe71km26kQbCoyp7CV" target="_blank" data-k="gemini ultra antigravity claude google ai công cụ">
       <div class="t">Gói Gemini Ultra, Antigravity và Claude</div>
       <div class="m">06/12/2026 · gói mua được gì, hạn mức, so với Claude Code</div>
@@ -77,28 +100,30 @@
     <a class="item" href="https://claude.ai/artifact/5RRjCM7vBo3wBycAttHVMv" target="_blank" data-k="claude duet agent chủ động chu dong anthropic trợ lý bản tin sáng">
       <div class="t">Claude Duet — trợ lý chủ động</div>
       <div class="m">12/12/2026 · tự nhắn trước, máy ảo riêng, cổng xin phép, hạn mức chung</div>
-    </a>
-    <h2>Vĩ mô &amp; Thế giới</h2>
+    </a></div>
+<h2>Vĩ mô &amp; Thế giới</h2>
+<div class="grid">
     <a class="item" href="https://claude.ai/artifact/6iCTtviziTsfgasQ8qRFRS" target="_blank" data-k="the world ahead 2027 economist kinh tế học nhân xu hướng rủi ro vĩ mô trump iran đài loan trái phiếu ai vàng usd">
       <div class="t">The World Ahead 2027 (The Economist)</div>
       <div class="m">10/12/2026 · 10 chủ đề rủi ro 2027, đọc bìa đúng cách, kênh nối tới USD và vàng</div>
     </a>
+</div>
+  </section>
+  <p class="empty" id="empty" hidden>Không tìm thấy bài nào.</p>
   </div>
 </main>
 <script>
-  const q = document.getElementById('q');
-  q.addEventListener('input', () => {
-    const s = q.value.trim().toLowerCase();
-    document.querySelectorAll('#list a.item').forEach(a => {
-      const hit = !s || (a.dataset.k + ' ' + a.textContent).toLowerCase().includes(s);
-      a.style.display = hit ? '' : 'none';
-    });
-    document.querySelectorAll('#list h2').forEach(h => {
-      let n = h.nextElementSibling, any = false;
-      while (n && n.tagName !== 'H2') { if (n.style.display !== 'none') any = true; n = n.nextElementSibling; }
-      h.style.display = any ? '' : 'none';
-    });
-  });
+  const q=document.getElementById('q'),tabs=[...document.querySelectorAll('.tabs button')],secs=[...document.querySelectorAll('#list section')];
+  let cur='dmc';try{cur=localStorage.getItem('tv-nhanh')||'dmc'}catch(e){}
+  function show(){const s=q.value.trim().toLowerCase();let any=false;
+    tabs.forEach(b=>b.setAttribute('aria-selected',String(!s&&b.dataset.n===cur)));
+    secs.forEach(sec=>{sec.hidden=!s&&sec.dataset.nhanh!==cur;
+      sec.querySelectorAll('a.item').forEach(a=>{const hit=!s||(a.dataset.k+' '+a.textContent).toLowerCase().includes(s);a.style.display=hit?'':'none';if(hit&&!sec.hidden)any=true});
+      sec.querySelectorAll('h2').forEach(h=>{const g=h.nextElementSibling;const vis=[...g.querySelectorAll('a.item')].some(a=>a.style.display!=='none');h.style.display=g.style.display=vis?'':'none'});
+      sec.querySelector('.desc').style.display=s?'none':'';});
+    document.getElementById('empty').hidden=any;}
+  tabs.forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.n;q.value='';try{localStorage.setItem('tv-nhanh',cur)}catch(e){}show()}));
+  q.addEventListener('input',show);show();
 </script>
 </body>
 </html>
