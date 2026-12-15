@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi" data-register="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học · WordPress và Flatsome</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+  .d text { font-size: 13.5px; fill: currentColor; }
+  .d .s { font-size: 11.5px; opacity: .8; }
+  .d .n { font-size: 11px; font-weight: 700; fill: #c4703a; }
+  .d .box { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .d .key { fill: none; stroke: #c4703a; stroke-width: 2.5; }
+  .d .fill { fill: #c4703a; opacity: .13; stroke: #c4703a; }
+  .d .dash { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .d .arr { stroke: currentColor; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t td, table.t th { padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  details { margin: 8px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 6px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .tag { font-size: 12px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; margin-right: 6px; }
+  .note { font-size: 14px; opacity: .85; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>WordPress là bộ máy dựng trang, Flatsome là bộ áo kèm công cụ kéo thả. Anh cần 4 thứ để có website: tên miền, hosting, WordPress, theme</h1>
+  <p><strong>Một câu:</strong> WordPress là phần mềm miễn phí quản lý nội dung website; Flatsome là một theme trả phí (59 USD, mua một lần) cài lên WordPress để quyết định giao diện và cho anh kéo thả bố cục mà không cần viết code.</p>
+  <p class="note">Sau trang này anh sẽ: (1) hiểu một website chạy thế nào từ lúc khách gõ địa chỉ, (2) phân biệt tên miền, hosting, WordPress, theme, plugin, (3) biết Flatsome làm được gì và không làm gì, (4) có lộ trình 7 bước và bảng chi phí để tự dựng website Chuẩn Đạt Trading.</p>
+</header>
+
+<section>
+  <h2>Hình 1. Khách gõ địa chỉ, WordPress ghép trang rồi gửi về trong khoảng 1 đến 2 giây</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 720 300" role="img" aria-label="Đường đi của một lượt truy cập website WordPress">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <rect class="box" x="8" y="90" width="130" height="90" rx="6"/>
+      <text x="20" y="114">Khách</text>
+      <text x="20" y="134" class="s">điện thoại, máy tính</text>
+      <text x="20" y="152" class="s">gõ tên website</text>
+      <path class="arr" d="M138,120 L196,120"/><text x="146" y="110" class="n">1 hỏi</text>
+      <rect class="box" x="200" y="90" width="120" height="90" rx="6"/>
+      <text x="212" y="114">Tên miền</text>
+      <text x="212" y="134" class="s">bảng chỉ đường</text>
+      <text x="212" y="152" class="s">tên → máy chủ</text>
+      <path class="arr" d="M320,120 L378,120"/><text x="328" y="110" class="n">2 chỉ</text>
+      <rect class="key" x="382" y="20" width="330" height="230" rx="6"/>
+      <text x="394" y="44">Hosting (máy chủ thuê, bật 24/7)</text>
+      <rect class="fill" x="394" y="60" width="150" height="80" rx="5"/>
+      <text x="404" y="82">WordPress</text>
+      <text x="404" y="102" class="s">nhận yêu cầu,</text>
+      <text x="404" y="120" class="s">đi lấy nội dung</text>
+      <rect class="box" x="560" y="60" width="140" height="80" rx="5"/>
+      <text x="570" y="82">Cơ sở dữ liệu</text>
+      <text x="570" y="102" class="s">bài viết, trang,</text>
+      <text x="570" y="120" class="s">cài đặt</text>
+      <path class="arr" d="M544,92 L556,92"/><text x="570" y="158" class="n">3 lấy nội dung</text><text x="478" y="158" class="n">4 mặc áo</text>
+      <rect class="box" x="394" y="170" width="150" height="66" rx="5"/>
+      <text x="404" y="192">Theme Flatsome</text>
+      <text x="404" y="212" class="s">mặc áo: màu, bố cục</text>
+      <path class="arr" d="M468,140 L468,166"/><text x="552" y="200" class="s">ra trang</text>
+      <text x="552" y="216" class="s">hoàn chỉnh</text>
+      <path class="arr" d="M394,222 L80,222 L80,184"/>
+      <text x="170" y="240" class="n">5 gửi trang về trình duyệt</text>
+    </svg>
+    <figcaption>Fig. 1 — Nội dung nằm trong cơ sở dữ liệu, giao diện nằm trong theme. WordPress ghép hai thứ lại mỗi lần có người vào.</figcaption>
+  </figure>
+  <p>Vì nội dung và giao diện tách rời, anh đổi theme mà bài viết không mất. Đây là lý do WordPress được dùng nhiều.</p>
+</section>
+
+<section>
+  <h2>Hình 2. Website là căn nhà sáu tầng, mỗi tầng một việc</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 720 330" role="img" aria-label="Sáu lớp của một website WordPress">
+      <rect class="box" x="10" y="10" width="330" height="44" rx="5"/><text x="22" y="37">6. Nội dung: bài viết, ảnh, video của anh</text>
+      <rect class="box" x="10" y="62" width="330" height="44" rx="5"/><text x="22" y="89">5. Plugin: thêm chức năng</text>
+      <rect class="key" x="10" y="114" width="330" height="44" rx="5"/><text x="22" y="141">4. Theme (Flatsome): giao diện, bố cục</text>
+      <rect class="box" x="10" y="166" width="330" height="44" rx="5"/><text x="22" y="193">3. WordPress: bộ máy quản lý nội dung</text>
+      <rect class="box" x="10" y="218" width="330" height="44" rx="5"/><text x="22" y="245">2. Hosting: máy chủ chứa website</text>
+      <rect class="box" x="10" y="270" width="330" height="44" rx="5"/><text x="22" y="297">1. Tên miền: địa chỉ để khách tìm</text>
+      <text x="364" y="37" class="s">đồ đạc trong nhà · anh tự làm</text>
+      <text x="364" y="89" class="s">thiết bị lắp thêm: form liên hệ, SEO, sao lưu, bảo mật</text>
+      <text x="364" y="141" class="s">kiến trúc và nội thất · 59 USD, mua một lần</text>
+      <text x="364" y="193" class="s">khung nhà · miễn phí, mã nguồn mở</text>
+      <text x="364" y="245" class="s">mảnh đất thuê · trả theo năm</text>
+      <text x="364" y="297" class="s">số nhà · trả theo năm</text>
+    </svg>
+    <figcaption>Fig. 2 — Tầng 1 và 2 thuê theo năm, tầng 3 miễn phí, tầng 4 là nơi Flatsome đứng.</figcaption>
+  </figure>
+  <h3>So sánh đời thường và giới hạn của nó</h3>
+  <p>Giống thuê đất (hosting), gắn số nhà (tên miền), dựng khung nhà lắp ghép miễn phí (WordPress), rồi mua một bộ thiết kế nội thất trọn gói (Flatsome). <strong>Khác ở chỗ:</strong> nhà thật xây xong là xong; website phải cập nhật WordPress, theme, plugin đều đặn, nếu không sẽ có lỗ hổng bảo mật.</p>
+</section>
+
+<section>
+  <h2>Giải thích theo 3 bậc</h2>
+  <p><span class="tag">Bậc 1</span> WordPress giữ nội dung. Flatsome quyết định nội dung đó trông ra sao và cho anh kéo thả để sắp xếp.</p>
+  <p><span class="tag">Bậc 2</span> WordPress là hệ quản trị nội dung (CMS): anh đăng nhập vào trang quản trị, viết bài như soạn Word, bấm Đăng. Theme là gói file quy định màu, chữ, đầu trang, chân trang, kiểu trang chủ. Flatsome nổi tiếng vì kèm sẵn <strong>UX Builder</strong>: anh sửa trang ngay trên màn hình xem trước, kéo từng khối (ảnh bìa, cột, nút, bảng giá) vào vị trí. Flatsome sinh ra cho cửa hàng trực tuyến (dùng với plugin WooCommerce) nhưng làm trang giới thiệu, blog, trang thu khách đều được.</p>
+  <p><span class="tag">Bậc 3</span> Ba điểm kỹ thuật nên biết trước khi làm:</p>
+  <ul>
+    <li><strong>WordPress.org khác WordPress.com.</strong> Bản .org là phần mềm tự cài trên hosting của anh, cài được Flatsome. Bản .com là dịch vụ thuê trọn gói, gói thấp không cho cài theme ngoài.</li>
+    <li><strong>Child theme.</strong> Là một theme con rỗng, thừa hưởng Flatsome. Mọi chỉnh sửa code đặt ở đây để khi Flatsome cập nhật không bị ghi đè. Trình cài đặt của Flatsome tạo sẵn child theme cho anh.</li>
+    <li><strong>Khoá chặt vào theme.</strong> Trang dựng bằng UX Builder lưu dưới dạng mã ngắn (shortcode) riêng của Flatsome. Sau này đổi sang theme khác, bài viết vẫn còn nhưng bố cục các trang dựng bằng UX Builder phải làm lại.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Hình 3. Trong Flatsome có ba công cụ, mỗi công cụ sửa một vùng của trang</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 720 320" role="img" aria-label="Ba vùng của trang và công cụ Flatsome tương ứng">
+      <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <rect class="box" x="10" y="10" width="330" height="300" rx="6"/>
+      <rect class="fill" x="22" y="22" width="306" height="40" rx="4"/><text x="32" y="47">Đầu trang: logo · menu · nút liên hệ</text>
+      <rect class="key" x="22" y="72" width="306" height="178" rx="4"/>
+      <text x="32" y="94">Thân trang</text>
+      <rect class="dash" x="32" y="104" width="286" height="60" rx="3"/><text x="40" y="122" class="s">Section: ảnh bìa + tiêu đề + nút</text>
+      <rect class="dash" x="32" y="172" width="286" height="68" rx="3"/><text x="40" y="188" class="s">Row (hàng) chia 3 Column (cột)</text>
+      <rect class="box" x="40" y="196" width="84" height="36" rx="3"/><text x="50" y="218" class="s">Khối 1</text>
+      <rect class="box" x="134" y="196" width="84" height="36" rx="3"/><text x="144" y="218" class="s">Khối 2</text>
+      <rect class="box" x="228" y="196" width="84" height="36" rx="3"/><text x="238" y="218" class="s">Khối 3</text>
+      <rect class="fill" x="22" y="260" width="306" height="40" rx="4"/><text x="32" y="285">Chân trang: liên hệ · miễn trừ rủi ro</text>
+      <path d="M340,42 L392,42" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#b)"/>
+      <text x="398" y="38">Header Builder</text>
+      <text x="398" y="56" class="s">kéo thả logo, menu, nút vào đầu trang</text>
+      <path d="M340,160 L392,160" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#b)"/>
+      <text x="398" y="148">UX Builder</text>
+      <text x="398" y="166" class="s">xếp Section → Row → Column → khối nội dung</text>
+      <text x="398" y="184" class="s">sửa ngay trên màn hình xem trước</text>
+      <path d="M340,280 L392,280" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#b)"/>
+      <text x="398" y="268">UX Blocks + Theme Options</text>
+      <text x="398" y="286" class="s">khối dùng lại nhiều nơi; màu, chữ toàn site</text>
+    </svg>
+    <figcaption>Fig. 3 — Mọi trang Flatsome đều xếp theo một quy tắc: Section chứa Row, Row chia Column, Column chứa khối nội dung.</figcaption>
+  </figure>
+  <p>Nắm quy tắc Section → Row → Column là anh đọc được cấu trúc mọi trang mẫu của Flatsome và sửa theo ý.</p>
+</section>
+
+<section>
+  <h2>Ví dụ có số: chi phí năm đầu cho website Chuẩn Đạt Trading</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th>Khoản</th><th>Chi phí tham khảo</th><th>Trả thế nào</th><th>Độ chắc</th></tr>
+    <tr><td>Tên miền .com</td><td>khoảng 150.000đ năm đầu, gia hạn khoảng 454.000đ/năm (Hostinger, chưa VAT)</td><td>Hằng năm</td><td>Sự thật, giá từng nhà khác nhau</td></tr>
+    <tr><td>Hosting WordPress gói phổ thông</td><td>khoảng 1 đến 2 triệu đồng/năm</td><td>Hằng năm</td><td>Ước lượng của tôi, xem bảng giá trước khi mua</td></tr>
+    <tr><td>WordPress</td><td>0đ</td><td>Miễn phí</td><td>Sự thật</td></tr>
+    <tr><td>Flatsome bản quyền</td><td>59 USD (khoảng 1,5 triệu đồng), dùng cho 1 website, cập nhật trọn đời</td><td>Một lần</td><td>Giá trên ThemeForest; thời hạn hỗ trợ 6 tháng theo nguồn thứ ba</td></tr>
+    <tr><td>Plugin cơ bản (form, SEO, sao lưu, bảo mật)</td><td>0đ với bản miễn phí</td><td>Miễn phí</td><td>Sự thật</td></tr>
+    <tr><td><strong>Tổng năm đầu</strong></td><td><strong>khoảng 2,7 đến 3,7 triệu đồng</strong></td><td></td><td>Ước lượng</td></tr>
+    <tr><td><strong>Từ năm 2</strong></td><td><strong>khoảng 1,5 đến 2,5 triệu đồng/năm</strong></td><td></td><td>Ước lượng</td></tr>
+  </table>
+  </div>
+  <p class="note">Giá khuyến mãi năm đầu thường thấp hơn giá gia hạn. So sánh giá gia hạn trước khi chọn nhà cung cấp.</p>
+</section>
+
+<section>
+  <h2>Flatsome có hợp với Chuẩn Đạt Trading không (ý kiến của tôi)</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th>Phương án</th><th>Hợp khi</th><th>Điểm yếu</th></tr>
+    <tr><td><strong>WordPress + Flatsome</strong></td><td>Anh muốn tự kéo thả, nhiều mẫu sẵn, cộng đồng Việt Nam dùng nhiều nên dễ tìm hướng dẫn và người hỗ trợ; sau này có thể bán khoá học, tài liệu</td><td>Mạnh nhất ở bán hàng, phần đó anh chưa cần; bị khoá vào UX Builder</td></tr>
+    <tr><td>WordPress + theme miễn phí (Astra, Kadence, GeneratePress)</td><td>Chỉ cần blog và vài trang giới thiệu, muốn nhẹ và không tốn tiền theme</td><td>Ít mẫu đẹp sẵn hơn, kéo thả kém trực quan hơn</td></tr>
+    <tr><td>Trang tĩnh do Claude Code dựng</td><td>Chỉ cần 1 đến 3 trang giới thiệu, hiếm khi sửa</td><td>Mỗi lần đăng bài phải nhờ công cụ; không có trang quản trị</td></tr>
+  </table>
+  </div>
+  <p>Khuyến nghị: nếu mục tiêu là website có blog nhận định, trang giới thiệu và form thu khách, <strong>WordPress + Flatsome là lựa chọn hợp lý</strong>, với điều kiện anh mua bản quyền thật. Nếu chỉ cần một trang đích, chưa cần WordPress.</p>
+</section>
+
+<section>
+  <h2>Lầm tưởng và sự thật</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th>Lầm tưởng</th><th>Sự thật</th></tr>
+    <tr><td>Mua Flatsome là có website.</td><td>Flatsome chỉ là tầng 4. Anh vẫn cần tên miền, hosting và cài WordPress trước.</td></tr>
+    <tr><td>Tải Flatsome "nulled" miễn phí cũng như nhau.</td><td>Bản lậu thường bị cài cửa hậu và tài khoản quản trị ẩn (Sucuri, Wordfence). Mã độc có thể lây sang theme khác và vẫn còn sau khi xoá. Website tài chính bị chèn link lạ là mất uy tín ngay.</td></tr>
+    <tr><td>Kéo thả nên không cần học gì.</td><td>Cần hiểu Section → Row → Column và cách chỉnh cho màn hình điện thoại. Mất vài buổi.</td></tr>
+    <tr><td>Dựng xong là để yên.</td><td>Phải cập nhật WordPress, theme, plugin và sao lưu định kỳ.</td></tr>
+    <tr><td>WordPress lỗi thời.</td><td>Khoảng 40% website trên thế giới chạy WordPress (số liệu W3Techs qua các bài tổng hợp cuối 2026; thị phần đang giảm nhẹ từ đỉnh 43,6%).</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Lộ trình 7 bước tự dựng</h2>
+  <ol>
+    <li><strong>Viết ra mục tiêu website</strong> trong 1 dòng và liệt kê 4 đến 5 trang cần có: Trang chủ, Giới thiệu, Nhận định (blog), Liên hệ, Miễn trừ rủi ro.</li>
+    <li><strong>Mua tên miền</strong> ngắn, dễ đọc, đứng tên chính anh.</li>
+    <li><strong>Thuê hosting</strong> có cài WordPress một chạm và chứng chỉ SSL miễn phí (ổ khoá https).</li>
+    <li><strong>Cài WordPress</strong>, đặt mật khẩu quản trị mạnh, bật xác thực hai lớp.</li>
+    <li><strong>Mua Flatsome trên ThemeForest</strong>, tải file, cài theme, chạy trình cài đặt và tạo child theme.</li>
+    <li><strong>Nhập một trang mẫu</strong> gần ý anh nhất, rồi thay chữ, ảnh, màu thương hiệu. Sửa mẫu nhanh hơn dựng từ trang trắng.</li>
+    <li><strong>Cài 4 plugin nền</strong>: form liên hệ, SEO, sao lưu tự động, bảo mật. Kiểm tra trên điện thoại rồi mới công bố.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Rủi ro</h2>
+  <ul>
+    <li><strong>Bản lậu:</strong> rủi ro lớn nhất và phổ biến nhất ở Việt Nam. Người làm web thuê giá rẻ hay cài bản lậu; anh nên yêu cầu mã bản quyền đứng tên mình.</li>
+    <li><strong>Quyền sở hữu:</strong> tên miền và hosting phải đăng ký bằng email của anh, không phải của người làm hộ.</li>
+    <li><strong>Tốc độ:</strong> nhiều plugin và ảnh nặng làm trang chậm. Giữ dưới khoảng 10 đến 15 plugin, nén ảnh trước khi đăng (con số là kinh nghiệm chung, không phải quy chuẩn).</li>
+    <li><strong>Nội dung tài chính:</strong> trang nào có nhận định thị trường cũng nên có dòng miễn trừ rủi ro, không cam kết lợi nhuận.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Tự kiểm tra</h2>
+  <details><summary>1. Bốn thứ tối thiểu để có website WordPress là gì?</summary><p>Tên miền, hosting, WordPress, theme. Plugin và nội dung thêm vào sau.</p></details>
+  <details><summary>2. Vì sao đổi theme mà bài viết không mất?</summary><p>Bài viết nằm trong cơ sở dữ liệu của WordPress, theme chỉ quyết định cách hiển thị.</p></details>
+  <details><summary>3. Vậy cái gì sẽ mất khi bỏ Flatsome?</summary><p>Bố cục các trang dựng bằng UX Builder, vì chúng lưu bằng mã ngắn riêng của Flatsome.</p></details>
+  <details><summary>4. Child theme để làm gì?</summary><p>Giữ các chỉnh sửa code riêng không bị ghi đè khi Flatsome cập nhật.</p></details>
+  <details><summary>5. Vì sao không dùng bản nulled dù nó miễn phí?</summary><p>Thường có cửa hậu và tài khoản quản trị ẩn, không được cập nhật vá lỗi, và mã độc có thể còn lại sau khi xoá theme.</p></details>
+</section>
+
+<section>
+  <h2>Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://themeforest.net/item/flat-responsive-woocommerce-theme/5484319">ThemeForest — Flatsome (giá 59 USD, lượt bán, nhật ký phiên bản)</a></li>
+    <li><a href="https://docs.uxthemes.com/category/9-video-tutorials">UX Themes Docs — tài liệu và video hướng dẫn chính thức của Flatsome</a></li>
+    <li><a href="https://barn2.com/blog/wordpress-market-share/">Barn2 — thị phần WordPress 2026 (tổng hợp từ W3Techs)</a></li>
+    <li><a href="https://searchenginejournal.com/wordpress-market-share-in-decline/576042/">Search Engine Journal — thị phần WordPress đang giảm</a></li>
+    <li><a href="https://blog.sucuri.net/2020/07/pirated-wordpress-plugins-bundled-with-backdoors.html">Sucuri — plugin, theme lậu kèm cửa hậu</a></li>
+    <li><a href="https://www.wordfence.com/blog/2021/07/nulled-wordpress-plugins/">Wordfence — rủi ro của plugin, theme nulled</a></li>
+    <li><a href="https://www.malcare.com/blog/nulled-wordpress-themes-plugins/">MalCare — mã độc từ theme nulled lây sang theme khác</a></li>
+    <li><a href="https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-themes/Flatsome">Wordfence — các lỗ hổng đã vá của Flatsome (lý do cần cập nhật)</a></li>
+    <li><a href="https://www.hostinger.com/vn/tld/ten-mien-com">Hostinger — giá tên miền .com tại Việt Nam</a></li>
+  </ul>
+  <p class="note">Chưa kiểm chứng trực tiếp: thời hạn hỗ trợ 6 tháng của giấy phép Regular (theo bài đánh giá bên thứ ba), giá hosting (ước lượng). Xem lại trên trang bán trước khi thanh toán.</p>
+</section>
+
+</main>
+</body>
+</html>
