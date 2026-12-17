@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="vi" data-register="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học · Netlify</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+  .d text { font-size: 13.5px; fill: currentColor; }
+  .d .s { font-size: 11.5px; opacity: .8; }
+  .d .n { font-size: 12px; font-weight: 700; fill: #c4703a; }
+  .d .box { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .d .key { fill: none; stroke: #c4703a; stroke-width: 2.5; }
+  .d .fill { fill: #c4703a; opacity: .13; stroke: #c4703a; }
+  .d .bar { fill: currentColor; opacity: .35; }
+  .d .barK { fill: #c4703a; }
+  .d .arr { stroke: currentColor; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t td, table.t th { padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  details { margin: 8px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 6px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .tag { font-size: 12px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; margin-right: 6px; }
+  .note { font-size: 14px; opacity: .85; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Netlify: anh đẩy file lên GitHub, Netlify tự dựng website và phát nó từ các máy chủ khắp thế giới. Không cần thuê hosting, không chạy được WordPress</h1>
+  <p><strong>Một câu:</strong> Netlify là dịch vụ đưa website lên mạng cho các trang "dựng sẵn" (file HTML, CSS, JavaScript). Mỗi lần mã nguồn trên GitHub thay đổi, Netlify tự dựng lại và công bố bản mới trong khoảng một phút. Có gói miễn phí.</p>
+  <p class="note">Sau trang này anh sẽ: (1) hiểu đường đi từ file trên máy tới website công khai, (2) thấy Netlify khác hosting WordPress ở đâu, (3) tính được gói miễn phí đủ cho bao nhiêu lượt xem, (4) biết khi nào nên chọn Netlify cho Chuẩn Đạt Trading và khi nào không.</p>
+</header>
+
+<section>
+  <h2>Hình 1. Sửa file, đẩy lên GitHub, một phút sau website đổi</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 720 230" role="img" aria-label="Đường đi từ mã nguồn tới website trên Netlify">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <rect class="box" x="8" y="40" width="130" height="90" rx="6"/>
+      <text x="18" y="64">Anh / Claude</text>
+      <text x="18" y="84" class="s">sửa file trang</text>
+      <text x="18" y="102" class="s">web trên máy</text>
+      <path class="arr" d="M138,85 L176,85"/><text x="142" y="76" class="n">1 đẩy</text>
+      <rect class="box" x="180" y="40" width="120" height="90" rx="6"/>
+      <text x="190" y="64">GitHub</text>
+      <text x="190" y="84" class="s">kho mã nguồn</text>
+      <text x="190" y="102" class="s">giữ mọi phiên bản</text>
+      <path class="arr" d="M300,85 L338,85"/><text x="303" y="76" class="n">2 báo</text>
+      <rect class="key" x="342" y="20" width="240" height="130" rx="6"/>
+      <text x="354" y="44">Netlify</text>
+      <rect class="fill" x="354" y="56" width="100" height="80" rx="5"/>
+      <text x="362" y="78">Dựng</text>
+      <text x="362" y="98" class="s">chạy lệnh build</text>
+      <text x="362" y="116" class="s">ra bộ file mới</text>
+      <rect class="fill" x="470" y="56" width="100" height="80" rx="5"/>
+      <text x="478" y="78">Phát</text>
+      <text x="478" y="98" class="s">chép lên máy</text>
+      <text x="478" y="116" class="s">chủ nhiều nước</text>
+      <path class="arr" d="M454,96 L466,96"/>
+      <path class="arr" d="M582,85 L620,85"/><text x="584" y="76" class="n">4 gửi</text>
+      <rect class="box" x="624" y="40" width="88" height="90" rx="6"/>
+      <text x="634" y="64">Khách</text>
+      <text x="634" y="84" class="s">nhận file từ</text>
+      <text x="634" y="102" class="s">máy chủ gần</text>
+      <text x="354" y="172" class="n">3 dựng xong mới đổi bản, đổi một lần cả bộ</text>
+      <text x="8" y="200" class="s">Bản cũ vẫn được giữ. Bấm một nút là quay về bản trước.</text>
+      <text x="8" y="218" class="s">Mỗi bản nháp (nhánh thử, pull request) có một đường link riêng để xem trước.</text>
+    </svg>
+    <figcaption>Fig. 1 — Anh không tải file lên máy chủ bằng tay. GitHub là nguồn duy nhất, Netlify lo phần còn lại.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Hình 2. Hosting WordPress nấu món khi khách gọi; Netlify bày sẵn món đã nấu</h2>
+  <div class="grid2">
+    <figure>
+      <svg class="d" viewBox="0 0 340 210" role="img" aria-label="Hosting WordPress ghép trang mỗi lượt xem">
+        <text x="10" y="20">Hosting WordPress</text>
+        <rect class="box" x="10" y="40" width="80" height="50" rx="5"/><text x="20" y="70">Khách</text>
+        <rect class="box" x="130" y="40" width="90" height="50" rx="5"/><text x="140" y="62">PHP</text><text x="140" y="80" class="s">ghép trang</text>
+        <rect class="box" x="250" y="40" width="80" height="50" rx="5"/><text x="260" y="62">Cơ sở</text><text x="260" y="80" class="s">dữ liệu</text>
+        <path class="arr" d="M90,65 L126,65"/><path class="arr" d="M220,65 L246,65"/>
+        <text x="10" y="120" class="s">Mỗi lượt xem: máy chủ chạy code, đọc dữ liệu,</text>
+        <text x="10" y="138" class="s">ghép trang rồi mới gửi.</text>
+        <text x="10" y="166" class="n">Có trang quản trị, đăng bài như soạn Word</text>
+        <text x="10" y="186" class="n">Phải cập nhật, vá lỗi, sao lưu</text>
+      </svg>
+      <figcaption>Fig. 2a — Linh hoạt, nhưng có máy chủ để chăm và để bị tấn công.</figcaption>
+    </figure>
+    <figure>
+      <svg class="d" viewBox="0 0 340 210" role="img" aria-label="Netlify phát file dựng sẵn">
+        <text x="10" y="20">Netlify</text>
+        <rect class="box" x="10" y="40" width="80" height="50" rx="5"/><text x="20" y="70">Khách</text>
+        <rect class="key" x="130" y="40" width="200" height="50" rx="5"/><text x="140" y="62">File đã dựng sẵn</text><text x="140" y="80" class="s">trên máy chủ gần khách</text>
+        <path class="arr" d="M90,65 L126,65"/>
+        <text x="10" y="120" class="s">Mỗi lượt xem: chỉ gửi file. Việc ghép trang</text>
+        <text x="10" y="138" class="s">đã làm một lần lúc dựng.</text>
+        <text x="10" y="166" class="n">Nhanh, gần như không có gì để hack</text>
+        <text x="10" y="186" class="n">Không có trang quản trị, sửa là sửa file</text>
+      </svg>
+      <figcaption>Fig. 2b — Ít bộ phận chuyển động hơn, đổi lại ít tiện nghi hơn.</figcaption>
+    </figure>
+  </div>
+  <p><strong>Hệ quả quan trọng:</strong> WordPress cần PHP và cơ sở dữ liệu chạy liên tục, nên <strong>WordPress + Flatsome không đặt lên Netlify được</strong>. Hai con đường này loại trừ nhau; anh chọn một.</p>
+</section>
+
+<section>
+  <h2>Giải thích theo 3 bậc</h2>
+  <p><span class="tag">Bậc 1</span> Netlify là nơi đặt website miễn phí cho trang dựng sẵn, tự cập nhật mỗi khi mã nguồn đổi.</p>
+  <p><span class="tag">Bậc 2</span> Anh nối Netlify với một kho GitHub. Từ đó mỗi lần có thay đổi, Netlify kéo mã về, chạy lệnh dựng (nếu có), rồi chép kết quả lên mạng máy chủ đặt ở nhiều nước (CDN). Khách ở Việt Nam nhận file từ máy chủ gần Việt Nam. Netlify cấp sẵn địa chỉ dạng <code>ten.netlify.app</code> và chứng chỉ https; anh gắn tên miền riêng sau cũng được.</p>
+  <p><span class="tag">Bậc 3</span> Bốn khái niệm anh sẽ gặp:</p>
+  <ul>
+    <li><strong>Atomic deploy:</strong> bản mới chỉ lên sóng khi toàn bộ file đã tải xong. Khách không bao giờ thấy website nửa cũ nửa mới. Mỗi bản là một ảnh chụp đầy đủ, nên quay về bản cũ là tức thì.</li>
+    <li><strong>Deploy preview:</strong> mỗi nhánh thử hoặc pull request có link xem trước riêng. Anh duyệt trên điện thoại rồi mới cho lên trang chính.</li>
+    <li><strong>Forms và Functions:</strong> trang tĩnh vẫn nhận được form liên hệ (Netlify hứng dữ liệu hộ) và chạy được đoạn code nhỏ phía máy chủ khi cần (ví dụ gửi dữ liệu form sang Telegram).</li>
+    <li><strong>Credit:</strong> từ 2025 Netlify tính mọi thứ bằng một loại điểm chung. Dựng bản mới, băng thông, code chạy phía máy chủ đều trừ điểm.</li>
+  </ul>
+  <h3>So sánh đời thường và giới hạn của nó</h3>
+  <p>Hosting WordPress giống quán ăn có bếp: khách gọi mới nấu. Netlify giống quầy bán đồ đóng hộp có chi nhánh khắp nơi: món làm sẵn ở xưởng, khách tới là lấy ngay. <strong>Khác ở chỗ:</strong> muốn đổi món anh phải quay về xưởng (sửa mã, dựng lại), không đứng tại quầy mà sửa được.</p>
+</section>
+
+<section>
+  <h2>Hình 3. Gói miễn phí có 300 credit mỗi tháng, hết là website tạm dừng</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 700 200" role="img" aria-label="Một cách tiêu 300 credit">
+      <text x="10" y="24">Ví dụ một tháng của trang giới thiệu Chuẩn Đạt Trading</text>
+      <rect class="barK" x="10" y="44" width="330" height="34"/>
+      <rect class="bar" x="340" y="44" width="330" height="34"/>
+      <text x="18" y="66" style="fill:#fff">10 lần cập nhật = 150</text>
+      <text x="348" y="66">7,5 GB băng thông = 150</text>
+      <path d="M10,92 L670,92" stroke="currentColor" stroke-width="1"/>
+      <path d="M10,86 L10,98 M670,86 L670,98" stroke="currentColor" stroke-width="1"/>
+      <text x="300" y="112" class="n">300 credit</text>
+      <text x="10" y="142" class="s">1 lần đưa bản mới lên trang chính = 15 credit. Bản lỗi và quay về bản cũ không tính.</text>
+      <text x="10" y="162" class="s">1 GB băng thông = 20 credit. Nếu mỗi lượt xem nặng 2 MB thì 7,5 GB ≈ 3.750 lượt xem.</text>
+      <text x="10" y="182" class="s">Form liên hệ: miễn phí từ 14/4/2026.</text>
+    </svg>
+    <figcaption>Fig. 3 — Cập nhật càng nhiều thì còn càng ít điểm cho khách xem, và ngược lại.</figcaption>
+  </figure>
+  <div class="scroll">
+  <table class="t">
+    <tr><th>Gói</th><th>Giá/tháng</th><th>Credit</th><th>Hết credit thì</th></tr>
+    <tr><td>Free</td><td>0 USD</td><td>300</td><td>Website tạm dừng tới tháng sau; không mua thêm được</td></tr>
+    <tr><td>Personal</td><td>9 USD</td><td>1.000</td><td>Mua thêm 500 credit giá 5 USD; tự nạp mặc định tắt</td></tr>
+    <tr><td>Pro</td><td>20 USD</td><td>3.000</td><td>Mua thêm 1.500 credit giá 10 USD; thêm thành viên không giới hạn</td></tr>
+  </table>
+  </div>
+  <p class="note">Số liệu từ tài liệu Netlify và các bài tổng hợp cuối 2026; tôi chưa đối chiếu được với trang giá đang hiển thị. Con số 2 MB mỗi lượt xem là giả định của tôi; trang nhiều ảnh nặng sẽ tốn hơn. Anh xem lại trang giá trước khi dựa vào.</p>
+</section>
+
+<section>
+  <h2>Netlify so với hai lựa chọn cùng loại</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th></th><th>Netlify</th><th>Cloudflare Pages</th><th>Vercel</th></tr>
+    <tr><td>Gói miễn phí</td><td>300 credit, hết thì dừng</td><td>Lượt xem file tĩnh không giới hạn; 500 lần dựng/tháng</td><td>Khoảng 100 GB băng thông</td></tr>
+    <tr><td>Dùng cho việc kinh doanh ở gói miễn phí</td><td>Được</td><td>Được</td><td>Không, gói Hobby chỉ cho mục đích cá nhân</td></tr>
+    <tr><td>Điểm mạnh</td><td>Form có sẵn, dễ nhất cho người mới, link xem trước</td><td>Rẻ nhất khi đông khách</td><td>Hợp nhất với Next.js</td></tr>
+    <tr><td>Điểm yếu</td><td>Trần miễn phí thấp nếu trang nặng hoặc đông khách</td><td>Giao diện kỹ thuật hơn, không có form sẵn</td><td>Phải trả tiền nếu dùng thương mại</td></tr>
+  </table>
+  </div>
+  <p class="note">Bảng này tổng hợp từ các bài so sánh của cộng đồng, số liệu giữa các nguồn không khớp hoàn toàn.</p>
+</section>
+
+<section>
+  <h2>Lầm tưởng và sự thật</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th>Lầm tưởng</th><th>Sự thật</th></tr>
+    <tr><td>Netlify là một loại hosting, cài WordPress lên được.</td><td>Netlify không chạy PHP và cơ sở dữ liệu kiểu WordPress cần. Nó chỉ phát file dựng sẵn và chạy các đoạn code nhỏ.</td></tr>
+    <tr><td>Miễn phí nghĩa là không giới hạn.</td><td>300 credit mỗi tháng. Hết là website dừng, không tự tính tiền nhưng cũng không ai vào được.</td></tr>
+    <tr><td>Trang tĩnh thì không có form, không thu được khách.</td><td>Netlify Forms nhận dữ liệu form mà không cần viết phần máy chủ.</td></tr>
+    <tr><td>Phải biết lập trình mới dùng được.</td><td>Người dựng và sửa trang có thể là Claude Code. Anh cần hiểu quy trình ở Hình 1 và biết duyệt link xem trước.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Chọn đường nào cho website Chuẩn Đạt Trading (ý kiến của tôi)</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th>Tình huống</th><th>Nên chọn</th><th>Vì sao</th></tr>
+    <tr><td>1 đến 5 trang: giới thiệu, dịch vụ, form thu khách, miễn trừ rủi ro</td><td><strong>Trang tĩnh + Netlify</strong></td><td>0 đồng hosting, nhanh, gần như không phải bảo trì. Claude Code dựng và sửa ngay trong repo anh đang có.</td></tr>
+    <tr><td>Blog nhận định đăng hằng ngày, anh muốn tự đăng bằng điện thoại</td><td><strong>WordPress + Flatsome</strong></td><td>Có trang quản trị. Mỗi bài trên Netlify là một lần dựng 15 credit; 30 bài một tháng đã hết 450 credit, vượt gói miễn phí.</td></tr>
+    <tr><td>Chưa chắc cần gì</td><td>Bắt đầu bằng Netlify</td><td>Không mất tiền, một buổi là có trang. Sau này chuyển sang WordPress vẫn giữ nguyên tên miền.</td></tr>
+  </table>
+  </div>
+  <h3>5 bước làm thử</h3>
+  <ol>
+    <li>Tạo tài khoản Netlify bằng chính tài khoản GitHub của anh.</li>
+    <li>Nhờ Claude Code dựng một trang giới thiệu trong một thư mục của repo (hoặc repo riêng).</li>
+    <li>Trong Netlify chọn "Import from Git", trỏ vào repo và thư mục đó.</li>
+    <li>Mở link <code>ten.netlify.app</code> trên điện thoại để kiểm tra. Thêm form liên hệ.</li>
+    <li>Khi ưng, mua tên miền và gắn vào trong phần Domain của Netlify.</li>
+  </ol>
+  <p class="note">Netlify có máy chủ MCP chính thức để Claude Code tự triển khai. Nếu dùng, nên giữ chế độ hỏi trước với các thao tác đưa bản lên trang chính hoặc đổi cài đặt.</p>
+</section>
+
+<section>
+  <h2>Rủi ro</h2>
+  <ul>
+    <li><strong>Hết credit giữa tháng:</strong> website dừng đúng lúc có khách. Nén ảnh, gom nhiều sửa đổi vào một lần cập nhật, và theo dõi số credit.</li>
+    <li><strong>Repo công khai:</strong> repo của anh đang công khai. Mọi thứ đặt trong thư mục website ai cũng đọc được; không để tài liệu nội bộ ở đó.</li>
+    <li><strong>Phụ thuộc người sửa:</strong> không có trang quản trị, mỗi lần đổi chữ phải sửa file. Chấp nhận được nếu trang ít thay đổi.</li>
+    <li><strong>Giá đã đổi một lần:</strong> Netlify chuyển sang tính credit năm 2025. Chính sách gói miễn phí có thể đổi tiếp.</li>
+    <li><strong>Nội dung tài chính:</strong> trang nào cũng nên có dòng miễn trừ rủi ro, không cam kết lợi nhuận.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Tự kiểm tra</h2>
+  <details><summary>1. Vì sao WordPress không chạy trên Netlify?</summary><p>WordPress cần PHP và cơ sở dữ liệu chạy mỗi lượt xem. Netlify chỉ phát file đã dựng sẵn.</p></details>
+  <details><summary>2. Atomic deploy bảo vệ anh khỏi điều gì?</summary><p>Khách không bao giờ thấy website nửa cũ nửa mới, và anh quay về bản trước được ngay.</p></details>
+  <details><summary>3. 300 credit đủ cho bao nhiêu lần cập nhật nếu không ai xem?</summary><p>20 lần, vì mỗi lần đưa bản lên trang chính tốn 15 credit.</p></details>
+  <details><summary>4. Hết credit ở gói Free thì sao?</summary><p>Website tạm dừng tới kỳ sau. Không bị tính tiền, không mua thêm được.</p></details>
+  <details><summary>5. Khi nào WordPress hợp hơn Netlify?</summary><p>Khi anh đăng bài thường xuyên và muốn tự đăng qua trang quản trị, không qua sửa file.</p></details>
+</section>
+
+<section>
+  <h2>Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://docs.netlify.com/start/understand-builds-and-deploys/">Netlify Docs — hiểu về build và deploy</a></li>
+    <li><a href="https://docs.netlify.com/deploy/deploy-overview">Netlify Docs — tổng quan deploy</a></li>
+    <li><a href="https://www.netlify.com/blog/2021/02/23/terminology-explained-atomic-and-immutable-deploys/">Netlify Blog — atomic và immutable deploy</a></li>
+    <li><a href="https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/">Netlify Docs — các gói tính theo credit</a></li>
+    <li><a href="https://gautamkhorana.com/blog/netlify-free-tier-limits-2026/">Gautam Khorana — giới hạn gói miễn phí 2026</a></li>
+    <li><a href="https://www.layer3labs.io/guides/is-netlify-worth-it">Layer3 Labs — bài toán credit ở các mức 0, 9, 20 USD</a></li>
+    <li><a href="https://dev.to/lazydev_oh/vercel-vs-netlify-vs-cloudflare-pages-2026-deep-comparison-with-real-numbers-8pl">DEV — so sánh Vercel, Netlify, Cloudflare Pages 2026</a></li>
+    <li><a href="https://docs.netlify.com/build/build-with-ai/agent-setup-guides/set-up-claude-code-for-netlify/">Netlify Docs — cài Claude Code cho Netlify</a></li>
+    <li><a href="https://www.techradar.com/reviews/netlify">TechRadar — đánh giá Netlify</a></li>
+  </ul>
+  <p class="note">Chưa kiểm chứng trực tiếp: trang giá hiện hành của Netlify, và việc WordPress không chạy trên Netlify là kiến thức chung của tôi về nền tảng này, không lấy từ một trang tài liệu cụ thể trong lần tra cứu này.</p>
+</section>
+
+</main>
+</body>
+</html>
