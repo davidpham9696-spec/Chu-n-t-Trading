@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học · Media: lộ trình editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--fg:#131722;--mute:#5d6577;--line:#dfe3eb;--soft:#eef1f6;--acc:#b7860b;--acc2:#f0b90b;--g:#0e9f8e;--b:#2962ff;--r:#d84a45}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e14;--card:#141a25;--fg:#e6e9f0;--mute:#8b93a7;--line:#232a38;--soft:#1a2130;--acc:#f0b90b;--acc2:#f0b90b;--g:#26a69a;--b:#5b9cf6;--r:#ef5350}}
+:root[data-theme="dark"]{--bg:#0b0e14;--card:#141a25;--fg:#e6e9f0;--mute:#8b93a7;--line:#232a38;--soft:#1a2130;--acc:#f0b90b;--acc2:#f0b90b;--g:#26a69a;--b:#5b9cf6;--r:#ef5350}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.65 "Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 80px}
+.k{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+h1{font-size:clamp(26px,4.2vw,38px);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 10px}
+h3{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px;font-weight:600}
+p{margin:10px 0;max-width:760px}.mute{color:var(--mute);font-size:14.5px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.warn{border-left:3px solid var(--acc2);background:var(--soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:15px;margin:14px 0;max-width:760px}
+figure{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+figure svg{width:100%;height:auto;display:block}figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
+svg text{fill:var(--fg);font:13px "Be Vietnam Pro",sans-serif}svg .s{font-size:11.5px;fill:var(--mute)}svg .b{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14.5px;display:block;overflow-x:auto}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mute)}
+.tag.ok{border-color:var(--g);color:var(--g)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.wk b{display:block;color:var(--acc);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+details{margin:8px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);max-width:760px}summary{cursor:pointer;font-weight:600}
+li{margin:6px 0}a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<p class="k">Nhánh Media · bài mở đầu</p>
+<h1>Muốn dẫn đầu mảng edit ở Việt Nam: học 5 tầng kỹ năng, theo đúng người, và ra sản phẩm mỗi tuần</h1>
+<p><strong>Một câu:</strong> clip "đẹp" kiểu motion graphic + sound effect là kết quả của năm tầng kỹ năng xếp chồng lên nhau. AI chỉ tăng tốc từng tầng, không thay được tầng nào.</p>
+<p class="mute">Bản 22/12/2026. Số liệu kênh lấy từ vidIQ cùng ngày. Giá và tính năng công cụ AI đổi nhanh, kiểm lại trước khi mua.</p>
+
+<div class="warn"><strong>Về 3 reel Facebook anh gửi:</strong> tôi không mở được link Facebook từ phiên này (cần đăng nhập, công cụ xem video ngắn của tôi chỉ hỗ trợ Instagram, TikTok, YouTube). Anh gửi file video hoặc link Instagram/TikTok của cùng clip, tôi sẽ bóc từng cảnh: nhịp cắt, kiểu chữ, hiệu ứng, âm thanh.</div>
+
+<h2>Hình 1. Năm tầng kỹ năng của một editor làm motion</h2>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="Năm tầng kỹ năng">
+  <g font-size="13">
+  <rect x="20" y="236" width="680" height="48" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="36" y="258" class="b">1 · Kể chuyện và nhịp cắt</text><text x="36" y="275" class="s">hook 3 giây đầu, cắt theo ý, giữ người xem. Thiếu tầng này thì hiệu ứng đẹp cũng bị lướt.</text>
+  <rect x="60" y="182" width="600" height="48" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="76" y="204" class="b">2 · Motion design (After Effects)</text><text x="76" y="221" class="s">chữ động, easing, graph editor, bố cục. Đây là thứ làm clip "trông đắt tiền".</text>
+  <rect x="100" y="128" width="520" height="48" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="116" y="150" class="b">3 · Sound design</text><text x="116" y="167" class="s">whoosh, hit, nền, mix. Mỗi chuyển động có một âm thanh đi kèm.</text>
+  <rect x="140" y="74" width="440" height="48" rx="8" fill="var(--soft)" stroke="var(--acc2)" stroke-width="2"/><text x="156" y="96" class="b">4 · AI trong dây chuyền</text><text x="156" y="113" class="s">ảnh, video, giọng đọc, nâng nét, tách nền bằng AI</text>
+  <rect x="180" y="20" width="360" height="48" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="196" y="42" class="b">5 · VFX và 3D</text><text x="196" y="59" class="s">tracking, ghép cảnh, Blender. Cho dự án lớn.</text>
+  </g>
+</svg>
+<figcaption>Học từ dưới lên. Người mới hay nhảy thẳng lên tầng 4 (AI) nên sản phẩm giống hàng loạt người khác.</figcaption>
+</figure>
+
+<h2>Giải thích theo 3 bậc</h2>
+<p><span class="tag">Bậc 1</span> Clip đẹp = kể đúng chuyện + chữ và hình chuyển động mượt + âm thanh khớp từng chuyển động.</p>
+<p><span class="tag">Bậc 2</span> Người xem không nhận ra từng hiệu ứng, họ chỉ thấy "mượt" hay "rẻ tiền". Cảm giác mượt đến từ <strong>easing</strong> (vật tăng tốc rồi hãm lại như ngoài đời, không chạy đều) và từ việc <strong>mỗi chuyển động có âm thanh</strong>. Một giảng viên dạy edit video ngắn ước tính các video tốt dành 40–60% thời gian dựng cho âm thanh (ý kiến của một người, không phải số đo).</p>
+<p><span class="tag">Bậc 3</span> AI video hiện chia vai khá rõ: có công cụ mạnh về cảnh điện ảnh kèm âm thanh, có công cụ mạnh về nhiều cảnh giữ đúng nhân vật, có công cụ mạnh về chỉnh sửa hậu kỳ. Người làm nghề chọn công cụ <strong>theo từng cảnh</strong>, rồi vẫn phải đưa về After Effects để ghép chữ, chỉnh nhịp và làm âm thanh. Vì vậy tầng 2 và 3 vẫn là chỗ tạo khác biệt.</p>
+<h3>So sánh đời thường</h3>
+<p>Giống nấu ăn: AI là bếp từ và máy xay, giúp nhanh hơn nhiều. Nhưng món ngon hay dở vẫn do công thức (kể chuyện) và nêm nếm (motion, âm thanh). <strong>Khác ở chỗ:</strong> trong nghề này "máy xay" đổi đời mới vài tháng một lần, nên phải học nguyên lý, đừng học thuộc nút bấm.</p>
+
+<h2>Kênh nước ngoài nên theo</h2>
+<p class="mute"><span class="tag ok">đã kiểm</span> = có số liệu vidIQ ngày 22/12/2026, kênh còn đăng bài trong 3 tháng gần đây. <span class="tag">chưa kiểm</span> = kênh có tiếng trong nghề mà tôi biết từ trước, hôm nay chưa kiểm số liệu.</p>
+
+<h3>Tầng 2 · Motion design, After Effects</h3>
+<table>
+<tr><th>Kênh</th><th>Người theo dõi</th><th>Học được gì</th><th></th></tr>
+<tr><td>SonduckFilm</td><td class="n">1,19 triệu</td><td>Hơn 1.000 bài hiệu ứng ngắn, làm nhanh. Hợp để tra cứu từng kỹ thuật.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>Motion Nations</td><td class="n">368 nghìn</td><td>Motion graphic, animation giao diện, có cả Blender. Bài dài, làm theo từng bước.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>Nijat Ibrahimli</td><td class="n">202 nghìn</td><td>After Effects từ 2016, ra bài đều (122 bài dài trong một năm).</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>After Effects Basics</td><td class="n">179 nghìn</td><td>Nền tảng cho người mới, bài 5–6 phút.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>Flat Pack FX</td><td class="n">173 nghìn</td><td>Animation bản đồ, hiệu ứng video. Hợp video giải thích, tin tức.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>flomotion</td><td class="n">137 nghìn</td><td>After Effects kết hợp AI và ghép cảnh 3D.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>Manuel does Motion</td><td class="n">133 nghìn</td><td>Designer tự do 15 năm kinh nghiệm, dạy mẹo làm nghề.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>Ben Marriott · School of Motion · Jake In Motion · ECAbrams</td><td class="n">—</td><td>Nguyên lý motion design, tư duy thiết kế. Ben Marriott có khoá Motion Foundation được PremiumBeat chọn là khoá họ thích nhất.</td><td><span class="tag">chưa kiểm</span></td></tr>
+</table>
+
+<h3>Tầng 4 · AI làm phim, AI video</h3>
+<table>
+<tr><th>Kênh</th><th>Người theo dõi</th><th>Học được gì</th><th></th></tr>
+<tr><td>FILM CRUX</td><td class="n">757 nghìn</td><td>Làm phim bằng AI theo quy trình điện ảnh. Tăng 167% người theo dõi trong một năm.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>How To In 5 Minutes</td><td class="n">400 nghìn</td><td>Thử và so sánh công cụ AI mới mỗi tuần, có prompt và cài đặt.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>CyberJungle</td><td class="n">127 nghìn</td><td>Quy trình AI filmmaking từng bước, giữ nhân vật nhất quán. 12 bài một tháng.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>JSFILMZ</td><td class="n">126 nghìn</td><td>Quy trình Seedance và Unreal Engine. Ra bài rất dày.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>AI Shot Studio</td><td class="n">87 nghìn</td><td>Kênh mới nổi: hướng dẫn, bảng tra nhanh cho công cụ ảnh, video, nhạc AI.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>Higgsfield AI</td><td class="n">607 nghìn</td><td>Kênh chính thức của một hãng công cụ. Xem để biết tính năng mới, nhớ đây là kênh bán hàng.</td><td><span class="tag ok">đã kiểm</span></td></tr>
+<tr><td>Curious Refuge · Theoretically Media · Corridor Crew</td><td class="n">—</td><td>Khoá và tin AI filmmaking; Corridor Crew phân tích VFX chuyên nghiệp.</td><td><span class="tag">chưa kiểm</span></td></tr>
+</table>
+
+<h3>Tầng 1, 3, 5 · Kể chuyện, âm thanh, VFX</h3>
+<table>
+<tr><th>Tầng</th><th>Kênh</th><th>Học được gì</th><th></th></tr>
+<tr><td>1 · Nhịp cắt</td><td>Hayden Hillier-Smith · Jordan Orme · This Guy Edits</td><td>Phân tích vì sao một cú cắt giữ được người xem.</td><td><span class="tag">chưa kiểm</span></td></tr>
+<tr><td>3 · Âm thanh</td><td>Marshall McGee</td><td>Sound design: tự làm và phân tích âm thanh.</td><td><span class="tag">chưa kiểm</span></td></tr>
+<tr><td>5 · VFX, 3D</td><td>Blender Guru · Ian Hubert · Film Riot</td><td>Blender từ đầu, VFX làm nhanh, mẹo quay dựng.</td><td><span class="tag">chưa kiểm</span></td></tr>
+<tr><td>Khoá trả phí</td><td>Vladislav Sateev (Skillshare)</td><td>Motion graphic kiểu video ngắn viral, có phần sound design. Không dành cho người mới.</td><td><span class="tag">chưa kiểm chất lượng</span></td></tr>
+</table>
+<p class="mute">Tôi đã thử tìm kênh dạy edit video ngắn bằng vidIQ: kết quả phần lớn là kênh "fan edit" đông người xem nhưng không dạy nghề, nên tôi không đưa vào.</p>
+
+<h2>Hình 2. Dây chuyền làm một clip, AI nằm ở đâu</h2>
+<figure>
+<svg viewBox="0 0 720 150" role="img" aria-label="Dây chuyền sản xuất clip">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker></defs>
+  <g>
+  <rect x="6" y="30" width="124" height="70" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="16" y="54" class="b">Kịch bản</text><text x="16" y="72" class="s">hook, ý chính</text><text x="16" y="88" class="s">AI: viết nháp</text>
+  <rect x="152" y="30" width="124" height="70" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="162" y="54" class="b">Nguyên liệu</text><text x="162" y="72" class="s">quay, ảnh, B-roll</text><text x="162" y="88" class="s">AI: ảnh, video, giọng</text>
+  <rect x="298" y="30" width="124" height="70" rx="8" fill="var(--soft)" stroke="var(--acc2)" stroke-width="2"/><text x="308" y="54" class="b">Dựng và motion</text><text x="308" y="72" class="s">cắt, chữ, easing</text><text x="308" y="88" class="s">người làm chính</text>
+  <rect x="444" y="30" width="124" height="70" rx="8" fill="var(--soft)" stroke="var(--acc2)" stroke-width="2"/><text x="454" y="54" class="b">Âm thanh</text><text x="454" y="72" class="s">SFX, nhạc, mix</text><text x="454" y="88" class="s">AI: tạo SFX, nhạc</text>
+  <rect x="590" y="30" width="124" height="70" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="600" y="54" class="b">Xuất và đo</text><text x="600" y="72" class="s">9:16, 16:9, phụ đề</text><text x="600" y="88" class="s">xem tỉ lệ giữ chân</text>
+  <path d="M130,65 L150,65 M276,65 L296,65 M422,65 L442,65 M568,65 L588,65" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#m)"/>
+  <text x="6" y="132" class="s">Viền vàng: hai khâu tạo khác biệt, AI chưa làm thay được. Các khâu còn lại AI tiết kiệm nhiều thời gian nhất.</text>
+  </g>
+</svg>
+<figcaption>Anh đã có sẵn một phần dây chuyền này: Remotion và các skill dựng video, ElevenLabs cho giọng và âm thanh, vidIQ để đo.</figcaption>
+</figure>
+
+<h2>Lộ trình 12 tuần</h2>
+<p>Mỗi tuần hai sản phẩm: <strong>một bản làm lại</strong> (chép y một đoạn 10–15 giây của clip mẫu để học kỹ thuật) và <strong>một bản gốc</strong> áp kỹ thuật đó vào nội dung của anh.</p>
+<div class="grid">
+<div class="wk"><b>Tuần 1–2 · Nền motion</b>After Effects cơ bản, keyframe, easing, graph editor. Kênh: After Effects Basics, Ben Marriott.</div>
+<div class="wk"><b>Tuần 3–4 · Chữ và âm thanh</b>Chữ động theo lời nói, bố cục. Gắn SFX cho từng chuyển động. Kênh: SonduckFilm, Marshall McGee.</div>
+<div class="wk"><b>Tuần 5–6 · Bóc clip mẫu</b>Làm lại từng khung 3 reel anh thích. Ghi ra: nhịp cắt, kiểu chữ, hiệu ứng, âm thanh.</div>
+<div class="wk"><b>Tuần 7–8 · AI vào dây chuyền</b>Ảnh sang video, giọng đọc, nâng nét. Chọn công cụ theo từng cảnh. Kênh: CyberJungle, FILM CRUX.</div>
+<div class="wk"><b>Tuần 9–10 · VFX cơ bản</b>Tracking, tách nền, ghép cảnh AI vào cảnh quay thật. Kênh: flomotion, Corridor Crew.</div>
+<div class="wk"><b>Tuần 11–12 · Đóng gói</b>3 bài case study (trước và sau), 1 showreel 45 giây, bảng giá theo gói.</div>
+</div>
+
+<h2>Lầm tưởng và sự thật</h2>
+<table>
+<tr><th>Lầm tưởng</th><th>Sự thật</th></tr>
+<tr><td>Có AI video rồi thì không cần học After Effects.</td><td>Cảnh AI ra vẫn phải ghép chữ, chỉnh nhịp, làm âm thanh. Đó là chỗ khách trả tiền.</td></tr>
+<tr><td>Xem đủ nhiều kênh giỏi là sẽ giỏi.</td><td>Kỹ năng đến từ số sản phẩm đã làm. Xem 1 giờ thì làm 3 giờ.</td></tr>
+<tr><td>Dẫn đầu là giỏi mọi thứ.</td><td>Dẫn đầu được ở <em>một ngách</em>. Anh đang có lợi thế ở video giải thích tài chính, trading: có nội dung, có dây chuyền dựng sẵn.</td></tr>
+</table>
+
+<h2>Việc làm ngay tuần này</h2>
+<ol>
+<li>Gửi tôi file 3 reel (hoặc link Instagram/TikTok) để bóc từng cảnh.</li>
+<li>Đăng ký theo dõi 6 kênh: After Effects Basics, SonduckFilm, Ben Marriott, CyberJungle, FILM CRUX, Marshall McGee.</li>
+<li>Chọn một ngách để dẫn đầu và viết ra một câu: "Tôi làm video … cho …".</li>
+<li>Làm bản làm lại đầu tiên: 10 giây chữ động có âm thanh.</li>
+</ol>
+
+<h2>Tự kiểm tra</h2>
+<details><summary>1. Vì sao học từ tầng 1–3 trước khi lên AI?</summary><p>Vì AI chỉ tạo nguyên liệu. Kể chuyện, motion và âm thanh mới làm clip khác người khác.</p></details>
+<details><summary>2. Cảm giác "mượt" đến từ đâu?</summary><p>Easing (tăng tốc, hãm lại) và âm thanh khớp từng chuyển động.</p></details>
+<details><summary>3. Mỗi tuần cần ra gì?</summary><p>Một bản làm lại để học kỹ thuật, một bản gốc để áp dụng.</p></details>
+
+<h2>Nguồn</h2>
+<ul class="mute">
+<li>vidIQ: tìm kiếm kênh YouTube ngày 22/12/2026 (số người theo dõi, tần suất đăng).</li>
+<li><a href="https://www.premiumbeat.com/royalty-free/best-youtube-channels-for-video-editing-tutorials/after-effects">PremiumBeat: kênh YouTube dạy After Effects</a></li>
+<li><a href="https://www.guvi.in/blog/best-youtube-channels-to-learn-motion-graphics/">GUVI: kênh học motion graphics 2026</a></li>
+<li><a href="https://aioverchai.com/blog/best-ai-video-generators-2026">AI over Chai: chọn công cụ AI video theo việc</a></li>
+<li><a href="https://www.itechguides.com/best-text-to-video-ai-generators-for-youtube/">iTechGuides: Veo, Kling, Runway</a></li>
+<li><a href="https://www.skillshare.com/en/classes/master-premium-viral-motion-graphics-in-adobe-after-effects/1386637978">Skillshare: Vladislav Sateev, viral motion graphics</a></li>
+<li><a href="https://www.skillshare.com/en/classes/level-up-your-short-form-videos-a-step-by-step-master-guide/141824281">Skillshare: Edi Liang (ước tính 40–60% thời gian cho âm thanh)</a></li>
+</ul>
+</main>
+</body>
+</html>
