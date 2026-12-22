@@ -43,13 +43,13 @@ Tính credit: `làm_tròn_lên(giây × fps / số khung mỗi khối) × giá m
 
 ### Nơi chạy: Nov AI (nov.ai.vn) trước tiên
 Anh dùng Nov AI, 1 Credit = 1đ. Có công cụ `nov` thì đi theo thứ tự: `get_balance`, `list_models`, `estimate_price`, báo tổng tiền và chờ anh đồng ý, `upload_media`, `create_generation`, `wait_generation`. Không có lệnh huỷ đơn, nên chạy 1 clip trước; gửi `idempotency_key` để khỏi trừ tiền hai lần.
-Phiên cloud chưa có `nov`: anh thêm connector `https://nov.ai.vn/api/mcp` trong claude.ai rồi mở phiên mới. Giá xem được không cần đăng nhập ở nov.ai.vn/service-pricing.
-Giá 22/12/2026 cho 5 giây 16:9, CHƯA gắn video gốc (gắn vào thì giá đổi, hỏi `estimate_price`):
+Trong claude.ai connector tên "Nov MCP" (đã nối 22/12/2026); chưa thấy công cụ thì ToolSearch `+nov`. Giá xem được không cần đăng nhập ở nov.ai.vn/service-pricing.
+Giá 22/12/2026 cho 5 giây 16:9, chưa gắn video gốc trừ dòng ghi "có clip" (gắn vào thì giá đổi, hỏi `estimate_price`):
 
 | Công cụ trên Nov | Nhận video gốc | Giá 5 giây |
 |---|---|---|
-| Seedance 2.5 Edit Video (4-30 giây, 2 ảnh mẫu) | Bắt buộc, sửa thẳng | mặc định 10.010 (480p), 15.730 (720p); tính theo độ dài clip |
-| Kling 4.0 Omni Flash 720p | Có, dạng tham chiếu, tối đa 20 giây | 9.750, có video thì nhân hệ số |
+| Seedance 2.5 Edit Video (4-30 giây, 2 ảnh mẫu) | Bắt buộc, sửa thẳng | đã báo giá có clip khoảng 5 giây: 12.090 (480p), 18.850 (720p) |
+| Kling 4.0 Omni Flash 720p | Có, dạng tham chiếu, tối đa 20 giây | 9.750; đã báo giá có clip: 13.163. Bắt buộc kèm ít nhất 1 ảnh mẫu |
 | Kling 4.0 Omni | Có, dạng tham chiếu, tối đa 30 giây | 16.250 (720p), 24.375 (1080p), có video thì nhân hệ số |
 | Seedance 2.6 720p | Có, dạng tham chiếu | 4.296, cộng theo giây video |
 | MiniMax H3 2K | Có, dạng tham chiếu | 1.641 |
