@@ -80,6 +80,6 @@ User nói "nhanh", "tóm tắt thôi", hoặc câu hỏi nhỏ → bỏ Bước 
 ## Sắp xếp thư viện (bắt buộc sau mỗi bài)
 
 - `<title>` của bài: `Học · <Chủ đề ngắn>` để các bài đứng cạnh nhau trong mục Artifacts.
-- Thư viện có **ba nhánh** (thêm `<section data-nhanh="media">` cho edit, motion, sound design, VFX, AI video, marketing). Trước đây ghi: `<section data-nhanh="dmc">` (tài liệu, kiến thức của DMC và của thầy; ghi tên DMC, không ghi Chuẩn Đạt Trading) và `<section data-nhanh="chung">` (mọi bài tự học khác). Bài mới mặc định vào nhánh **chung**; chỉ vào nhánh DMC khi user nói rõ là tài liệu DMC. Cập nhật số đếm trên nút tab.
-- Thêm 1 dòng vào `hoc-tap/index.html` (đúng nhóm chủ đề: Trading / Công cụ AI / Kinh doanh / Khác; tạo nhóm mới nếu cần), gồm tên bài, ngày, 1 dòng mô tả, link artifact, và `data-k` là từ khóa tiếng Việt không/có dấu.
-- Publish lại `hoc-tap/index.html` (giữ link cũ: https://claude.ai/artifact/EqWjhzc72UGy1qfFwYDDb5) và nhắc user link mục lục.
+- Thư viện có **ba nhánh**: `<section data-nhanh="dmc">` (tài liệu, kiến thức của DMC và của thầy; ghi tên DMC, không ghi Chuẩn Đạt Trading), `<section data-nhanh="media">` (edit, motion, sound design, VFX, AI video, marketing) và `<section data-nhanh="chung">` (mọi bài tự học khác). Bài mới mặc định vào nhánh **chung**, bài về media vào nhánh **media**; chỉ vào nhánh DMC khi user nói rõ là tài liệu DMC. Cập nhật số đếm trên nút tab.
+- Thêm 1 dòng vào artifact Thư viện https://claude.ai/artifact/EqWjhzc72UGy1qfFwYDDb5 (bản đang chạy là bản gốc, repo không giữ file này) (đúng nhóm chủ đề: Trading / Công cụ AI / Kinh doanh / Khác; tạo nhóm mới nếu cần), gồm tên bài, ngày, 1 dòng mô tả, link artifact, và `data-k` là từ khóa tiếng Việt không/có dấu.
+- Nhiều phiên cùng sửa thư viện: đọc artifact ngay trước khi sửa, sửa trên bản mới nhất, đăng lại bằng tham số `url`, rồi nhắc user link mục lục.

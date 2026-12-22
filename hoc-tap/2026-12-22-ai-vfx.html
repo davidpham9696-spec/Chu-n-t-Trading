@@ -1,0 +1,211 @@
+<title>Học · AI VFX</title>
+<meta name="claude:search" content="Bài học tiếng Việt về AI VFX cho phim quảng cáo: một cảnh quay đi qua sáu bước ghép có thể bấm xem, bảng người nên theo ở nước ngoài, từ khoá tìm kiếm, công cụ theo từng việc, cách tính credit, kế hoạch sáu tuần và cách nhận job. Nền xanh phông key, tím normal map.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12151a);--ink:light-dark(#14181d,#eceff2);--mute:light-dark(#545d67,#a3adb8);--line:light-dark(#d5dade,#303740);--soft:light-dark(#eeeefb,#1f2135);--vio:light-dark(#4b45c6,#aaa6ff);--key:#12a84b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin:0 auto}
+.hero{background:var(--key);color:#06170c}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,52px);align-items:center}
+h1{font-size:clamp(31px,4.4vw,50px);line-height:1.1;font-weight:800;margin:0 0 16px;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(24px,3vw,33px);line-height:1.2;font-weight:700;margin:0 0 14px;text-wrap:balance;max-width:26em}
+h3{font-size:18px;margin:22px 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}li{margin:6px 0;max-width:68ch}ul,ol{padding-left:1.3em;margin:0 0 14px}
+a{color:inherit;text-underline-offset:3px}.mute{color:var(--mute);font-size:15px}
+.soft{background:var(--soft)}
+.stage{background:#14181d;color:#fff;border-radius:14px;padding:12px;box-shadow:0 14px 0 -4px #0b7d36}
+.stage svg{display:block;width:100%;height:auto;border-radius:8px}
+.btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.btns button{min-height:46px;border:0;border-radius:8px;background:#2b323a;color:#fff;font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer;padding:4px}
+.btns button[aria-pressed=true]{background:#aaa6ff;color:#14181d}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #aaa6ff;outline-offset:2px}
+#cap{min-height:5.2em;margin:12px 4px 2px;font-size:15px;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.big{font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1;color:var(--vio);display:block;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:600;color:var(--mute);font-size:14px}
+th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 14px;align-items:center;margin:10px 0}
+.bar i{display:block;height:30px;background:var(--vio);border-radius:4px}.bar.k i{background:var(--key)}.bar span:last-child{display:flex;gap:10px;align-items:center}
+.bar b{white-space:nowrap}.bar i{flex:none}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.kw button{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:500 15px "Be Vietnam Pro",sans-serif;cursor:pointer;text-align:left}
+.wk{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}.wk b:first-child{color:var(--vio)}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:30px}details p{margin-top:8px}
+@media(max-width:820px){.hero .in,.two,.three{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.6em}.stack td::before{content:attr(data-l);float:inline-start;width:7.2em;margin-inline-start:-7.6em;color:var(--mute);font-weight:400}.btns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="band hero"><div class="in">
+<div><h1>AI làm bản nháp, người ghép cảnh làm ra bản giao khách</h1>
+<p>AI VFX là dùng AI cho từng khâu nhỏ của một cảnh quay thật: tách người, đổi nền, chiếu sáng lại, xoá vật thừa. Sau đó người làm nghề ghép và sửa cho đến khi khách duyệt.</p>
+<p>Sau trang này anh biết một cảnh đi qua những khâu nào, nên theo ai ở nước ngoài, và sáu tuần tới cần làm gì để có hàng đi nhận job.</p></div>
+<div class="stage">
+<svg viewBox="0 0 640 400" role="img" aria-label="Minh hoạ một cảnh quảng cáo qua sáu bước VFX">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5b4b8a"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient>
+<linearGradient id="nor"><stop stop-color="#5a78f0"/><stop offset=".5" stop-color="#8f8cff"/><stop offset="1" stop-color="#f07fc8"/></linearGradient>
+<radialGradient id="glow" cx=".81" cy=".56" r=".55"><stop stop-color="#ffd08a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient><clipPath id="body"><path d="M190 400C194 312 236 282 290 272L290 236L350 236L350 272C404 282 446 312 450 400Z"/></clipPath><clipPath id="face"><ellipse cx="320" cy="178" rx="62" ry="76"/></clipPath>
+</defs>
+<g id="gs"><rect width="640" height="400" fill="#1fb457"/><path d="M0 0H640V46Q320 74 0 46Z" fill="#189448"/><g stroke="#0c6b31" stroke-width="4"><path d="M80 110h24M92 98v24M530 110h24M542 98v24M80 270h24M92 258v24M530 270h24M542 258v24"/></g></g>
+<rect id="blk" width="640" height="400" fill="#000"/>
+<g id="city"><rect width="640" height="400" fill="url(#sky)"/><circle cx="520" cy="226" r="46" fill="#ffe2a0"/><path d="M0 260V190H50V160H100V210H140V130H176V236H230V180H280V250H372V200H420V244H470V262H560V214H606V250H640V400H0Z" fill="#7d4f78"/><path d="M0 310V260H70V230H128V290H190V320H460V290H520V256H580V300H640V400H0Z" fill="#4a3157"/><path d="M0 356H640V400H0Z" fill="#2b2038"/></g>
+<g id="sh"><path d="M450 400C446 330 420 300 390 288L300 400Z" fill="#1a1226" opacity=".0"/></g>
+<g id="man"><path class="s" d="M190 400C194 312 236 282 290 272L320 300L350 272C404 282 446 312 450 400Z"/><path class="f" d="M290 228H350V276L320 302L290 276Z"/><ellipse class="f" cx="320" cy="178" rx="62" ry="76"/><path class="h" d="M254 176C246 92 290 78 326 80C376 82 396 118 386 178C380 150 370 136 350 130C316 146 276 138 264 146Z"/><g class="d"><path d="M290 178h16M334 178h16" stroke="#241a18" stroke-width="6" stroke-linecap="round"/><path d="M300 216Q320 230 342 214" stroke="#7a3c30" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M320 184l-6 20h10" stroke="#a86a50" stroke-width="3" fill="none"/></g></g>
+<g id="can"><rect class="c" x="392" y="232" width="62" height="112" rx="9"/><rect class="c2" x="392" y="268" width="62" height="38"/><path class="f" d="M376 300C376 284 396 280 420 282L462 288C472 292 472 304 460 306C474 308 472 324 458 324C468 328 464 342 450 340L400 344L370 400H330Z"/></g>
+<g id="lit"><g clip-path="url(#face)"><path d="M352 96Q396 180 348 256H400V90Z" fill="#ffb15e" opacity=".75"/><path d="M250 90H300Q262 180 296 260H250Z" fill="#3a2b66" opacity=".5"/></g><g clip-path="url(#body)"><path d="M400 270Q440 320 432 400H460V270Z" fill="#ffab5a" opacity=".85"/><path d="M180 270H250Q216 330 222 400H180Z" fill="#241a48" opacity=".55"/></g><path d="M444 236V342" stroke="#ffe0a8" stroke-width="6"/></g>
+<g id="fin"><rect width="640" height="400" fill="url(#glow)"/><path d="M0 0H640V34H0ZM0 366H640V400H0Z" fill="#000"/></g>
+</svg>
+<div class="btns" id="bt"></div><p id="cap" aria-live="polite"></p></div>
+</div></header>
+
+<section class="band"><div class="in two">
+<div><h2>SIDER: tôi xác minh được gì</h2>
+<p>Kết quả tìm kiếm cho thấy trang Facebook của SIDER (sidervfx) tự giới thiệu là công ty làm phim, quảng cáo và hiệu ứng hình ảnh ở TP.HCM, địa chỉ khu Bình Thạnh. Phần Gen AI là theo mô tả anh gửi.</p>
+<p>Tôi <strong>chưa xem được</strong> reel và bài đăng của anh Lâm Thảo, vì phiên này bị chặn Facebook. Vì vậy trang này không kết luận anh ấy dùng công cụ gì hay làm quy trình nào.</p></div>
+<div><h3 style="margin-top:0">Cách học từ anh ấy cho đúng</h3>
+<ul><li>Lưu 10 clip anh thích nhất. Mỗi clip ghi một dòng: cảnh gốc có gì, đã thêm gì, bớt gì.</li>
+<li>Tìm clip trước và sau (breakdown). Đó là nơi lộ quy trình, còn clip hoàn chỉnh chỉ cho thấy kết quả.</li>
+<li>Khi hỏi, hỏi một câu cụ thể về một cảnh. Ví dụ: "Cảnh này anh giữ ánh sáng mặt diễn viên bằng cách nào khi đổi nền?"</li>
+<li>Học từ anh ấy cách làm với khách Việt: duyệt, sửa, giá. Kỹ thuật mới thì lấy thẳng từ nguồn nước ngoài bên dưới.</li></ul></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>Vì sao ảnh AI đẹp mà video AI vẫn phải sửa</h2>
+<div class="three">
+<div><h3>Nói một câu</h3><p>AI giỏi tạo một khung hình đẹp. Quảng cáo cần hàng trăm khung hình đẹp giống hệt nhau về mặt người, ánh sáng và sản phẩm.</p></div>
+<div><h3>Cho người mới</h3><p>Một cảnh 5 giây có khoảng 120 khung hình. Chỉ cần nhãn chai hay khuôn mặt lệch nhẹ giữa các khung là mắt thấy "nháy". Lỗi đó trong nghề gọi là flicker. Người ghép cảnh (compositor) giữ phần quay thật, chỉ lấy từ AI phần cần thêm, rồi che chỗ lỗi.</p></div>
+<div><h3>Đi sâu</h3><p>Cách bền nhất là bắt AI xuất ra các <strong>lớp riêng</strong> thay vì một video đã trộn: mặt nạ tách người (matte), màu gốc không bóng (base color), hướng bề mặt (normal). Có lớp riêng thì khách đòi đổi nắng thành đêm, anh chỉnh lại đèn chứ không phải tạo lại từ đầu.</p></div>
+</div>
+<p><strong>So sánh đời thường:</strong> giống thợ sơn sửa xe. AI phun lớp sơn rất nhanh, còn thợ giỏi hơn nhau ở khâu che, mài mép và pha đúng màu cũ. <strong>Khác ở chỗ:</strong> sơn xe đứng yên, còn cảnh quay chuyển động nên lỗi hiện ra theo thời gian. Lúc nào cũng phải xem cả đoạn, không duyệt bằng ảnh tĩnh.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Ca thật: 22 lần tạo, 5 ngày làm, vẫn chưa xong một cảnh</h2>
+<p>Hugo Guerra từng là trưởng bộ phận Nuke ở The Mill London, làm cho Audi, Nike, IKEA. Tại hội nghị FMX, anh ấy giả định khách gửi một ảnh AI và đòi biến cảnh nắng thành đêm mưa.</p>
+<div class="three">
+<div><span class="big">22</span><p>lần tạo video để lấy hình phản chiếu trên nước. Mặt diễn viên đổi, xe lạ xuất hiện, mưa đứng yên. Cuối cùng chỉ dùng được một phần nhỏ.</p></div>
+<div><span class="big">8 giờ</span><p>máy chạy khử nháy bằng CopyCat trong Nuke, và vẫn chưa hết hẳn.</p></div>
+<div><span class="big">1 lớp</span><p>đáng giá nhất: normal. Anh ấy nói từ nay luôn xuất lớp này cho mọi cảnh quay, vì nó cho phép chiếu sáng lại người thật.</p></div>
+</div>
+<p>Cái làm được trọn vẹn là phần truyền thống: mưa quay thật, hình học 3D, phản chiếu trong Nuke. Kết luận của anh ấy: khách vẫn tưởng chỉ bấm một nút, và không bao giờ có đủ cả tốt, rẻ, nhanh. Bài nói đăng ngày 26/08/2026, công cụ sau đó đã có bản mới nên con số này không phải giới hạn cố định.</p>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>Nháp ở 720p rồi mới xuất 4K: rẻ hơn gần 6 lần</h2>
+<p>Ví dụ với SwitchX 3.0 của Beeble, một cảnh 5 giây, 24 hình/giây. 120 khung hình tính thành 4 khối 30 khung. Giá mỗi khối: 6 credit ở 720p, 20 ở 1080p, 80 ở 4K.</p>
+<div class="bar"><span>Thử 10 lần, lần nào cũng 4K</span><span><i style="width:60%"></i><b>3.200 credit</b></span></div>
+<div class="bar k"><span>Thử 10 lần 720p, xuất 1 lần 4K</span><span><i style="width:10.5%"></i><b>560 credit</b></span></div>
+<p>Trang giá ghi gói Professional 75 USD/tháng, một trang khác của hãng ghi gói này có 2.400 credit. Tức khoảng 4 cảnh theo cách thứ hai, còn cách thứ nhất chưa đủ một cảnh. <strong>Lưu ý:</strong> các trang giá của Beeble đang lệch nhau, anh kiểm lại trước khi mua. Khi báo giá, cộng luôn chi phí thử hỏng.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Người nên theo: chọn theo nghề họ đang làm, không theo số người đăng ký</h2>
+<p>Người giỏi nhất chưa chắc có kênh lớn. Doug Hogan chỉ có 2.190 người đăng ký nhưng là người dạy khoá AI VFX của ActionVFX.</p>
+<h3>Bốn người theo sát</h3>
+<table class="stack"><thead><tr><th>Kênh</th><th>Đăng ký</th><th>Họ là ai</th><th>Học gì trước</th></tr></thead><tbody>
+<tr><td><a href="https://www.youtube.com/@linestodesigns">Lines To Designs</a></td><td>50.400</td><td>Dan, 17 năm hậu kỳ, vẫn đang đi làm</td><td>Gần anh nhất: tracking, tách nền, thay màn hình trong After Effects, và dùng Claude làm trợ lý dựng</td></tr>
+<tr><td><a href="https://www.youtube.com/channel/UCv-7AV9139ZwlwTHiBwS-JQ">Hugo's Desk</a></td><td>66.900</td><td>Hugo Guerra, đạo diễn và giám sát VFX, cựu The Mill</td><td>Tư duy làm quảng cáo cho nhãn lớn, nói thẳng chỗ AI hỏng</td></tr>
+<tr><td><a href="https://www.youtube.com/@doughogan">Doug Hogan</a></td><td>2.190</td><td>Hơn 18 năm phim và quảng cáo, đang làm với Comfy</td><td>Ghép ComfyUI vào quy trình ghép cảnh chuyên nghiệp</td></tr>
+<tr><td><a href="https://www.youtube.com/@aitorecheveste">Aitor Echeveste</a></td><td>12.400</td><td>Giám sát phát triển hình ảnh tại Framestore</td><td>Đánh giá công cụ AI theo chuẩn giao hàng, không theo demo</td></tr>
+</tbody></table>
+<h3>Xem thêm khi cần</h3>
+<table class="stack"><thead><tr><th>Kênh</th><th>Đăng ký</th><th>Dùng để</th></tr></thead><tbody>
+<tr><td><a href="https://www.youtube.com/@mickmumpitz">Mickmumpitz</a></td><td>191.000</td><td>Quy trình ComfyUI làm theo dự án, dễ theo dõi</td></tr>
+<tr><td><a href="https://www.youtube.com/@mdmz">MDMZ</a></td><td>373.000</td><td>Hướng dẫn AI và VFX ngắn gọn</td></tr>
+<tr><td><a href="https://www.youtube.com/@compositingacademy">Compositing Academy</a></td><td>53.100</td><td>Nền tảng ghép cảnh bằng Nuke và Blender, người dạy từng làm Avengers, Star Wars</td></tr>
+<tr><td><a href="https://www.youtube.com/@foundryteam">Foundry</a></td><td>109.000</td><td>Kênh hãng Nuke, có thử nghiệm AI trong quy trình ghép</td></tr>
+<tr><td><a href="https://www.youtube.com/@beeble-ai">Beeble AI</a></td><td>10.900</td><td>Hướng dẫn chính hãng. Nhớ đây là kênh bán hàng</td></tr>
+<tr><td><a href="https://www.youtube.com/@curiousrefuge">Curious Refuge</a></td><td>280.000</td><td>Tin và khoá làm phim AI</td></tr>
+<tr><td><a href="https://www.youtube.com/@corridorcrew">Corridor Crew</a></td><td>7,22 triệu</td><td>Luyện mắt: nghe dân VFX phân tích cảnh đúng, sai</td></tr>
+</tbody></table>
+<p class="mute" style="margin-top:12px">Số đăng ký kiểm bằng vidIQ ngày 22/12/2026. Các kênh đều có bài mới từ cuối tháng 11/2026, riêng Hugo's Desk tôi chưa kiểm ngày đăng gần nhất.</p>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>Từ khoá để tìm đúng thứ dân nghề đang bàn</h2>
+<p>Bấm để chép, dán vào YouTube, lọc "tháng này". Từ khoá càng tả đúng khâu, kết quả càng ít clip câu view.</p>
+<h3>Theo khâu kỹ thuật</h3><div class="kw" data-k="AI relighting live action footage|clean plate AI paint out|video matte generation VFX|AI PBR passes normal map video|Wan VACE inpainting ComfyUI VFX|deflicker AI video CopyCat|AI set extension compositing"></div>
+<h3>Theo công cụ</h3><div class="kw" data-k="Beeble SwitchX 3.0 breakdown|Beeble SwitchFill|Runway Aleph 2 VFX|ComfyUI Nuke workflow|After Effects AI compositing workflow"></div>
+<h3>Theo nghề và khách</h3><div class="kw" data-k="hybrid AI commercial breakdown|AI VFX before after commercial|VFX supervisor generative AI production|AI ad production behind the scenes"></div>
+<p class="mute" id="kc" role="status">Chưa chép từ khoá nào.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Chọn công cụ theo việc cần làm</h2>
+<table class="stack"><thead><tr><th>Việc</th><th>Thử trước</th><th>Khi nào không nên dùng</th></tr></thead><tbody>
+<tr><td>Xoá người, dây, vật thừa</td><td>Beeble SwitchFill: chỉ sinh trong vùng mặt nạ, tối đa 15 giây, tới 4K 10-bit. Hoặc Wan VACE trong ComfyUI</td><td>Vật thừa che mặt diễn viên hoặc che logo</td></tr>
+<tr><td>Đổi nền, đổi giờ trong ngày</td><td>Beeble SwitchX 3.0, tối đa 360 khung mỗi lần. Hoặc Runway Aleph 2</td><td>Chuyển động rất nhanh, có chữ cần đọc được</td></tr>
+<tr><td>Chiếu sáng lại người thật</td><td>Xuất lớp normal và base color, rồi đặt đèn trong phần mềm ghép</td><td>Nguồn cháy sáng. Hạ sáng trước khi đưa vào AI</td></tr>
+<tr><td>Dựng nền tĩnh, tranh nền</td><td>Tạo một ảnh, chiếu lên cảnh 3D đơn giản</td><td>Máy quay bay xuyên qua nền</td></tr>
+<tr><td>Sản phẩm, logo, bao bì</td><td>Quay thật hoặc dựng 3D rồi ghép</td><td>Không để AI vẽ lại nhãn hàng của khách</td></tr>
+</tbody></table>
+<p style="margin-top:14px"><strong>Đề xuất của tôi:</strong> sáu tuần đầu chỉ dùng After Effects cộng một công cụ đám mây (Beeble). ComfyUI để sau: bộ quy trình VFX mở trên GitHub mà tôi đọc được ghi là đã thử trên card 24 GB, tức cần máy mạnh hoặc thuê máy. Nuke học khi anh nhắm vào phim hoặc studio lớn.</p>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>Sáu tuần, sáu cảnh có bản trước và sau</h2>
+<p>Bài này đi sâu cho tuần 7 đến 12 trong lộ trình editor. Mỗi cảnh 5 đến 8 giây, quay bằng điện thoại cũng được. Xong cảnh nào đăng cảnh đó.</p>
+<div id="wk"></div>
+<h3>Lịch cập nhật để không bị chậm</h3>
+<p>Mỗi tuần 90 phút: 30 phút xem bốn kênh chính, 60 phút thử <strong>một</strong> thứ mới trên cùng một cảnh mẫu. Dùng mãi một cảnh mẫu thì anh mới so được công cụ mới hơn công cụ cũ ở đâu. Thứ gì không thắng thì bỏ qua.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Kiếm job: bán việc xử lý cảnh khó, đừng bán "làm video AI"</h2>
+<div class="two">
+<div><p>Đồng sáng lập MC&V, một công ty AI ở Úc, nói có công cụ AI không còn là điểm khác biệt. Khách hỏi nó khớp vào quy trình và khâu duyệt của họ ra sao.</p>
+<p>Báo ngành quảng cáo đưa Genre.ai lấy khoảng 100.000 USD cho một phim 30 giây, tiền công cụ chỉ vài nghìn USD. Đây là một nguồn duy nhất, ở thị trường Mỹ, tôi chưa đọc được bài gốc. Đừng lấy làm mốc giá Việt Nam.</p>
+<h3>Ba gói dễ bán đầu tiên</h3>
+<ul><li><strong>Cứu cảnh:</strong> xoá vật thừa, đổi trời, thay màn hình. Khách thấy giá trị ngay.</li><li><strong>Đổi bối cảnh:</strong> một buổi quay, ra ba bối cảnh.</li><li><strong>Mở rộng cảnh:</strong> phòng nhỏ thành không gian lớn.</li></ul></div>
+<div><h3 style="margin-top:0">Hồ sơ gửi khách</h3>
+<ul><li>Sáu clip trước và sau, mỗi clip 10 đến 15 giây, trong lĩnh vực muốn nhận job.</li><li>Mỗi clip một dòng: đề bài, phần nào quay thật, phần nào AI, mất mấy giờ.</li><li>Khách đầu tiên nên là production house và agency đang thiếu người xử lý cảnh. Họ có việc đều hơn nhãn hàng lẻ.</li></ul>
+<h3>Chốt trước khi nhận tiền</h3>
+<ul><li>Số vòng sửa, và thế nào là "sửa" so với "làm lại".</li><li>Độ phân giải, chuẩn màu, hạn giao từng vòng.</li><li>Khách có cho đưa cảnh quay lên công cụ đám mây không. Dự án chưa ra mắt có thể cấm.</li><li>Ai chịu trách nhiệm quyền dùng hình diễn viên và nhãn "có dùng AI".</li></ul></div></div>
+<p><strong>Về luật:</strong> Luật Trí tuệ nhân tạo của Việt Nam (134/2025/QH15) có hiệu lực từ 01/03/2026, yêu cầu gắn nhãn nội dung AI dễ gây nhầm là thật. Áp cho phim quảng cáo cụ thể thế nào thì tôi chưa tìm được hướng dẫn rõ, dự án lớn nên hỏi luật sư.</p>
+</div></section>
+
+<section class="band soft"><div class="in two">
+<div><h2>Ba điều hay hiểu sai</h2>
+<h3>"Theo đủ kênh là đi trước."</h3><p>Đi trước là đã thử xong trên cảnh của mình khi khách hỏi. Một cảnh làm xong đáng hơn mười video đã xem.</p>
+<h3>"Học hết AI VFX rồi mới nhận job."</h3><p>Công cụ đổi vài tháng một lần nên không bao giờ học hết. Giỏi một gói rồi nhận job, tiền job nuôi việc học gói sau.</p>
+<h3>"Có AI thì bỏ qua ghép cảnh."</h3><p>Khớp phối cảnh, hướng sáng, độ nhiễu, mép viền vẫn là việc của mắt người. Đây là phần nên luyện nhiều nhất.</p></div>
+<div><h2>Tự kiểm tra</h2>
+<details><summary>Vì sao xin lớp normal thay vì video đã đổi sáng sẵn?</summary><p>Vì có lớp riêng thì chỉnh đèn được khi khách đổi ý. Video đã trộn thì phải tạo lại và mặt người có thể khác đi.</p></details>
+<details><summary>Cảnh 8 giây, 24 hình/giây tốn bao nhiêu credit ở 1080p?</summary><p>192 khung, làm tròn lên 7 khối, nhân 20 bằng 140 credit cho một lần thử.</p></details>
+<details><summary>Khách gửi ảnh AI đẹp và nói "làm y vậy". Trả lời sao?</summary><p>Ảnh là hướng hình, không phải bản giao. Chốt với khách ba thứ phải giữ (người, sản phẩm, ánh sáng), rồi báo giá theo số cảnh và số vòng sửa.</p></details>
+<details><summary>Duyệt cảnh cuối cần nhìn những gì?</summary><p>Mép người, hướng sáng, bóng chạm đất, độ nhiễu khớp nền, chữ và logo, độ nháy khi xem cả đoạn ở tốc độ thật.</p></details></div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2>Nguồn và mức độ chắc chắn</h2>
+<p class="mute"><strong>Đọc trực tiếp hôm nay:</strong> lời thoại <a href="https://www.youtube.com/watch?v=NaCJiquNnYY">keynote của Hugo Guerra (Foundry)</a>, mô tả <a href="https://www.youtube.com/watch?v=kR8S1POifr4">SwitchFill</a> và <a href="https://www.youtube.com/watch?v=5n4rVDnscks">khoá AI VFX của ActionVFX</a>, <a href="https://github.com/ggvfx/comfyui-workflows">bộ quy trình ComfyUI cho VFX</a>, số liệu kênh từ vidIQ.</p>
+<p class="mute"><strong>Chỉ đọc qua kết quả tìm kiếm</strong> (trang gốc bị chặn từ phiên này): <a href="https://www.facebook.com/sidervfx/">SIDER</a>, giá Beeble (<a href="https://beeble.ai/pricing">gói</a>, <a href="https://beeble.ai/pricing-cloud">credit theo gói</a>, <a href="https://docs.beeble.ai/help/faq">credit mỗi khối</a>), <a href="https://docs.beeble.ai/beeble/switchx">giới hạn SwitchX 3.0</a>, <a href="https://flami.pro/en/blog/runway-aleph-review">điểm yếu của Runway Aleph</a>, <a href="https://itbrief.com.au/story/mc-v-wins-canva-canteen-work-as-ai-roster-expands">MC&V</a>, <a href="https://getcoai.com/news/i-made-this-in-like-two-days-in-my-underwear-ai-studios-slash-advertising-production-costs/">giá Genre.ai</a>, <a href="https://www.rajahtannasia.com/viewpoints/new-law-on-artificial-intelligence-takes-effect-on-1-march-2026/">Luật AI</a>.</p>
+<p class="mute"><strong>Ý kiến của tôi:</strong> thứ tự học, ba gói dịch vụ, kế hoạch sáu tuần, chọn After Effects trước Nuke. Hình minh hoạ đầu trang là hình vẽ, không phải cảnh thật.</p>
+</div></footer>
+
+<script>{
+const $=q=>document.querySelector(q);
+const S=[["Quay thật","Diễn viên cầm sản phẩm trước phông xanh. Dấu cộng để theo dõi chuyển động máy quay. Mặt người và lon nước là phần phải giữ thật đến cuối."],
+["Tách người","AI tạo mặt nạ (matte): trắng là giữ, đen là bỏ. Trước đây vẽ tay từng khung. Người vẫn phải soi mép tóc và ngón tay."],
+["Lớp normal","Mỗi màu cho biết bề mặt quay về hướng nào. Nhờ lớp này, phần mềm biết đèn mới phải hắt vào má trái hay má phải."],
+["Nền mới","Đưa bối cảnh mới vào sau lưng. Nhìn đã thấy sai: nền hoàng hôn mà người vẫn mang ánh sáng phim trường."],
+["Chiếu sáng lại","Đặt nắng cam từ bên phải, theo mặt trời trong nền. Người bắt đầu thuộc về cảnh. Khâu này tạo khác biệt lớn nhất."],
+["Ghép hoàn thiện","Thêm quầng sáng, viền sáng tràn vào vai, khớp độ nhiễu, chỉnh màu chung. Rồi xem cả đoạn để bắt lỗi nháy."]];
+const P=[{s:"#e9ecef",f:"#d99a78",h:"#2a1f1c",c:"#d7263d",c2:"#fff"},{s:"#fff",f:"#fff",h:"#fff",c:"#fff",c2:"#fff"},{s:"url(#nor)",f:"url(#nor)",h:"#6f7be8",c:"url(#nor)",c2:"url(#nor)"}];
+P[3]=P[0];P[4]=P[5]={s:"#c9b3b8",f:"#c98a6c",h:"#2a1a22",c:"#c0203a",c2:"#ffe9d2"};
+const vis=(id,on)=>$(id).style.display=on?"":"none";
+function go(n){vis("#gs",n==0);vis("#blk",n==1||n==2);vis("#city",n>2);vis("#lit",n>3);vis("#fin",n==5);
+for(const k in P[n])document.querySelectorAll("#man ."+k+",#can ."+k).forEach(e=>e.setAttribute("fill",P[n][k]));
+document.querySelector(".d").style.display=n==1||n==2?"none":"";
+$("#cap").textContent=S[n][1];document.querySelectorAll("#bt button").forEach((b,i)=>b.setAttribute("aria-pressed",i==n));}
+$("#bt").innerHTML=S.map(x=>`<button type="button">${x[0]}</button>`).join("");
+document.querySelectorAll("#bt button").forEach((b,i)=>b.onclick=()=>go(i));go(4);
+document.querySelectorAll(".kw").forEach(d=>{d.innerHTML=d.dataset.k.split("|").map(k=>`<button type="button">${k}</button>`).join("");
+d.onclick=async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(b.textContent);$("#kc").textContent="Đã chép: "+b.textContent}catch{$("#kc").textContent="Không chép được, anh gõ tay: "+b.textContent}}});
+$("#wk").innerHTML=[["Tuần 1","Xoá vật thừa","Quay bàn có dây điện, xoá dây. Tập tạo mặt nạ và soi mép."],["Tuần 2","Thay màn hình điện thoại","Theo dõi chuyển động trong After Effects, khớp phản chiếu. Có thể dùng biểu đồ của kênh trading."],["Tuần 3","Đổi trời, đổi giờ","Trưa thành hoàng hôn. Nháp ở 720p, ghi lại số lần thử và credit."],["Tuần 4","Chiếu sáng lại người","Xuất lớp normal, đặt một đèn mới. So với bản AI tự đổi sáng."],["Tuần 5","Mở rộng bối cảnh","Góc phòng nhỏ thành studio lớn. Máy quay đứng yên trước, lia nhẹ sau."],["Tuần 6","Phim sản phẩm 15 giây","Gộp cả năm kỹ năng, có âm thanh. Sản phẩm và logo quay thật."]].map(w=>`<div class="wk"><b>${w[0]}</b><div><b>${w[1]}</b><br>${w[2]}</div></div>`).join("");
+}</script>
