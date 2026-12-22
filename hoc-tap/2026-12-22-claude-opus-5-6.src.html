@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi" data-register="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học · Claude Opus 5.6</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+  .d text { font-size: 13.5px; fill: currentColor; }
+  .d .s { font-size: 11.5px; opacity: .8; }
+  .d .n { font-size: 12px; font-weight: 700; fill: #c4703a; }
+  .d .box { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .d .key { fill: none; stroke: #c4703a; stroke-width: 2.5; }
+  .d .fill { fill: #c4703a; opacity: .13; stroke: #c4703a; }
+  .d .bar { fill: currentColor; opacity: .32; }
+  .d .barK { fill: #c4703a; }
+  .d .arr { stroke: currentColor; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .card { border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 6px; padding: 12px 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 4px 0; font-size: 14.5px; }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t td, table.t th { padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  details { margin: 8px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 6px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .tag { font-size: 12px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; margin-right: 6px; }
+  .note { font-size: 14px; opacity: .85; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Claude Opus 5.6: cùng giá với Opus 5.5, mạnh hơn rõ ở việc nhìn hình, hiểu không gian và tự làm việc nhiều bước; đổi lại bị chặn nhiều chủ đề hơn</h1>
+  <p><strong>Một câu:</strong> Anthropic ra Opus 5.6 và Sonnet 5.6 ngày 21/12/2026. Opus 5.6 giữ giá 4 USD / 20 USD cho mỗi triệu token vào / ra, có trên mọi gói trả phí, và theo bảng điểm của chính Anthropic thì vượt Opus 5.5 ở mọi bài đo được công bố.</p>
+  <p class="note">Sau trang này anh sẽ: (1) biết Opus 5.6 hơn Opus 5.5 ở đâu, bao nhiêu, (2) hiểu vì sao "cùng giá" nhưng mỗi đồng làm được nhiều việc hơn, (3) biết nó chặn thêm những gì và chuyển sang mô hình nào khi chặn, (4) biết cần đổi thói quen dùng thế nào. Mô hình mới ra 1 ngày; hầu hết con số là do Anthropic tự công bố.</p>
+</header>
+
+<section>
+  <h2>Hình 1. Điểm tăng mạnh nhất nằm ở các việc cần "nhìn" và "tự làm"</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 720 330" role="img" aria-label="So sánh điểm Opus 5.6 và Opus 5.5">
+      <rect class="barK" x="470" y="6" width="14" height="10"/><text x="490" y="16" class="s">Opus 5.6</text>
+      <rect class="bar" x="560" y="6" width="14" height="10"/><text x="580" y="16" class="s">Opus 5.5</text>
+
+      <text x="10" y="46">Robot mô phỏng</text><text x="10" y="62" class="s">RoboDojo Sim</text>
+      <rect class="barK" x="210" y="34" width="329" height="12"/><text x="545" y="45" class="n">82,2%</text>
+      <rect class="bar" x="210" y="50" width="158" height="12"/><text x="374" y="61" class="s">39,4%</text>
+
+      <text x="10" y="96">Tự động hoá công việc</text><text x="10" y="112" class="s">AutomationBench 1.5</text>
+      <rect class="barK" x="210" y="84" width="252" height="12"/><text x="468" y="95" class="n">63,0%</text>
+      <rect class="bar" x="210" y="100" width="108" height="12"/><text x="324" y="111" class="s">27,0%</text>
+
+      <text x="10" y="146">Thiết kế 3D</text><text x="10" y="162" class="s">BenchCAD 2.1</text>
+      <rect class="barK" x="210" y="134" width="366" height="12"/><text x="582" y="145" class="n">91,4%</text>
+      <rect class="bar" x="210" y="150" width="261" height="12"/><text x="477" y="161" class="s">65,3%</text>
+
+      <text x="10" y="196">Lập trình tự động</text><text x="10" y="212" class="s">FrontierCode 2.0</text>
+      <rect class="barK" x="210" y="184" width="230" height="12"/><text x="446" y="195" class="n">57,6%</text>
+      <rect class="bar" x="210" y="200" width="189" height="12"/><text x="405" y="211" class="s">47,3%</text>
+
+      <text x="10" y="246">Chỉ số trí tuệ chung</text><text x="10" y="262" class="s">AA Index v5.1 (thang 100)</text>
+      <rect class="barK" x="210" y="234" width="260" height="12"/><text x="476" y="245" class="n">65</text>
+      <rect class="bar" x="210" y="250" width="220" height="12"/><text x="436" y="261" class="s">55</text>
+
+      <text x="10" y="296">Lệnh máy tính</text><text x="10" y="312" class="s">Terminal-Bench 4.1</text>
+      <rect class="barK" x="210" y="284" width="292" height="12"/><text x="508" y="295" class="n">73,0%</text>
+      <rect class="bar" x="210" y="300" width="277" height="12"/><text x="493" y="311" class="s">69,2%</text>
+    </svg>
+    <figcaption>Fig. 1 — Robot, tự động hoá và 3D tăng gấp rưỡi tới hơn gấp đôi; lập trình và lệnh máy tính tăng ít hơn. Nguồn: bảng điểm của Anthropic.</figcaption>
+  </figure>
+  <p class="note"><strong>Cần đọc kèm:</strong> đây là số tự công bố. Một đơn vị đo độc lập (Vals) ghi nhận 67,17% ở Terminal-Bench 4.1, thấp hơn con số 73,0% của Anthropic, và xếp Opus 5.6 hạng 14 trên 49 ở chỉ số pháp lý của họ.</p>
+</section>
+
+<section>
+  <h2>Ba nhóm cải tiến chính</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>1. Nhìn và hiểu không gian</h3>
+      <p>Đọc biểu đồ dày, tài liệu nhiều bảng chính xác hơn.</p>
+      <p>Dựng cảnh 3D, mô phỏng, hoạt hình giải thích bằng code.</p>
+      <p>Suy luận các bộ phận vật lý lắp vào nhau thế nào.</p>
+      <p>Điều khiển máy tính tốt hơn vì thấy màn hình rõ hơn.</p>
+    </div>
+    <div class="card">
+      <h3>2. Đọc sâu và tự kiểm</h3>
+      <p>Đọc nhiều nguồn hơn trước khi trả lời (một khách hàng ghi nhận gấp 2,6 lần số tài liệu với một nửa số lượt gọi).</p>
+      <p>Tự soát lại kết quả kỹ hơn; một khách hàng báo số nhận định sai giảm còn khoảng một phần ba.</p>
+    </div>
+    <div class="card">
+      <h3>3. Tự làm việc nhiều bước</h3>
+      <p>Khởi động nhanh hơn (35 giây so với 2 phút trong một bài thử nội bộ).</p>
+      <p>Cần ít lượt hơn để xong việc (6–9 lượt so với 16–24 ở một khách hàng).</p>
+      <p>Dùng được tới 256 công cụ kiểu chặt chẽ trong một yêu cầu, so với 20.</p>
+    </div>
+  </div>
+  <p>Kèm theo là một loại artifact mới, <strong>Claude 3D Builds</strong>: dựng mô hình 3D, chỉnh sửa rồi xuất ra để chế tạo hoặc in 3D. Claude Duet cũng đang được mở cho Opus 5.6.</p>
+</section>
+
+<section>
+  <h2>Giải thích theo 3 bậc</h2>
+  <p><span class="tag">Bậc 1</span> Opus 5.6 là bản nâng cấp của Opus 5.5 với cùng giá tiền: thấy rõ hơn, làm việc dài hơi hơn, nhưng dè dặt hơn với vài lĩnh vực nhạy cảm.</p>
+  <p><span class="tag">Bậc 2</span> "Cùng giá" là giá mỗi token. Điều thay đổi là mỗi token làm được nhiều hơn. Ở mức suy nghĩ trung bình, Opus 5.6 đạt 56% ở bài lập trình FrontierCode trong khi Opus 5.5 đạt 31%, với chi phí mỗi lần chạy thấp hơn. Nói cách khác, mức "trung bình" của bản mới đã vượt mức cao nhất của bản cũ (47,3%).</p>
+  <p><span class="tag">Bậc 3</span> Ba thay đổi về cách làm việc mà người dùng sẽ cảm nhận:</p>
+  <ul>
+    <li><strong>Viết gọn hơn.</strong> Đôi khi quá ngắn cho việc cần chi tiết như rà soát pháp lý. Khi cần đầy đủ, anh nói rõ "viết đủ, không lược ý".</li>
+    <li><strong>Đọc nhiều hơn mức cần.</strong> Có công cụ tìm kiếm là nó đọc rộng, tốt cho chất lượng nhưng tốn hạn mức hơn.</li>
+    <li><strong>Làm trước, nói sau.</strong> Trong việc nhiều bước, nó có thể bắt tay vào làm trước khi trình bày kế hoạch. Muốn thấy kế hoạch trước thì yêu cầu ngay từ đầu.</li>
+  </ul>
+  <h3>So sánh đời thường và giới hạn của nó</h3>
+  <p>Giống đổi từ một trợ lý giỏi sang một trợ lý giỏi hơn với cùng mức lương: mắt tinh hơn, tự lo việc dài hơn, ít phải nhắc. <strong>Khác ở chỗ:</strong> trợ lý mới có thêm một người gác cổng tự động; gặp vài chủ đề nhạy cảm, người gác chuyển việc cho trợ lý cũ làm thay, kể cả khi yêu cầu của anh hoàn toàn vô hại.</p>
+</section>
+
+<section>
+  <h2>Hình 2. Khi bị chặn, yêu cầu được chuyển sang mô hình cũ hơn</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 720 300" role="img" aria-label="Luồng chặn và chuyển mô hình của Opus 5.6">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <rect class="box" x="8" y="120" width="110" height="60" rx="6"/><text x="18" y="146">Yêu cầu</text><text x="18" y="164" class="s">của anh</text>
+      <path class="arr" d="M118,150 L156,150"/>
+      <rect class="fill" x="160" y="110" width="140" height="80" rx="6"/><text x="170" y="136">Bộ phân loại</text><text x="170" y="156" class="s">an toàn tự động</text><text x="170" y="174" class="s">xét từng yêu cầu</text>
+      <path class="arr" d="M300,130 C340,130 340,40 386,40"/>
+      <rect class="key" x="390" y="14" width="320" height="52" rx="6"/><text x="400" y="36">Opus 5.6 trả lời</text><text x="400" y="54" class="s">hơn 99% phiên làm việc</text>
+      <path class="arr" d="M300,145 L386,112"/>
+      <rect class="box" x="390" y="86" width="320" height="44" rx="6"/><text x="400" y="106">Sinh học → chuyển sang Opus 5</text><text x="400" y="122" class="s">dưới 0,5% phiên (gộp với an ninh mạng)</text>
+      <path class="arr" d="M300,155 L386,166"/>
+      <rect class="box" x="390" y="142" width="320" height="44" rx="6"/><text x="400" y="162">Mật mã, toán nghiên cứu → Opus 5.5</text><text x="400" y="178" class="s">dưới 0,1% phiên</text>
+      <path class="arr" d="M300,168 L386,222"/>
+      <rect class="box" x="390" y="198" width="320" height="44" rx="6"/><text x="400" y="218">Nghiên cứu huấn luyện mô hình AI → Opus 5.5</text><text x="400" y="234" class="s">dưới 0,1% phiên</text>
+      <path class="arr" d="M300,178 C340,178 340,272 386,272"/>
+      <rect class="box" x="390" y="254" width="320" height="38" rx="6"/><text x="400" y="278">Hình ảnh gây hại → chặn, không chuyển</text>
+    </svg>
+    <figcaption>Fig. 2 — Chặn không có nghĩa là im lặng: phần lớn trường hợp anh vẫn nhận câu trả lời, từ một mô hình yếu hơn.</figcaption>
+  </figure>
+  <p>Anthropic thừa nhận các lớp chặn này bảo thủ và có báo nhầm: việc vô hại gần chủ đề nhạy cảm cũng có thể bị chuyển. Việc chặn nghiên cứu huấn luyện mô hình đang gây tranh luận trong giới làm AI (SiliconANGLE). Với công việc trading, nội dung, website của anh, khả năng đụng các lớp chặn này là thấp.</p>
+</section>
+
+<section>
+  <h2>Ví dụ có số: cùng 1 USD, làm được gì</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th></th><th>Opus 5.5</th><th>Opus 5.6</th></tr>
+    <tr><td>Giá vào / ra (mỗi triệu token)</td><td>4 / 20 USD</td><td>4 / 20 USD</td></tr>
+    <tr><td>FrontierCode ở mức suy nghĩ trung bình</td><td>31%</td><td>56%, chi phí mỗi lần chạy thấp hơn</td></tr>
+    <tr><td>AA Index ở mức trung bình</td><td>45</td><td>59, chi phí mỗi việc thấp hơn</td></tr>
+    <tr><td>Bài vật liệu tính toán ở mức trung bình</td><td>33</td><td>46, khoảng hai phần ba chi phí</td></tr>
+    <tr><td>Số tài liệu đọc trong một việc nghiên cứu (AlphaSense)</td><td>1 lần</td><td>2,6 lần, với khoảng một nửa số lượt gọi</td></tr>
+  </table>
+  </div>
+  <p class="note">Số của Anthropic và khách hàng họ dẫn. Lưu ý ngược chiều: vì đọc nhiều hơn, một việc tra cứu trên gói thuê bao có thể ngốn hạn mức nhanh hơn dù giá token không đổi.</p>
+</section>
+
+<section>
+  <h2>Opus 5.6 so với Fable 5.2</h2>
+  <p>Theo bảng của Anthropic, Opus 5.6 cao hơn Fable 5.2 ở mọi bài đo có cả hai: FrontierCode 57,6% so với 50,2%; AA Index 65 so với 62; AutomationBench 63,0% so với 45,0%; BenchCAD 91,4% so với 83,5%. Giá Opus 5.6 bằng một nửa (4/20 so với 8/40 USD).</p>
+  <p class="note">Suy luận của tôi: bảng này do Anthropic chọn bài đo, và nghiêng về các việc nhìn, không gian, tự động hoá là thế mạnh mới của Opus 5.6. Nó chưa nói gì về các việc khác. Cách chắc nhất là chạy cùng một việc thật của anh trên cả hai rồi so.</p>
+</section>
+
+<section>
+  <h2>Lầm tưởng và sự thật</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th>Lầm tưởng</th><th>Sự thật</th></tr>
+    <tr><td>Cùng giá nghĩa là hoá đơn không đổi.</td><td>Giá token không đổi, nhưng nó đọc nhiều hơn và suy nghĩ luôn bật. Chi phí mỗi việc có thể giảm hoặc tăng tuỳ loại việc.</td></tr>
+    <tr><td>Bản mới hơn thì cái gì cũng hơn.</td><td>Nó từ chối nhiều hơn ở sinh học, mật mã, nghiên cứu huấn luyện AI; và ở một bài tìm lỗ hổng, nó tìm được nhiều hơn nhưng cũng báo nhầm nhiều hơn.</td></tr>
+    <tr><td>Điểm benchmark là sự thật khách quan.</td><td>Là số tự công bố. Đo độc lập cho kết quả thấp hơn ở ít nhất một bài.</td></tr>
+    <tr><td>Đọc biểu đồ giỏi hơn nghĩa là dự báo giá giỏi hơn.</td><td>Nó đọc số liệu trên hình chính xác hơn. Việc đó không biến nó thành công cụ dự báo thị trường.</td></tr>
+    <tr><td>Người dùng miễn phí cũng có Opus 5.6.</td><td>Gói miễn phí nhận Sonnet 5.6. Opus 5.6 dành cho các gói trả phí.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Áp dụng cho anh</h2>
+  <ol>
+    <li><strong>Tận dụng khuyến mãi cuối năm.</strong> Hạn mức tăng tới 2 lần cho các gói Pro, Max, Ultra, Team từ 21/12 đến 16:00 ngày 3/1 giờ Thái Bình Dương, tức 7:00 sáng 4/1 giờ Việt Nam. Đa số tài khoản còn có một lần đặt lại hạn mức dùng trước 23:59 ngày 24/12 giờ Thái Bình Dương (14:59 ngày 25/12 giờ Việt Nam).</li>
+    <li><strong>Thử trên việc cần "nhìn".</strong> Đưa một ảnh biểu đồ dày hoặc bảng lịch kinh tế, yêu cầu đọc lại từng con số, rồi đối chiếu. Đây là chỗ bản mới khác bản cũ nhiều nhất.</li>
+    <li><strong>Thử dựng hình động giải thích.</strong> Ví dụ mô phỏng sổ lệnh hoặc chu kỳ đấu giá cho video. Khả năng dựng mô phỏng và 3D là điểm mới.</li>
+    <li><strong>Sửa hai câu trong cách giao việc.</strong> Thêm "nêu kế hoạch 2 câu trước khi làm" khi anh muốn duyệt hướng. Thêm "viết đủ, không lược ý" khi cần bản chi tiết.</li>
+    <li><strong>Theo dõi hạn mức tuần đầu.</strong> Vì nó đọc rộng hơn, xem việc tra cứu có ngốn hạn mức nhanh hơn trước không.</li>
+  </ol>
+  <p class="note">Nếu anh gọi qua API: Opus 5.6 bắt buộc lưu dữ liệu 30 ngày (Opus 5.5 thì không), mã mô hình là <code>claude-opus-5-6</code>, và chế độ nhanh chưa có trên nền tảng Claude gốc. Với gói thuê bao thì anh không phải làm gì.</p>
+</section>
+
+<section>
+  <h2>Rủi ro và điểm chưa rõ</h2>
+  <ul>
+    <li><strong>Số liệu mới một ngày:</strong> gần như toàn bộ từ Anthropic và khách hàng họ chọn dẫn. Đánh giá độc lập còn ít và hỗn hợp.</li>
+    <li><strong>Báo nhầm của lớp chặn:</strong> việc hợp lệ có thể bị chuyển sang mô hình yếu hơn mà anh không để ý.</li>
+    <li><strong>Hạn mức:</strong> sau 3/1 hạn mức trở lại bình thường; thói quen dùng trong kỳ khuyến mãi có thể vượt hạn mức thường.</li>
+    <li><strong>Nội dung tài chính:</strong> mô hình đọc biểu đồ tốt hơn không thay thế việc tự kiểm số liệu trước khi đăng nhận định.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Tự kiểm tra</h2>
+  <details><summary>1. Opus 5.6 tăng mạnh nhất ở nhóm việc nào?</summary><p>Nhìn và hiểu không gian (3D, mô phỏng, robot), và tự động hoá công việc nhiều bước.</p></details>
+  <details><summary>2. "Cùng giá" nhưng vì sao nói mỗi đồng làm được nhiều hơn?</summary><p>Giá token không đổi, nhưng ở cùng mức suy nghĩ nó đạt điểm cao hơn với chi phí mỗi việc bằng hoặc thấp hơn; mức trung bình của bản mới vượt mức cao nhất của bản cũ ở bài lập trình.</p></details>
+  <details><summary>3. Khi một yêu cầu về mật mã bị chặn thì chuyện gì xảy ra?</summary><p>Nó được chuyển sang Opus 5.5 trả lời.</p></details>
+  <details><summary>4. Ba thay đổi về cách làm việc cần biết?</summary><p>Viết gọn hơn, đọc nhiều nguồn hơn, và có thể bắt tay làm trước khi nêu kế hoạch.</p></details>
+  <details><summary>5. Vì sao chưa nên tin hoàn toàn bảng điểm?</summary><p>Là số tự công bố, bài đo do hãng chọn, và ít nhất một phép đo độc lập cho kết quả thấp hơn.</p></details>
+</section>
+
+<section>
+  <h2>Nguồn tham khảo</h2>
+  <ul>
+    <li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic — Introducing Claude Opus 5.6 and Claude Sonnet 5.6 (bảng điểm, giá, khuyến mãi, lớp chặn)</a></li>
+    <li><a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6">Claude Platform Docs — What's new in Claude Opus 5.6 (thay đổi kỹ thuật và hành vi)</a></li>
+    <li><a href="https://www.anthropic.com/claude/opus">Anthropic — trang Claude Opus</a></li>
+    <li><a href="https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/">The Decoder — cải thiện điều khiển máy tính và suy luận không gian</a></li>
+    <li><a href="https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/">SiliconANGLE — tranh luận về việc chặn nghiên cứu huấn luyện</a></li>
+    <li><a href="https://www.neowin.net/news/anthropic-launches-claude-opus-56-and-sonnet-56-raises-holiday-usage-limits/">Neowin — tăng hạn mức dịp lễ</a></li>
+    <li><a href="https://www.xda-developers.com/anthropic-releases-claude-opus-56-and-sonnet-56-with-big-enhancements-to-simulations/">XDA — nâng cấp lớn về mô phỏng</a></li>
+    <li><a href="https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch">LLM Stats — giữ giá, dựa vào thị giác và 3D, vài điểm lùi</a></li>
+    <li><a href="https://dev.to/mehmetakar/claude-opus-56-whats-new-benchmarks-and-what-breaks-when-you-migrate-in-2027-401l">DEV — số đo độc lập của Vals và những gì hỏng khi chuyển</a></li>
+  </ul>
+  <p class="note">Hai trang đầu tôi đọc trực tiếp. Số đo của Vals lấy qua kết quả tìm kiếm, chưa đối chiếu với trang gốc của Vals.</p>
+</section>
+
+</main>
+</body>
+</html>
