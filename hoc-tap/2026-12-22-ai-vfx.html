@@ -38,6 +38,10 @@ th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-alig
 details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:30px}details p{margin-top:8px}
 @media(max-width:820px){.hero .in,.two,.three{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.6em}.stack td::before{content:attr(data-l);float:inline-start;width:7.2em;margin-inline-start:-7.6em;color:var(--mute);font-weight:400}.btns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;margin:20px 0 14px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border-radius:8px;background:#14181d}.shots figcaption{font-size:14.5px;line-height:1.5;margin-top:8px}@media(max-width:820px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow{list-style:none;padding:0;margin:20px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;counter-reset:f}.flow li{position:relative;margin:0;border-top:6px solid var(--vio);padding-top:10px;font-size:14.5px;line-height:1.5}.flow li:nth-child(1),.flow li:nth-child(6){border-color:var(--key)}.flow b{display:block;font-size:17px;margin-bottom:4px}.flow b::before{counter-increment:f;content:counter(f) ". "}.flow li+li::before{content:"→";position:absolute;left:-22px;top:-15px;font-size:17px;font-weight:700;color:var(--mute)}
+.prompt{background:var(--bg);border-radius:8px;padding:14px 16px;font-size:15px}.copy{min-height:44px;border:0;border-radius:8px;background:var(--vio);color:var(--bg);font:600 15px "Be Vietnam Pro",sans-serif;padding:8px 16px;cursor:pointer}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr);gap:16px}.flow li+li::before{content:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <header class="band hero"><div class="in">
@@ -63,15 +67,65 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <div class="btns" id="bt"></div><p id="cap" aria-live="polite"></p></div>
 </div></header>
 
-<section class="band"><div class="in two">
-<div><h2>SIDER: tôi xác minh được gì</h2>
-<p>Kết quả tìm kiếm cho thấy trang Facebook của SIDER (sidervfx) tự giới thiệu là công ty làm phim, quảng cáo và hiệu ứng hình ảnh ở TP.HCM, địa chỉ khu Bình Thạnh. Phần Gen AI là theo mô tả anh gửi.</p>
-<p>Tôi <strong>chưa xem được</strong> reel và bài đăng của anh Lâm Thảo, vì phiên này bị chặn Facebook. Vì vậy trang này không kết luận anh ấy dùng công cụ gì hay làm quy trình nào.</p></div>
-<div><h3 style="margin-top:0">Cách học từ anh ấy cho đúng</h3>
-<ul><li>Lưu 10 clip anh thích nhất. Mỗi clip ghi một dòng: cảnh gốc có gì, đã thêm gì, bớt gì.</li>
-<li>Tìm clip trước và sau (breakdown). Đó là nơi lộ quy trình, còn clip hoàn chỉnh chỉ cho thấy kết quả.</li>
-<li>Khi hỏi, hỏi một câu cụ thể về một cảnh. Ví dụ: "Cảnh này anh giữ ánh sáng mặt diễn viên bằng cách nào khi đổi nền?"</li>
-<li>Học từ anh ấy cách làm với khách Việt: duyệt, sửa, giá. Kỹ thuật mới thì lấy thẳng từ nguồn nước ngoài bên dưới.</li></ul></div>
+<section class="band"><div class="in">
+<h2>Bóc reel của anh Lâm Thảo: đổi nền mà ít cần phông xanh</h2>
+<p>Reel dài 21 giây, đăng ngày 22/12/2026, gồm bốn dự án: HPV Chủ động phòng vệ, Goody, MV Thầy Dùi và Honda SH160i 2027. Trong mỗi hình, <strong>ô trên là bản hoàn thiện, ô dưới là bản quay</strong>.</p>
+<div class="shots"><figure><img src="sider/1.jpg" width="644" height="800" loading="lazy" alt="Đường ra sân khấu: trên là bản hoàn thiện, dưới là bản quay"><figcaption><b>Đường ra sân khấu</b> <span class="mute">0,0 giây</span><br>Quay: Xưởng tối, hai dải đèn LED đặt trên sàn.<br>Hậu kỳ: Thêm khán đài, đèn sân khấu, sàn phản chiếu. Dải LED thật giữ phối cảnh.</figcaption></figure><figure><img src="sider/2.jpg" width="644" height="800" loading="lazy" alt="Tuyển thủ: trên là bản hoàn thiện, dưới là bản quay"><figcaption><b>Tuyển thủ</b> <span class="mute">1,5 giây</span><br>Quay: Ghế, tay cầm, diễn viên phụ đều thật.<br>Hậu kỳ: Đổi nền, xoá đèn trần và chân đèn.</figcaption></figure><figure><img src="sider/3.jpg" width="644" height="800" loading="lazy" alt="Phòng game HPV: trên là bản hoàn thiện, dưới là bản quay"><figcaption><b>Phòng game HPV</b> <span class="mute">3,0 giây</span><br>Quay: Dựng phòng thật, màn hình xanh có dấu cộng.<br>Hậu kỳ: Hạt đỏ nuốt dần căn phòng, thay nội dung màn hình.</figcaption></figure><figure><img src="sider/4.jpg" width="644" height="800" loading="lazy" alt="Văn phòng: trên là bản hoàn thiện, dưới là bản quay"><figcaption><b>Văn phòng</b> <span class="mute">6,2 giây</span><br>Quay: Phòng họp thật, rèm đóng.<br>Hậu kỳ: Chỉ đổi mảng cửa sổ thành cảnh thành phố.</figcaption></figure><figure><img src="sider/5.jpg" width="644" height="800" loading="lazy" alt="Trao quà Goody: trên là bản hoàn thiện, dưới là bản quay"><figcaption><b>Trao quà Goody</b> <span class="mute">8,4 giây</span><br>Quay: Túi quà và tay cầm thật.<br>Hậu kỳ: Đổi cửa sổ, màu ấm và sáng hơn. Logo trông vẫn như bản quay.</figcaption></figure><figure><img src="sider/6.jpg" width="644" height="800" loading="lazy" alt="MV Thầy Dùi: trên là bản hoàn thiện, dưới là bản quay"><figcaption><b>MV Thầy Dùi</b> <span class="mute">10,3 giây</span><br>Quay: Đĩa sáng lớn sau lưng ca sĩ.<br>Hậu kỳ: Bỏ đĩa sáng, thành nền đen có đèn rọi từ trên.</figcaption></figure><figure><img src="sider/7.jpg" width="644" height="800" loading="lazy" alt="Honda dưới hầm: trên là bản hoàn thiện, dưới là bản quay"><figcaption><b>Honda dưới hầm</b> <span class="mute">15,1 giây</span><br>Quay: Xe và người thật trong xưởng xanh lam.<br>Hậu kỳ: Thêm tường bê tông, vạch đường, đèn giao thông.</figcaption></figure><figure><img src="sider/8.jpg" width="644" height="800" loading="lazy" alt="Honda trên sân thượng: trên là bản hoàn thiện, dưới là bản quay"><figcaption><b>Honda trên sân thượng</b> <span class="mute">18 giây</span><br>Quay: Xe, người và bóng đổ thật.<br>Hậu kỳ: Thêm toà nhà, nhật thực, gạch sàn. Bóng đổ vẫn cùng hướng.</figcaption></figure></div>
+<p class="mute">Khung hình trích từ <a href="https://www.facebook.com/reel/1012554238181135/">reel của anh Lâm Thảo / SIDER</a>, dùng để học. Dòng "Hậu kỳ" là điều tôi thấy khi so hai ô. Reel không nói dùng phần mềm nào.</p>
+<div class="two" style="margin-top:26px">
+<div><h3 style="margin-top:0">Ý chính trong bài viết của anh ấy</h3>
+<p>Không nên mặc định cứ thay nền là phải quay phông xanh. Quay ở môi trường thật đỡ bị ám xanh lên da, bớt hậu kỳ, và ánh sáng tự nhiên hơn. Anh ấy cũng nói phông xanh vẫn an toàn hơn cho khách và cho hậu kỳ nhiều dữ liệu hơn.</p>
+<h3>Điều hình cho thấy mà bài viết không nói</h3>
+<ul><li><strong>Vẫn dùng màu xanh ở chỗ cần.</strong> Màn hình máy tính là màu xanh có dấu cộng, và có tấm xanh sau chậu cây ở cảnh phòng game.</li>
+<li><strong>Đèn lúc quay đã hợp với cảnh cuối.</strong> Xưởng Honda sáng xanh lam vì cảnh cuối là ban đêm. Nhờ vậy ít phải chiếu sáng lại. Theo tôi đây là bài học lớn nhất.</li>
+<li><strong>Giữ thứ chạm nhau là thật.</strong> Tay cầm túi, chân chạm đất, bánh xe và bóng đổ đều có sẵn trong bản quay.</li>
+<li><strong>Nhiều nền tối.</strong> Nền tối che lỗi mép tốt hơn. Cảnh văn phòng sáng là cảnh khó giấu hơn.</li></ul></div>
+<div><h3 style="margin-top:0">Khi nào quay kiểu nào</h3>
+<table class="stack"><thead><tr><th>Tình huống</th><th>Nên quay</th></tr></thead><tbody>
+<tr><td>Nền thật gần giống nền cuối, máy quay chậm</td><td>Môi trường thật hoặc xưởng tối</td></tr>
+<tr><td>Chỉ đổi cửa sổ, màn hình</td><td>Môi trường thật, che xanh đúng mảng đó</td></tr>
+<tr><td>Tóc bay, vải mỏng, kính, khói</td><td>Phông xanh</td></tr>
+<tr><td>Khách chưa chốt nền, hoặc sẽ sửa nhiều</td><td>Phông xanh</td></tr></tbody></table>
+<p class="mute">Bảng này là suy luận của tôi từ reel và nguyên tắc ghép cảnh, không phải quy trình của SIDER.</p>
+<h3>Cách dựng reel để khoe hàng</h3>
+<p>Khoảng 11 cảnh trong 21 giây, trung bình gần 2 giây một cảnh. Khung, logo và vị trí hai ô đứng yên, chỉ hình bên trong đổi, nên mắt so sánh được ngay. Tên dự án luôn hiện. Nhạc đều suốt clip, đo được khoảng -14 LUFS. Anh có thể dùng đúng bố cục này cho portfolio.</p>
+<h3>Bài tập đầu tiên</h3>
+<p>Làm lại cảnh văn phòng: quay một người đứng trước cửa sổ có rèm đóng, máy lia chậm 3 giây, rồi đổi cửa sổ thành cảnh thành phố. Cảnh này chỉ thay một mảng phẳng nên vừa sức nhất trong tám cảnh.</p></div></div>
+</div></section>
+
+<section class="band soft"><div class="in" id="quy-trinh">
+<h2>Quy trình dùng Seedance, Kling, Hailuo trong một cảnh VFX</h2>
+<p>Những model này giờ nhận được video quay thật làm đầu vào, rồi đổi một phần của cảnh mà giữ chuyển động máy. Nghề nằm ở việc chuẩn bị đầu vào và ghép lại, không nằm ở tên model.</p>
+<ol class="flow"><li><b>Quay</b><span>Đặt đèn theo cảnh cuối. Đứng cạnh cửa sổ mà ghép vào phòng có đèn trần thì sẽ lộ.</span></li><li><b>Cắt</b><span>Mỗi lần một cảnh, 4 đến 30 giây. Xuất MP4 H.264, 1080p, dưới 100 MB, đúng số khung hình gốc.</span></li><li><b>Làm ảnh mẫu</b><span>Xuất khung đầu, dùng model ảnh sửa thành cảnh mong muốn. Khách duyệt ảnh này trước.</span></li><li><b>Tạo nháp</b><span>Đưa video gốc và ảnh mẫu vào model video. Đặt đúng thời lượng, đúng tỉ lệ khung. Chạy 480p.</span></li><li><b>Tạo bản đẹp</b><span>Chọn nháp tốt nhất, sửa câu lệnh, chạy lại ở 1080p hoặc 4K.</span></li><li><b>Ghép</b><span>Đặt bản AI cạnh bản quay trong After Effects. Lấy lại mặt, tay, logo từ bản quay. Khớp màu và độ nhiễu.</span></li></ol>
+<p class="mute">Bước 1 đến 5 tổng hợp từ bốn video hướng dẫn tôi đọc lời thoại hôm nay. Mức 4 đến 30 giây và 100 MB là của Seedance 2.5 trên Higgsfield. Bước 6 là nguyên tắc ghép cảnh do tôi thêm vào, hầu hết video hướng dẫn bỏ qua khâu này.</p>
+<h3>Model nào cho việc nào</h3>
+<table class="stack"><thead><tr><th>Model</th><th>Dùng khi</th><th>Cần biết</th></tr></thead><tbody>
+<tr><td>Seedance 2.5</td><td>Đổi nền, chiếu sáng lại, xoá vật trên cảnh quay. Máy quay chuyển động nhanh</td><td>Nhận 4 đến 30 giây, có nháp 480p và bản 4K. Đắt hơn Kling</td></tr>
+<tr><td>Seedance 2.6</td><td>Sửa một phần cảnh có sẵn, kéo dài cảnh</td><td>Mới ra 16/12/2026. Chưa có đánh giá độc lập, các nguồn nói khác nhau về giới hạn. Thử trước, chưa dùng cho job</td></tr>
+<tr><td>Kling 4.0</td><td>Thay người, đổi bối cảnh, máy quay chậm, ngân sách thấp</td><td>Nhận video tham chiếu 3 đến 30 giây. Một người thử báo rẻ hơn Seedance 2.5 khoảng 70%</td></tr>
+<tr><td>Kling 4.5 Preview</td><td>Tạo nền hoặc cảnh mới từ chữ, khung đầu, khung cuối, dài tới 45 giây</td><td><strong>Số lớn hơn nhưng chưa thay được 4.0.</strong> Nhiều nguồn ghi bản xem trước chưa có sửa video và video tham chiếu</td></tr>
+<tr><td>Hailuo 3.0 (MiniMax H3)</td><td>Cảnh ngắn, chuyển động theo video mẫu</td><td>Ra 2K. Nhận tới 9 ảnh và 3 video ngắn</td></tr>
+</tbody></table>
+<div class="two" style="margin-top:24px"><div>
+<h3 style="margin-top:0">So thật: cùng cảnh, cùng câu lệnh</h3>
+<p>Một người làm Blender lâu năm thử thêm hố công trình vào cảnh phố quay thật, dùng đời trước của hai hãng:</p>
+<div class="bar k"><span>Kling 3.0 Omni Edit</span><span><i style="width:29%"></i><b>16 credit</b></span></div>
+<div class="bar"><span>Seedance 2.0</span><span><i style="width:75%"></i><b>41 credit</b></span></div>
+<p>Kling bị biến hình khi máy đi nhanh. Seedance ổn định hơn, nhưng có lần chỉ bám người đi bộ mà không bám chuyển động máy. Người này kết luận cách làm cũ vẫn hơn về độ kiểm soát.</p>
+<p><strong>Rút ra:</strong> máy chậm thử Kling trước, máy nhanh dùng Seedance.</p></div>
+<div><h3 style="margin-top:0">Câu lệnh mẫu để sửa cảnh quay</h3>
+<p class="prompt" id="pr" lang="en">Use @Video1 as the base. Replace only the view outside the window with the skyline in @Image1. Keep the actors' faces, hands, clothes, timing and camera movement exactly the same as @Video1. Do not change the product or its logo. Match the light direction and exposure of @Video1. Use @Image1 only as reference for the skyline and its look, not for its camera angle.</p>
+<button class="copy" id="pc">Chép câu lệnh</button> <span class="mute" id="ps" role="status"></span>
+<p style="margin-top:12px">Câu này trả lời bốn điều: đổi gì, giữ gì, sáng thế nào, ảnh mẫu dùng để làm gì. Thiếu ý cuối thì model hay khoá góc máy theo ảnh. Tôi soạn theo các video trên, chưa chạy thử.</p></div></div>
+<h3>Áp vào bốn cảnh của SIDER</h3>
+<table class="stack"><thead><tr><th>Cảnh</th><th>Tôi sẽ làm thế này</th></tr></thead><tbody>
+<tr><td>Văn phòng</td><td>Sửa khung đầu cho có thành phố, chạy Seedance hoặc Kling 4.0, rồi chỉ lấy mảng cửa sổ ghép vào bản quay</td></tr>
+<tr><td>Đường ra sân khấu</td><td>Tạo ảnh nhà thi đấu khớp hai dải LED, chạy model với bản quay, ghép lại diễn viên gốc</td></tr>
+<tr><td>Phòng game HPV</td><td>Hạt đỏ tạo riêng rồi chồng lên. Chữ và màn hình làm trong After Effects để chữ luôn đúng</td></tr>
+<tr><td>Honda</td><td>Đổi nền bằng model, sau đó lấy lại xe từ bản quay. Dáng xe, tem và logo không được để AI vẽ lại</td></tr></tbody></table>
+<p class="mute">Đây là cách tôi đề xuất, không phải cách SIDER đã làm. Reel và bài viết không nêu tên model. Muốn biết chắc, anh hỏi thẳng anh Lâm Thảo: "Cảnh văn phòng anh chạy model nào, và lấy lại phần nào từ bản quay?"</p>
+<h3>Bài thử tuần này</h3>
+<p>Quay một cảnh 5 giây, chạy cùng câu lệnh trên Seedance 2.5 và Kling 4.0 ở bản nháp. Ghi lại: số lần thử, credit, mặt có đổi không, máy quay có khớp không, mất mấy phút ghép. Sau bốn cảnh anh có bảng chọn model của riêng mình, đáng tin hơn mọi bảng xếp hạng.</p>
 </div></section>
 
 <section class="band soft"><div class="in">
@@ -113,6 +167,11 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <tr><td><a href="https://www.youtube.com/@doughogan">Doug Hogan</a></td><td>2.190</td><td>Hơn 18 năm phim và quảng cáo, đang làm với Comfy</td><td>Ghép ComfyUI vào quy trình ghép cảnh chuyên nghiệp</td></tr>
 <tr><td><a href="https://www.youtube.com/@aitorecheveste">Aitor Echeveste</a></td><td>12.400</td><td>Giám sát phát triển hình ảnh tại Framestore</td><td>Đánh giá công cụ AI theo chuẩn giao hàng, không theo demo</td></tr>
 </tbody></table>
+<h3>Riêng về quy trình Kling và Seedance</h3>
+<table class="stack"><thead><tr><th>Kênh</th><th>Đăng ký</th><th>Dùng để</th></tr></thead><tbody>
+<tr><td><a href="https://www.youtube.com/channel/UC_ZwuHnMzLSCfJ8zOMrDh-A">flomotion</a></td><td>137.000</td><td><strong>Xem trước nhất.</strong> Tự giới thiệu là cựu giám sát VFX, gần 20 năm nghề. Ghép Kling 4.0 với After Effects và Premiere</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=tbzCwCCsbVM">Chris Ajtony</a></td><td>19.300</td><td>Từng bước đưa cảnh quay thật vào Seedance 2.5 4K. Video được Higgsfield tài trợ</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=Axfwug7MB6k">Musab's Creative Toolkit</a></td><td>17.700</td><td>Đổi nền, chiếu sáng lại, nháp 480p rồi 4K. Video được Higgsfield tài trợ</td></tr></tbody></table>
 <h3>Xem thêm khi cần</h3>
 <table class="stack"><thead><tr><th>Kênh</th><th>Đăng ký</th><th>Dùng để</th></tr></thead><tbody>
 <tr><td><a href="https://www.youtube.com/@mickmumpitz">Mickmumpitz</a></td><td>191.000</td><td>Quy trình ComfyUI làm theo dự án, dễ theo dõi</td></tr>
@@ -130,7 +189,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <h2>Từ khoá để tìm đúng thứ dân nghề đang bàn</h2>
 <p>Bấm để chép, dán vào YouTube, lọc "tháng này". Từ khoá càng tả đúng khâu, kết quả càng ít clip câu view.</p>
 <h3>Theo khâu kỹ thuật</h3><div class="kw" data-k="AI relighting live action footage|clean plate AI paint out|video matte generation VFX|AI PBR passes normal map video|Wan VACE inpainting ComfyUI VFX|deflicker AI video CopyCat|AI set extension compositing"></div>
-<h3>Theo công cụ</h3><div class="kw" data-k="Beeble SwitchX 3.0 breakdown|Beeble SwitchFill|Runway Aleph 2 VFX|ComfyUI Nuke workflow|After Effects AI compositing workflow"></div>
+<h3>Theo công cụ</h3><div class="kw" data-k="Seedance 2.5 video to video VFX real footage|Kling 4.0 compositing After Effects|Higgsfield Genjutsu hybrid production|Seedance reference video green screen|Beeble SwitchX 3.0 breakdown|Beeble SwitchFill|Runway Aleph 2 VFX|ComfyUI Nuke workflow|After Effects AI compositing workflow"></div>
 <h3>Theo nghề và khách</h3><div class="kw" data-k="hybrid AI commercial breakdown|AI VFX before after commercial|VFX supervisor generative AI production|AI ad production behind the scenes"></div>
 <p class="mute" id="kc" role="status">Chưa chép từ khoá nào.</p>
 </div></section>
@@ -139,12 +198,12 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <h2>Chọn công cụ theo việc cần làm</h2>
 <table class="stack"><thead><tr><th>Việc</th><th>Thử trước</th><th>Khi nào không nên dùng</th></tr></thead><tbody>
 <tr><td>Xoá người, dây, vật thừa</td><td>Beeble SwitchFill: chỉ sinh trong vùng mặt nạ, tối đa 15 giây, tới 4K 10-bit. Hoặc Wan VACE trong ComfyUI</td><td>Vật thừa che mặt diễn viên hoặc che logo</td></tr>
-<tr><td>Đổi nền, đổi giờ trong ngày</td><td>Beeble SwitchX 3.0, tối đa 360 khung mỗi lần. Hoặc Runway Aleph 2</td><td>Chuyển động rất nhanh, có chữ cần đọc được</td></tr>
+<tr><td>Đổi nền, đổi giờ trong ngày</td><td>Seedance 2.5 hoặc Kling 4.0 theo <a href="#quy-trinh">quy trình ở trên</a>. Cần ánh sáng khớp kỹ thì Beeble SwitchX 3.0, tối đa 360 khung mỗi lần. Hoặc Runway Aleph 2</td><td>Chuyển động rất nhanh, có chữ cần đọc được</td></tr>
 <tr><td>Chiếu sáng lại người thật</td><td>Xuất lớp normal và base color, rồi đặt đèn trong phần mềm ghép</td><td>Nguồn cháy sáng. Hạ sáng trước khi đưa vào AI</td></tr>
 <tr><td>Dựng nền tĩnh, tranh nền</td><td>Tạo một ảnh, chiếu lên cảnh 3D đơn giản</td><td>Máy quay bay xuyên qua nền</td></tr>
 <tr><td>Sản phẩm, logo, bao bì</td><td>Quay thật hoặc dựng 3D rồi ghép</td><td>Không để AI vẽ lại nhãn hàng của khách</td></tr>
 </tbody></table>
-<p style="margin-top:14px"><strong>Đề xuất của tôi:</strong> sáu tuần đầu chỉ dùng After Effects cộng một công cụ đám mây (Beeble). ComfyUI để sau: bộ quy trình VFX mở trên GitHub mà tôi đọc được ghi là đã thử trên card 24 GB, tức cần máy mạnh hoặc thuê máy. Nuke học khi anh nhắm vào phim hoặc studio lớn.</p>
+<p style="margin-top:14px"><strong>Đề xuất của tôi:</strong> sáu tuần đầu chỉ dùng After Effects cộng một nền tảng có sẵn cả Seedance và Kling, trả theo tháng ngắn nhất. Thêm Beeble khi gặp cảnh phải chiếu sáng lại kỹ. ComfyUI để sau: bộ quy trình VFX mở trên GitHub mà tôi đọc được ghi là đã thử trên card 24 GB, tức cần máy mạnh hoặc thuê máy. Nuke học khi anh nhắm vào phim hoặc studio lớn.</p>
 </div></section>
 
 <section class="band soft"><div class="in">
@@ -184,12 +243,16 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <footer class="band"><div class="in">
 <h2>Nguồn và mức độ chắc chắn</h2>
 <p class="mute"><strong>Đọc trực tiếp hôm nay:</strong> lời thoại <a href="https://www.youtube.com/watch?v=NaCJiquNnYY">keynote của Hugo Guerra (Foundry)</a>, mô tả <a href="https://www.youtube.com/watch?v=kR8S1POifr4">SwitchFill</a> và <a href="https://www.youtube.com/watch?v=5n4rVDnscks">khoá AI VFX của ActionVFX</a>, <a href="https://github.com/ggvfx/comfyui-workflows">bộ quy trình ComfyUI cho VFX</a>, số liệu kênh từ vidIQ.</p>
+<p class="mute"><strong>Đã xem trực tiếp 22/12/2026</strong>: <a href="https://www.facebook.com/reel/1012554238181135/">reel và bài viết của anh Lâm Thảo</a>. Trang SIDER cần đăng nhập nên chưa xem.</p>
+<p class="mute"><strong>Quy trình model video, đọc lời thoại hôm nay:</strong> <a href="https://www.youtube.com/watch?v=n4up4jUvyRs">so Kling 3.0 và Seedance 2.0 trên cảnh thật</a>, <a href="https://www.youtube.com/watch?v=tbzCwCCsbVM">Seedance 2.5 4K</a>, <a href="https://www.youtube.com/watch?v=Axfwug7MB6k">nháp 480p tới 4K</a>, <a href="https://www.youtube.com/watch?v=me5oisojlUQ">Kling 4.0</a> (được OpenArt tài trợ).</p>
+<p class="mute"><strong>Thông số model, chỉ đọc qua kết quả tìm kiếm:</strong> <a href="https://the-decoder.com/kling-ai-launches-kling-4-5-preview-generating-45-second-ai-video-clips-in-one-pass/">Kling 4.5</a>, <a href="https://www.arcads.ai/blog/kling-4-5-guide">Kling 4.5 thiếu gì so với 4.0</a>, <a href="https://fal.ai/learn/tools/what-is-kling-4-0">Kling 4.0</a>, <a href="https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension">Seedance 2.6</a>, <a href="https://runway.com/articles/how-to-use-seedance-2-6">cách dùng Seedance 2.6</a>, <a href="https://pixo.video/blog/what-is-minimax-h3">Hailuo 3.0</a>. Các model này đổi theo tháng, kiểm lại trước khi mua gói.</p>
 <p class="mute"><strong>Chỉ đọc qua kết quả tìm kiếm</strong> (trang gốc bị chặn từ phiên này): <a href="https://www.facebook.com/sidervfx/">SIDER</a>, giá Beeble (<a href="https://beeble.ai/pricing">gói</a>, <a href="https://beeble.ai/pricing-cloud">credit theo gói</a>, <a href="https://docs.beeble.ai/help/faq">credit mỗi khối</a>), <a href="https://docs.beeble.ai/beeble/switchx">giới hạn SwitchX 3.0</a>, <a href="https://flami.pro/en/blog/runway-aleph-review">điểm yếu của Runway Aleph</a>, <a href="https://itbrief.com.au/story/mc-v-wins-canva-canteen-work-as-ai-roster-expands">MC&V</a>, <a href="https://getcoai.com/news/i-made-this-in-like-two-days-in-my-underwear-ai-studios-slash-advertising-production-costs/">giá Genre.ai</a>, <a href="https://www.rajahtannasia.com/viewpoints/new-law-on-artificial-intelligence-takes-effect-on-1-march-2026/">Luật AI</a>.</p>
 <p class="mute"><strong>Ý kiến của tôi:</strong> thứ tự học, ba gói dịch vụ, kế hoạch sáu tuần, chọn After Effects trước Nuke. Hình minh hoạ đầu trang là hình vẽ, không phải cảnh thật.</p>
 </div></footer>
 
 <script>{
 const $=q=>document.querySelector(q);
+$('#pc').onclick=async()=>{try{await navigator.clipboard.writeText($('#pr').textContent);$('#ps').textContent='Đã chép'}catch{$('#ps').textContent='Không chép được, anh bôi đen để chép'}};
 const S=[["Quay thật","Diễn viên cầm sản phẩm trước phông xanh. Dấu cộng để theo dõi chuyển động máy quay. Mặt người và lon nước là phần phải giữ thật đến cuối."],
 ["Tách người","AI tạo mặt nạ (matte): trắng là giữ, đen là bỏ. Trước đây vẽ tay từng khung. Người vẫn phải soi mép tóc và ngón tay."],
 ["Lớp normal","Mỗi màu cho biết bề mặt quay về hướng nào. Nhờ lớp này, phần mềm biết đèn mới phải hắt vào má trái hay má phải."],
