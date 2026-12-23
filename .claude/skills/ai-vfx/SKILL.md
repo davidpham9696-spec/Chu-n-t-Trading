@@ -82,3 +82,4 @@ Rút được cách làm lặp lại (prompt chạy tốt, lỗi hay gặp, giá
 ## Kinh nghiệm đã rút
 - 22/12/2026: video sinh toàn cảnh dễ đổi mặt và đổi nền. Ca của Hugo Guerra tạo 22 lần chỉ dùng được một phần. Lớp normal mới là thứ đáng lấy nhất.
 - 22/12/2026: reel Hybrid AI của SIDER (4 dự án). Đèn trường quay khớp cảnh cuối, giữ tay cầm, chân chạm đất và bóng đổ là thật, chỉ xanh hoá màn hình. Bố cục khoe hàng: ô trên hoàn thiện, ô dưới bản quay, khung đứng yên, khoảng 2 giây mỗi cảnh.
+- 23/12/2026: dựng thử bằng skill video-xuong-giat-nhac. Bốn lỗi của bản 1: chữ đè lên hàng kín khung; chữ hiện từng ký tự dài quá nên chưa hiện hết đã tắt; ảnh ngang cắt dọc mất tên công ty (dùng nền mờ); đỉnh tiếng -0,7 dBFS vượt mức -1 vì `limit=0.89` trong `xuat-master.sh` (hạ còn 0.79 thì ra -1,6). Render thử dùng `--scale=0.5`; `0.6667` bị lỗi kích thước lẻ.

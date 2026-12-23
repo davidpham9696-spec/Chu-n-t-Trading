@@ -89,6 +89,15 @@ User nói "nhanh", "tóm tắt thôi", hoặc câu hỏi nhỏ → bỏ Bước 
 - Đọc tài liệu đã soạn trước (Claude Docs, Drive, slide) để nối tiếp, không làm trùng.
 - Làm **hai trang riêng**: trang học (gửi được) và trang chấm (giữ riêng). Đáp án, tiêu chí chấm **không bao giờ** nằm trong trang học, vì ai mở trang cũng xem được mã nguồn. Repo này công khai: không commit trang chấm.
 - Người ngoài tổ chức Claude không lưu được bài lên trang. Cho họ làm trên máy, bấm chép bài nộp gửi Zalo; người dạy dán vào trang chấm (có `db`, chỉ chủ đọc).
-- Kiểm tra cùng một bộ câu hai lần (trước và sau khi học), không báo đúng sai cho học viên ở lần nào.
-- Luôn có phần kiểm tra trực tiếp: làm một việc tại chỗ và giải thích bài của mình, vì bài tập có thể do AI làm hộ.
-- Mẫu đã làm: `hoc-tap/2026-12-23-ai-media-marketing.html`.
+- Hỏi hoặc suy ra **trình độ thật** trước. Người đã có nghề thì không dạy lại nghề, vào thẳng phần tối ưu bằng AI.
+- Bài tập là **sản phẩm**: clip, file skill, ảnh chụp màn hình. Không làm bộ câu trắc nghiệm.
+- Cuối khóa cho làm một việc tại chỗ để biết học viên làm được thật.
+
+## Hình là chính (anh Đạt chốt 23/12/2026)
+
+- Bài về media, đồ họa, video: khoảng 80% hình và video, 20% chữ. Mở mỗi phần bằng hình, chữ chỉ là chú thích. Không viết đoạn dài.
+- Lấy hình từ project thật của anh trước: Drive (slide, Bộ skill Media), các artifact portfolio (`img/`, `vid/`). Không dùng hình của khách khi bản đó chưa công bố.
+- Chạy thật quy trình một lần rồi chụp từng bước, kể cả bản lỗi. Cặp trước/sau từ lỗi thật dạy tốt hơn hình vẽ.
+- Kiểu trình bày hợp: video bấm xem, thanh kéo so trước/sau, bật tắt vùng an toàn, bảng cắt có hình nhỏ, câu "Nói với Claude Code" có nút chép.
+- Đăng hình, video thành file đi kèm trang. Repo này công khai: không commit hình của khách hay của công ty khác.
+- Lời nói của anh qua micro hay bị nghe sai: "test" có thể là "text", "cọt" có thể là "quay". Đọc theo ý cả câu.
