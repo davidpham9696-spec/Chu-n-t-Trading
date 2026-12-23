@@ -83,3 +83,12 @@ User nói "nhanh", "tóm tắt thôi", hoặc câu hỏi nhỏ → bỏ Bước 
 - Thư viện có **ba nhánh**: `<section data-nhanh="dmc">` (tài liệu, kiến thức của DMC và của thầy; ghi tên DMC, không ghi Chuẩn Đạt Trading), `<section data-nhanh="media">` (edit, motion, sound design, VFX, AI video, marketing) và `<section data-nhanh="chung">` (mọi bài tự học khác). Bài mới mặc định vào nhánh **chung**, bài về media vào nhánh **media**; chỉ vào nhánh DMC khi user nói rõ là tài liệu DMC. Cập nhật số đếm trên nút tab.
 - Thêm 1 dòng vào artifact Thư viện https://claude.ai/artifact/EqWjhzc72UGy1qfFwYDDb5 (bản đang chạy là bản gốc, repo không giữ file này) (đúng nhóm chủ đề: Trading / Công cụ AI / Kinh doanh / Khác; tạo nhóm mới nếu cần), gồm tên bài, ngày, 1 dòng mô tả, link artifact, và `data-k` là từ khóa tiếng Việt không/có dấu.
 - Nhiều phiên cùng sửa thư viện: đọc artifact ngay trước khi sửa, sửa trên bản mới nhất, đăng lại bằng tham số `url`, rồi nhắc user link mục lục.
+
+## Khi bài học dành cho nhân viên hoặc người khác (có kiểm tra)
+
+- Đọc tài liệu đã soạn trước (Claude Docs, Drive, slide) để nối tiếp, không làm trùng.
+- Làm **hai trang riêng**: trang học (gửi được) và trang chấm (giữ riêng). Đáp án, tiêu chí chấm **không bao giờ** nằm trong trang học, vì ai mở trang cũng xem được mã nguồn. Repo này công khai: không commit trang chấm.
+- Người ngoài tổ chức Claude không lưu được bài lên trang. Cho họ làm trên máy, bấm chép bài nộp gửi Zalo; người dạy dán vào trang chấm (có `db`, chỉ chủ đọc).
+- Kiểm tra cùng một bộ câu hai lần (trước và sau khi học), không báo đúng sai cho học viên ở lần nào.
+- Luôn có phần kiểm tra trực tiếp: làm một việc tại chỗ và giải thích bài của mình, vì bài tập có thể do AI làm hộ.
+- Mẫu đã làm: `hoc-tap/2026-12-23-ai-media-marketing.html`.
