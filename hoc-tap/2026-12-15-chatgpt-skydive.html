@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Học · ChatGPT Skydive</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Bài học tiếng Việt về ChatGPT Skydive, chế độ để ChatGPT điều khiển máy tính Windows và Mac bằng giọng nói hoặc chữ. Có sơ đồ cơ chế, cách cài trên Windows, hạn mức theo gói, rủi ro bảo mật, bài tập 60 phút và câu hỏi tự kiểm tra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&amp;family=Atkinson+Hyperlegible+Next:wght@400;600&amp;family=Atkinson+Hyperlegible+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -383,109 +384,173 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
 <main>
 
 <header>
-  <h1>Skydive: ChatGPT nhìn màn hình Mac của anh như xem video trực tiếp và bấm chuột, gõ phím thay anh ngay khi anh đang nói</h1>
-  <p><strong>Một câu:</strong> Skydive là chế độ mới trong app ChatGPT cho macOS (ra mắt 14/12/2026). Anh nói hoặc gõ việc cần làm, nó thao tác trên chính máy anh với tốc độ gần bằng người, nhanh hơn chế độ điều khiển máy tính cũ của ChatGPT khoảng 17 lần theo OpenAI.</p>
-  <p class="note">Sau trang này anh sẽ: (1) hiểu vì sao Skydive nhanh hơn hẳn các agent điều khiển máy tính trước đây, (2) biết ai dùng được và tốn bao nhiêu hạn mức, (3) biết nó khác ChatGPT agent, Codex và Claude Duet ở đâu, (4) có danh sách việc nên và không nên giao. Sản phẩm mới ra 1 ngày, một số chi tiết còn có thể đổi.</p>
+  <h1>Skydive đã có trên Windows: anh nói hoặc gõ, ChatGPT nhìn màn hình và tự bấm chuột, gõ phím trên máy anh</h1>
+  <p><strong>Một câu:</strong> Skydive ra trên Mac ngày 14/12/2026, sang Windows ngày 18/12. Gói Plus được dùng thử miễn phí tối đa 1 giờ mỗi tuần đến 2/1/2027.</p>
+  <p class="note">Cập nhật 23/12/2026. Sau trang này anh sẽ: (1) hiểu vì sao nó nhanh hơn các agent trước, (2) cài được trên Windows và biết cách dừng ngay, (3) biết việc nào nên giao, việc nào cấm, (4) có kịch bản dùng hết 60 phút thử cho đáng.</p>
 </header>
 
 <section>
-  <h2>Hình 1. Cách cũ chụp ảnh rồi chờ; Skydive xem video liên tục</h2>
+  <h2>Hình 1. Cách cũ chụp từng tấm ảnh; Skydive xem video liên tục</h2>
   <div class="grid2">
     <figure>
-      <svg class="d" viewBox="0 0 340 250" role="img" aria-label="Vòng lặp chụp ảnh của agent cũ">
+      <svg class="d" viewBox="0 0 340 235" role="img" aria-label="Vòng lặp chụp ảnh của agent cũ">
         <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-        <text x="10" y="20">Cách cũ: từng bước rời nhau</text>
-        <rect class="box" x="10" y="40" width="140" height="50" rx="5"/><text x="20" y="62">1. Chụp màn hình</text><text x="20" y="80" class="s">một tấm ảnh tĩnh</text>
-        <rect class="box" x="190" y="40" width="140" height="50" rx="5"/><text x="200" y="62">2. Suy nghĩ</text><text x="200" y="80" class="s">vài giây mỗi lần</text>
+        <text x="10" y="20">Agent cũ: từng bước rời nhau</text>
+        <rect class="box" x="10" y="40" width="140" height="50" rx="5"/><text x="20" y="62">1. Chụp màn hình</text><text x="20" y="80" class="s">một ảnh tĩnh</text>
+        <rect class="box" x="190" y="40" width="140" height="50" rx="5"/><text x="200" y="62">2. Suy nghĩ</text><text x="200" y="80" class="s">rồi mới quyết</text>
         <rect class="box" x="190" y="130" width="140" height="50" rx="5"/><text x="200" y="152">3. Bấm 1 lần</text><text x="200" y="170" class="s">rồi dừng</text>
-        <rect class="box" x="10" y="130" width="140" height="50" rx="5"/><text x="20" y="152">4. Chờ màn hình</text><text x="20" y="170" class="s">đổi xong</text>
+        <rect class="box" x="10" y="130" width="140" height="50" rx="5"/><text x="20" y="152">4. Chờ</text><text x="20" y="170" class="s">màn hình đổi xong</text>
         <path class="arr" d="M150,65 L186,65"/><path class="arr" d="M260,90 L260,126"/><path class="arr" d="M190,155 L154,155"/><path class="arr" d="M80,130 L80,94"/>
-        <text x="10" y="215" class="s">Mỗi cú bấm là một vòng. Anh phải ngồi chờ.</text>
-        <text x="10" y="235" class="n">11 phút cho một việc mẫu</text>
+        <text x="10" y="215" class="n">khoảng 11 phút một việc mẫu</text>
       </svg>
-      <figcaption>Fig. 1a — Agent cũ mù giữa hai lần chụp ảnh.</figcaption>
+      <figcaption>Fig. 1a — Mỗi cú bấm tốn một vòng, giữa hai ảnh nó không thấy gì.</figcaption>
     </figure>
     <figure>
-      <svg class="d" viewBox="0 0 340 250" role="img" aria-label="Luồng video liên tục của Skydive">
+      <svg class="d" viewBox="0 0 340 235" role="img" aria-label="Luồng liên tục của Skydive">
         <defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c4703a"/></marker></defs>
-        <text x="10" y="20">Skydive: ba dòng chảy cùng lúc</text>
-        <rect class="box" x="10" y="40" width="120" height="140" rx="5"/><text x="20" y="62">Máy Mac</text><text x="20" y="82" class="s">màn hình</text><text x="20" y="118" class="s">micro</text><text x="20" y="156" class="s">chuột, phím</text>
-        <rect class="key" x="210" y="40" width="120" height="140" rx="5"/><text x="220" y="62">Mô hình</text><text x="220" y="82" class="s">vừa nhìn</text><text x="220" y="100" class="s">vừa nghe</text><text x="220" y="118" class="s">vừa làm</text>
-        <path class="arrK" d="M130,78 L206,78"/><text x="136" y="70" class="s">video</text>
-        <path class="arrK" d="M130,114 L206,114"/><text x="136" y="106" class="s">giọng nói</text>
-        <path class="arrK" d="M210,152 L134,152"/><text x="136" y="144" class="s">bấm, gõ</text>
-        <text x="10" y="215" class="s">Không có khoảng chờ. Anh nói chen vào được.</text>
-        <text x="10" y="235" class="n">2 phút cho cùng việc mẫu</text>
+        <text x="10" y="20">Skydive: ba luồng cùng lúc</text>
+        <rect class="box" x="10" y="40" width="120" height="140" rx="5"/><text x="20" y="62">Máy của anh</text><text x="20" y="82" class="s">màn hình</text><text x="20" y="118" class="s">micro, ô chữ</text><text x="20" y="156" class="s">chuột, phím</text>
+        <rect class="key" x="210" y="40" width="120" height="140" rx="5"/><text x="220" y="62">GPT-6.1 Terra</text><text x="220" y="82" class="s">vừa nhìn</text><text x="220" y="100" class="s">vừa nghe</text><text x="220" y="118" class="s">vừa làm</text>
+        <path class="arrK" d="M130,78 L206,78"/><text x="150" y="70" class="s">video</text>
+        <path class="arrK" d="M130,114 L206,114"/><text x="146" y="106" class="s">giọng nói</text>
+        <path class="arrK" d="M210,152 L134,152"/><text x="150" y="144" class="s">bấm, gõ</text>
+        <text x="10" y="215" class="n">khoảng 2 phút cùng loại việc</text>
       </svg>
-      <figcaption>Fig. 1b — Skydive thấy màn hình đổi ngay lúc nó đang thao tác.</figcaption>
+      <figcaption>Fig. 1b — Nó thấy màn hình đổi ngay khi đang làm, và anh nói chen vào được.</figcaption>
     </figure>
   </div>
-  <p class="note">Số 11 phút và 2 phút: bộ bài kiểm tra OSWorld 2.1, theo MacStories. OpenAI nói độ chính xác "tương đương" chế độ cũ nhưng chưa công bố điểm số.</p>
+  <p class="note">11 phút và 2 phút là thời gian trung bình ở bộ bài đo OSWorld 2.1, theo MacStories. Cùng một mô hình, OpenAI công bố phản hồi nhanh hơn 17 lần ở tốc độ Default và 26 lần ở Fastest.</p>
 </section>
 
 <section>
   <h2>Giải thích theo 3 bậc</h2>
-  <p><span class="tag">Bậc 1</span> Trước đây AI dùng máy tính như người xem từng tấm ảnh chụp. Skydive dùng máy tính như người đang nhìn thẳng vào màn hình.</p>
-  <p><span class="tag">Bậc 2</span> Các agent điều khiển máy tính cũ làm theo vòng: chụp màn hình, nghĩ, bấm một cái, chờ, chụp lại. Mỗi vòng mất vài giây nên một việc 50 cú bấm mất nhiều phút. Skydive gửi <strong>video trực tiếp của cả màn hình</strong> và <strong>giọng nói của anh dưới dạng âm thanh</strong> thẳng vào mô hình, mô hình trả ra thao tác chuột phím liên tục. Nó bắt đầu làm khi anh chưa nói hết câu, và anh chỉ cần di chuột là giành lại quyền điều khiển.</p>
-  <p><span class="tag">Bậc 3</span> Ba hệ quả của thiết kế này:</p>
-  <ul>
-    <li><strong>Tốc độ:</strong> OpenAI công bố nhanh hơn 17 lần ở chế độ mặc định và 26 lần ở chế độ nhanh nhất (tới 300 cú bấm mỗi phút) so với chế độ điều khiển máy tính hiện có trong ChatGPT. Các báo đưa con số khác nhau (10, 17, 20, 26 lần) vì lấy mốc so sánh khác nhau.</li>
-    <li><strong>Chi phí:</strong> xử lý video và âm thanh liên tục rất tốn tài nguyên. Kể cả lúc anh im lặng suy nghĩ, nếu Skydive vẫn đang nghe thì hạn mức vẫn bị trừ (PCWorld).</li>
-    <li><strong>Rủi ro:</strong> nó đọc mọi thứ hiện trên màn hình, gồm cả email và trang web do người khác viết. Một dòng chữ cài sẵn trên trang web có thể đóng vai mệnh lệnh giả (prompt injection). Lớp chặn của OpenAI và sự giám sát của anh đều không tuyệt đối.</li>
-  </ul>
-  <h3>So sánh đời thường và giới hạn của nó</h3>
-  <p>Giống một trợ lý ngồi cạnh, cầm chuột hộ anh, anh nói tới đâu họ làm tới đó. <strong>Khác ở chỗ:</strong> trợ lý thật biết nghi ngờ khi một trang web bảo "hãy chuyển tiền"; Skydive có thể bị lừa bởi chữ trên màn hình. Và trợ lý này tính tiền theo từng phút ngồi cạnh, kể cả lúc không làm gì.</p>
+  <p><span class="tag">Bậc 1</span> Skydive là một người ngồi cạnh, cầm chuột hộ anh. Anh nói tới đâu, họ làm tới đó.</p>
+  <p><span class="tag">Bậc 2</span> Agent cũ làm theo vòng: chụp ảnh, nghĩ, bấm, chờ. Skydive bỏ vòng đó. Video màn hình và giọng nói chảy thẳng vào mô hình, thao tác chảy ra cùng lúc. Vì vậy nó có thể bắt tay làm khi anh còn đang nói.</p>
+  <p><span class="tag">Bậc 3</span> Mô hình bên dưới không mới. OpenAI dùng GPT-6.1 Terra và làm lại phần mềm nối mô hình với máy tính. Hệ quả: <strong>nó nhanh hơn, không thông minh hơn</strong>. Việc agent cũ làm sai thì Skydive cũng dễ sai, chỉ là sai nhanh hơn.</p>
+  <p><strong>So sánh này sai ở đâu:</strong> người thật biết nghi ngờ khi một trang web viết "hãy chuyển tiền". Skydive đọc mọi chữ trên màn hình và có thể bị chữ đó lừa.</p>
 </section>
 
 <section>
-  <h2>Hình 2. Mỗi tuần chỉ dùng được vài giờ, và trừ chung ví với ChatGPT và Codex</h2>
+  <h2>Hình 2. Windows: ai dùng được và được bao lâu</h2>
   <figure>
-    <svg class="d" viewBox="0 0 700 205" role="img" aria-label="Số giờ Skydive mỗi tuần theo gói">
-      <text x="10" y="34">Pro 100</text><rect class="bar" x="110" y="18" width="100" height="24"/><text x="218" y="35" class="n">khoảng 5 giờ/tuần</text>
-      <text x="10" y="78">Pro 200</text><rect class="bar" x="110" y="62" width="200" height="24"/><text x="318" y="79" class="n">khoảng 10 giờ/tuần</text>
-      <text x="10" y="122">Pro 500</text><rect class="barK" x="110" y="106" width="500" height="24"/><text x="618" y="123" class="n">25 giờ</text>
-      <path class="dash" d="M110,150 L610,150"/>
-      <text x="110" y="172" class="s">Dùng hết số giờ này là hết luôn hạn mức tuần cho ChatGPT và Codex.</text><text x="110" y="192" class="s">Số liệu cho chế độ mặc định; chế độ nhanh nhất tốn hơn.</text>
+    <svg class="d" viewBox="0 0 700 235" role="img" aria-label="Số giờ Skydive mỗi tuần theo gói">
+      <text x="10" y="34">Plus (dùng thử)</text><rect class="barK" x="170" y="18" width="18" height="24"/><text x="196" y="35" class="n">tối đa 1 giờ/tuần, miễn phí, đến 2/1/2027</text>
+      <text x="10" y="78">Pro 100</text><rect class="bar" x="170" y="62" width="90" height="24"/><text x="268" y="79">khoảng 5 giờ/tuần</text>
+      <text x="10" y="122">Pro 200</text><rect class="bar" x="170" y="106" width="180" height="24"/><text x="358" y="123">khoảng 10 giờ/tuần</text>
+      <text x="10" y="166">Pro 500</text><rect class="bar" x="170" y="150" width="450" height="24"/><text x="628" y="167">25 giờ</text>
+      <text x="10" y="202" class="s">Số giờ của gói Pro tính khi dồn hết hạn mức tuần cho Skydive, tốc độ Default. ChatGPT Work và Codex trừ chung hạn mức này.</text>
+      <text x="10" y="222" class="s">Free và Go không có. Business Standard cũng được thử 1 giờ; Business Premium khoảng 5 giờ.</text>
     </svg>
-    <figcaption>Fig. 2 — 5 giờ Skydive đốt sạch hạn mức cả tuần của gói Pro 100 (nguồn: PCWorld).</figcaption>
+    <figcaption>Fig. 2 — Nó tính giờ cả lúc chỉ nghe. Anh im lặng suy nghĩ mà chưa bấm Stop thì đồng hồ vẫn chạy.</figcaption>
   </figure>
+  <p><strong>Ví dụ có số:</strong> Pro 100 giá 100 USD/tháng, tối đa 5 giờ/tuần, tức khoảng 21,7 giờ/tháng. Mỗi giờ khoảng <strong>4,6 USD (gần 120.000 đồng)</strong>, và tháng đó anh không còn hạn mức cho Codex. Hết hạn mức thì trừ 50 credit mỗi phút ở Default, 500 ở Fastest (Fastest chỉ có ở Pro 500).</p>
+</section>
+
+<section>
+  <h2>Cài trên Windows</h2>
+  <ol>
+    <li><strong>Kiểm tra máy:</strong> Windows 10 bản 2004 trở lên hoặc Windows 11. Phải là app ChatGPT mới, không phải "ChatGPT Classic".</li>
+    <li><strong>Cập nhật app</strong>, rồi bấm Skydive ở cuối thanh bên, cạnh ảnh hồ sơ.</li>
+    <li><strong>Cho phép</strong> xem màn hình khi được hỏi. Micro là tuỳ chọn, gõ chữ vẫn dùng được.</li>
+    <li><strong>Mở lại nhanh</strong> bằng <code>Ctrl + Shift + Space</code>. Đổi phím ở Settings → Integrations → Skydive.</li>
+    <li><strong>Tập dừng trước khi tập dùng:</strong> bấm Stop, hoặc nhấn <code>Esc</code> hai lần liên tiếp khi con trỏ nằm ngoài ô chữ của Skydive. Di chuột cũng giành lại quyền.</li>
+  </ol>
   <div class="scroll">
   <table class="t">
-    <tr><th>Điều kiện</th><th>Hiện tại (15/12/2026)</th></tr>
-    <tr><td>Máy</td><td>Chỉ macOS, qua app ChatGPT cho máy tính. Windows: OpenAI nói "sắp có", chưa có ngày.</td></tr>
-    <tr><td>Gói</td><td>Pro và Business Premium (ghế 100 USD). Plus: Bloomberg nói sẽ có sau, chưa xác nhận.</td></tr>
-    <tr><td>Khu vực</td><td>Pro: mọi nơi trừ Khu vực Kinh tế châu Âu, Anh, Thuỵ Sĩ. Việt Nam không nằm trong vùng loại trừ.</td></tr>
-    <tr><td>Quyền phải cấp</td><td>Screen Recording (để nhìn màn hình) và Accessibility (để bấm, gõ). Micro là tuỳ chọn.</td></tr>
+    <tr><th>Lỗi hay gặp trên Windows</th><th>Cách xử lý được chia sẻ</th></tr>
+    <tr><td>"Skydive did not receive UIAccess"</td><td>UAC (hộp hỏi quyền của Windows) đang bị tắt hoặc hạ thấp. Đưa UAC về mức mặc định rồi khởi động lại.</td></tr>
+    <tr><td>"Couldn't open Skydive / Unexpected Skydive process"</td><td>Có người sửa được bằng cách chuyển app ChatGPT về ổ C. Trên GitHub vẫn còn báo lỗi chưa đóng.</td></tr>
+  </table>
+  </div>
+  <p class="note">Hai cách sửa này đến từ blog và cộng đồng, chưa phải hướng dẫn chính thức. Việc hỗ trợ tiếng Việt và nhiều màn hình tôi chưa tìm được nguồn, anh thử trực tiếp.</p>
+</section>
+
+<section>
+  <h2>Hình 3. Nó chỉ chắc chắn dừng lại hỏi ở vài việc, phần còn lại anh phải tự canh</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 720 250" role="img" aria-label="Việc Skydive dừng hỏi và việc không chắc dừng hỏi">
+      <rect class="box" x="10" y="20" width="220" height="215" rx="6"/>
+      <text x="22" y="46">Có dừng lại hỏi</text>
+      <text x="22" y="74" class="s">Gửi tin nhắn</text>
+      <text x="22" y="96" class="s">Xoá file vĩnh viễn</text>
+      <text x="22" y="140" class="s">Đây là hai ví dụ OpenAI</text>
+      <text x="22" y="158" class="s">nêu ra, theo các bài phân tích.</text>
+      <rect class="fill" x="250" y="20" width="220" height="215" rx="6"/>
+      <text x="262" y="46">Không chắc có hỏi</text>
+      <text x="262" y="74" class="s">Mua hàng, thanh toán</text>
+      <text x="262" y="96" class="s">Gửi biểu mẫu</text>
+      <text x="262" y="118" class="s">Bấm nút trong tài khoản</text>
+      <text x="262" y="136" class="s">đang đăng nhập sẵn</text>
+      <text x="262" y="170" class="s">Phóng viên Axios đã nhờ nó</text>
+      <text x="262" y="188" class="s">chuyển 50 USD giữa hai</text>
+      <text x="262" y="206" class="s">tài khoản ngân hàng: làm được.</text>
+      <rect class="key" x="490" y="20" width="220" height="215" rx="6"/>
+      <text x="502" y="46">Anh phải tự chặn</text>
+      <text x="502" y="74" class="s">MT5, TradingView có nối sàn</text>
+      <text x="502" y="96" class="s">Ngân hàng, ví, sàn</text>
+      <text x="502" y="118" class="s">Trình quản lý mật khẩu</text>
+      <text x="502" y="140" class="s">Email, chat của khách</text>
+      <text x="502" y="174" class="n">Đóng hẳn, đừng chỉ thu nhỏ</text>
+      <text x="502" y="196" class="s">Không có nút cấm nó nhìn</text>
+      <text x="502" y="214" class="s">một app cụ thể.</text>
+    </svg>
+    <figcaption>Fig. 3 — Skydive hành động bằng chính các tài khoản anh đang đăng nhập, nên ngân hàng hay sàn không phân biệt được anh với nó.</figcaption>
+  </figure>
+  <p><strong>Prompt injection</strong> là việc người khác giấu câu lệnh trong trang web, email hay tài liệu để AI đọc rồi làm theo. Theo các bài tóm tắt tài liệu an toàn của OpenAI, 18 người thử tấn công khoảng 400 giờ. Sau khi vá, 6 trong 24 lỗi thử lại vẫn tái hiện được. Bản tài liệu đó cũng chưa có bài đo riêng cho lệnh ẩn đi qua luồng video.</p>
+  <p><strong>Quyền riêng tư:</strong> OpenAI nói không lưu video màn hình, ảnh hay âm thanh, và không dùng để huấn luyện. Khi hệ thống an toàn báo động, họ có thể giữ lời nói đã chép ra chữ, bản tóm tắt màn hình và nhật ký thao tác.</p>
+</section>
+
+<section>
+  <h2>Người dùng thật thấy gì</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th>Làm tốt</th><th>Làm kém</th></tr>
+    <tr><td>Tìm nút, tìm cài đặt trong phần mềm nhiều menu</td><td>Việc cần gu thẩm mỹ: vẽ lại chân dung kém xa người làm</td></tr>
+    <tr><td>Photoshop: tách nền, thêm cảnh, hoà màu; dọn lớp</td><td>Kéo số liệu có cấu trúc: không nhanh hơn chạy một đoạn script</td></tr>
+    <tr><td>DaVinci Resolve: dọn, chỉnh thông số bằng lời</td><td>Nói chen khi nó đang làm: chậm hẳn lại</td></tr>
+    <tr><td>Bảng tính: định dạng, thêm cột, công thức, biểu đồ</td><td>Đôi khi mở nhầm bản app cũ thay vì cửa sổ đang chạy</td></tr>
+  </table>
+  </div>
+  <p class="note">Các nhận xét này đến từ vài bài dùng thử tuần đầu, phần lớn trên Mac. Chưa có bài đo độc lập cho bản Windows.</p>
+</section>
+
+<section>
+  <h2>Skydive, Codex hay Claude</h2>
+  <div class="scroll">
+  <table class="t">
+    <tr><th>Việc của anh</th><th>Nên dùng</th><th>Vì sao</th></tr>
+    <tr><td>Thao tác ngắn trong app không có API, muốn nhìn tận mắt</td><td><strong>Skydive</strong></td><td>Nhanh, sửa hướng được ngay bằng lời</td></tr>
+    <tr><td>Xử lý hàng loạt file, bảng số, dựng trang</td><td><strong>Claude Code</strong> hoặc Codex</td><td>Viết script chính xác hơn và chạy lại được</td></tr>
+    <tr><td>Việc lặp lại mỗi sáng</td><td><strong>Claude Duet</strong></td><td>Chạy nền, không chiếm chuột của anh</td></tr>
+    <tr><td>Đặt lệnh, chuyển tiền</td><td><strong>Anh tự làm</strong></td><td>Một cú bấm nhầm là tiền thật</td></tr>
   </table>
   </div>
 </section>
 
 <section>
-  <h2>Skydive đứng ở đâu so với các agent anh đã học</h2>
-  <div class="scroll">
-  <table class="t">
-    <tr><th></th><th>Skydive</th><th>ChatGPT agent / Codex computer use</th><th>Claude Duet</th></tr>
-    <tr><td>Chạy ở đâu</td><td>Trên chính máy Mac của anh, dùng chung con trỏ</td><td>Máy ảo riêng, hoặc cửa sổ nền có con trỏ riêng</td><td>Máy ảo riêng trên đám mây</td></tr>
-    <tr><td>Anh ở đâu</td><td>Ngồi xem và chỉ đạo bằng lời</td><td>Giao việc rồi quay lại kiểm tra</td><td>Vắng mặt; nó nhắn anh khi xong</td></tr>
-    <tr><td>Tốc độ</td><td>Gần bằng người</td><td>Chậm, từng bước</td><td>Chậm, chạy nền</td></tr>
-    <tr><td>Hợp với</td><td>Việc ngắn, cần nhìn tận mắt, học phần mềm</td><td>Việc dài, giao hẳn</td><td>Việc lặp lại hằng ngày</td></tr>
-  </table>
-  </div>
-  <p>Quy tắc chọn: <strong>việc anh muốn xem thì Skydive, việc anh muốn giao hẳn thì agent chạy nền.</strong></p>
-</section>
-
-<section>
-  <h2>Ví dụ có số: một việc 60 cú bấm</h2>
-  <p>Giả sử anh cần đổi tên và xếp 20 file video vào 3 thư mục, khoảng 60 thao tác.</p>
-  <div class="scroll">
-  <table class="t">
-    <tr><th>Cách làm</th><th>Thời gian ước tính</th><th>Cách tính</th></tr>
-    <tr><td>Agent cũ</td><td>khoảng 5 phút</td><td>60 thao tác × 5 giây mỗi vòng chụp, nghĩ, bấm</td></tr>
-    <tr><td>Skydive mặc định</td><td>khoảng 20 đến 30 giây</td><td>chia cho 17 theo số OpenAI công bố, cộng thời gian nói</td></tr>
-    <tr><td>Anh tự làm</td><td>khoảng 3 đến 4 phút</td><td>3 đến 4 giây mỗi thao tác</td></tr>
-  </table>
-  </div>
-  <p class="note">Đây là phép tính minh hoạ của tôi từ tỉ lệ OpenAI công bố, không phải kết quả đo thật. Con số 5 giây mỗi vòng là giả định.</p>
+  <h2>Hình 4. Dùng 60 phút thử cho đáng</h2>
+  <figure>
+    <svg class="d" viewBox="0 0 700 150" role="img" aria-label="Kế hoạch 60 phút dùng thử">
+      <rect class="barK" x="10" y="30" width="57" height="34"/><text x="22" y="52" style="fill:#fff">5'</text>
+      <rect class="bar" x="69" y="30" width="169" height="34"/><text x="80" y="52">15' tìm nút</text>
+      <rect class="bar" x="240" y="30" width="226" height="34"/><text x="251" y="52">20' việc edit thật</text>
+      <rect class="bar" x="468" y="30" width="169" height="34"/><text x="479" y="52">15' bảng tính</text>
+      <rect class="barK" x="639" y="30" width="55" height="34"/><text x="651" y="52" style="fill:#fff">5'</text>
+      <text x="10" y="86" class="s">Tập dừng</text><text x="69" y="86" class="s">Trong phần mềm anh</text><text x="69" y="102" class="s">đang học</text>
+      <text x="240" y="86" class="s">Dọn timeline, đổi tên lớp,</text><text x="240" y="102" class="s">trên bản sao dự án</text>
+      <text x="468" y="86" class="s">Lịch content tuần,</text><text x="468" y="102" class="s">trên file nháp</text>
+      <text x="639" y="86" class="s">Ghi lại</text>
+      <text x="10" y="136" class="s">Bấm Stop giữa các phần. Viết sẵn câu lệnh ra giấy trước khi bật để không tốn giờ suy nghĩ.</text>
+    </svg>
+    <figcaption>Fig. 4 — Mục tiêu là đo xem nó có tiết kiệm giờ thật cho việc của anh hay không, trước khi nghĩ tới gói Pro.</figcaption>
+  </figure>
+  <p><strong>Câu lệnh mẫu:</strong></p>
+  <ul>
+    <li>"Chỉ cho tôi chỗ chỉnh X trong phần mềm này. Chỉ trỏ vào, đừng bấm."</li>
+    <li>"Đổi tên các lớp theo mẫu 01_ten, 02_ten. Làm 3 lớp đầu rồi dừng chờ tôi duyệt."</li>
+    <li>"Chỉ làm trong cửa sổ này. Không mở trình duyệt, không gửi gì."</li>
+  </ul>
+  <p><strong>Tiêu chí quyết định (ý kiến của tôi):</strong> ghi thời gian tự làm và thời gian Skydive làm, tính cả lúc sửa. Nếu nó không tiết kiệm được ít nhất 1 giờ mỗi tuần, chưa nên nâng Pro vì Skydive.</p>
 </section>
 
 <section>
@@ -493,69 +558,40 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
   <div class="scroll">
   <table class="t">
     <tr><th>Lầm tưởng</th><th>Sự thật</th></tr>
-    <tr><td>Skydive là mô hình AI mới thông minh hơn.</td><td>Nó là một chế độ làm việc mới. Cái mới là cách nhìn (video liên tục) và tốc độ, không phải độ chính xác.</td></tr>
-    <tr><td>Nhanh 26 lần nghĩa là giỏi hơn 26 lần.</td><td>Tỉ lệ hoàn thành việc được nói là tương đương chế độ cũ. Một bài dùng thử ghi nhận nó mở nhầm phiên bản cũ của app thay vì cửa sổ đang chạy.</td></tr>
-    <tr><td>OpenAI ghi lại toàn bộ màn hình của tôi.</td><td>OpenAI nói không lưu ảnh, video màn hình hay âm thanh micro và không dùng để huấn luyện. Nếu bộ kiểm tra an toàn báo động, họ có thể giữ bản ghi lời nói, tóm tắt chữ về màn hình và nhật ký thao tác.</td></tr>
-    <tr><td>Cứ bật sẵn cho tiện.</td><td>Lúc nó chỉ nghe, hạn mức vẫn bị trừ. Xong việc thì tắt.</td></tr>
+    <tr><td>Skydive chỉ có trên Mac.</td><td>Có trên Windows từ 18/12/2026.</td></tr>
+    <tr><td>Nhanh hơn 17 lần là giỏi hơn 17 lần.</td><td>Cùng mô hình, độ chính xác OpenAI gọi là tương đương.</td></tr>
+    <tr><td>Nó luôn hỏi trước khi làm việc nguy hiểm.</td><td>Chỉ chắc với gửi tin và xoá vĩnh viễn. Thanh toán thì chưa rõ.</td></tr>
+    <tr><td>Bật sẵn cho tiện, không dùng thì không mất gì.</td><td>Lúc nghe vẫn tính giờ.</td></tr>
   </table>
   </div>
 </section>
 
 <section>
-  <h2>Áp dụng cho anh (ý kiến của tôi)</h2>
-  <p><strong>Trước hết kiểm tra hai điều kiện:</strong> anh có dùng Mac không, và tài khoản ChatGPT của anh là Pro hay Business Premium không. Thiếu một trong hai thì hiện chưa dùng được; chờ bản Windows hoặc gói Plus.</p>
-  <div class="grid2">
-    <div>
-      <h3>Nên thử</h3>
-      <ul>
-        <li>Học phần mềm mới: Skydive vẽ chú thích đè lên màn hình để chỉ từng nút (ví dụ CapCut, Photoshop, trang quản trị WordPress).</li>
-        <li>Việc lặp nhàm chán: đổi tên, xếp file video, điền bảng tính.</li>
-        <li>Dựng nháp: bố trí trang Flatsome theo lời anh tả, anh sửa lại sau.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Không nên giao</h3>
-      <ul>
-        <li>Bất kỳ thao tác nào trên nền tảng giao dịch, ví, ngân hàng. Một cú bấm nhầm ở tốc độ 300 lần mỗi phút là lệnh thật.</li>
-        <li>Đọc hộp thư hay trang web lạ khi đang mở sẵn các tài khoản quan trọng.</li>
-        <li>Việc dài nhiều giờ. Hạn mức tuần sẽ cạn, kéo theo Codex.</li>
-      </ul>
-    </div>
-  </div>
-  <p>Cách thử an toàn: đóng hết app tài chính và trình quản lý mật khẩu, giao một việc 5 phút, đặt tay sẵn trên chuột, rồi xem thanh hạn mức bị trừ bao nhiêu.</p>
-  <h3>Cách bật</h3>
-  <ol>
-    <li>Cập nhật app ChatGPT trên Mac.</li>
-    <li>Bấm biểu tượng mới ở góc dưới bên trái, cạnh ảnh hồ sơ.</li>
-    <li>Cấp quyền Screen Recording và Accessibility khi macOS hỏi.</li>
-    <li>Nói hoặc gõ việc cần làm. Di chuột để giành lại quyền bất cứ lúc nào.</li>
-  </ol>
-</section>
-
-<section>
   <h2>Tự kiểm tra</h2>
-  <details><summary>1. Vì sao Skydive nhanh hơn agent cũ?</summary><p>Nó xem video màn hình liên tục và thao tác cùng lúc, bỏ vòng lặp chụp ảnh, nghĩ, bấm, chờ.</p></details>
-  <details><summary>2. Nhanh hơn có nghĩa là chính xác hơn không?</summary><p>Không. OpenAI nói độ chính xác tương đương chế độ cũ và chưa công bố điểm số.</p></details>
-  <details><summary>3. Gói Pro 100 dùng Skydive được bao lâu mỗi tuần?</summary><p>Khoảng 5 giờ ở chế độ mặc định, và lúc đó hết luôn hạn mức ChatGPT và Codex của tuần.</p></details>
-  <details><summary>4. Rủi ro riêng của việc AI đọc màn hình là gì?</summary><p>Chữ do người khác viết trên email hay trang web có thể đóng vai mệnh lệnh giả, khiến nó làm việc anh không yêu cầu.</p></details>
-  <details><summary>5. Khi nào chọn Skydive, khi nào chọn agent chạy nền?</summary><p>Việc ngắn, muốn nhìn tận mắt thì Skydive. Việc dài, muốn giao hẳn thì agent chạy nền như Codex hay Claude Duet.</p></details>
+  <details><summary>1. Vì sao Skydive nhanh hơn dù dùng cùng mô hình?</summary><p>Nó bỏ vòng chụp ảnh, nghĩ, bấm, chờ. Video, giọng nói và thao tác chảy cùng lúc.</p></details>
+  <details><summary>2. Muốn dừng ngay trên Windows thì làm gì?</summary><p>Bấm Stop, hoặc nhấn Esc hai lần khi con trỏ nằm ngoài ô chữ của Skydive.</p></details>
+  <details><summary>3. Vì sao phải đóng hẳn MT5 và ngân hàng?</summary><p>Skydive dùng chính tài khoản đang đăng nhập, không có nút cấm nó nhìn từng app, và chưa rõ nó có hỏi trước khi thanh toán hay không.</p></details>
+  <details><summary>4. Báo lỗi UIAccess thì kiểm tra gì trước?</summary><p>Mức UAC của Windows. Đưa về mặc định rồi khởi động lại.</p></details>
+  <details><summary>5. Khi nào Claude Code hợp hơn Skydive?</summary><p>Khi việc làm được bằng script: xử lý hàng loạt file, bảng số, dựng trang. Chính xác hơn và chạy lại được.</p></details>
 </section>
 
 <section>
   <h2>Nguồn tham khảo</h2>
   <ul>
-    <li><a href="https://openai.com/index/meet-skydive/">OpenAI — Meet Skydive (bài công bố chính thức)</a></li>
-    <li><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac">OpenAI Help Center — Using Skydive on your Mac (quyền, quyền riêng tư)</a></li>
-    <li><a href="https://x.com/OpenAI/status/2132557293476823050">OpenAI trên X — thông báo ra mắt và đối tượng được dùng</a></li>
-    <li><a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/">TechCrunch — tốc độ 17 lần, 300 cú bấm mỗi phút</a></li>
-    <li><a href="https://www.bloomberg.com/news/articles/2026-12-14/openai-s-skydive-will-let-users-control-computers-by-voice-at-human-speed">Bloomberg — điều khiển máy tính bằng giọng nói ở tốc độ con người</a></li>
-    <li><a href="https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again/">MacStories — OSWorld 2.1: 11 phút so với 2 phút</a></li>
-    <li><a href="https://www.pcworld.com/article/3313128/chatgpts-new-skydive-voice-controls-chew-through-a-weeks-usage-in-hours.html">PCWorld — số giờ mỗi tuần theo gói, tốn hạn mức cả khi im lặng</a></li>
-    <li><a href="https://www.axios.com/2026/12/15/openai-skydive-review-future-computing">Axios — dùng thử ngày đầu</a></li>
-    <li><a href="https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime">VentureBeat — agent nghe nhìn liên tục</a></li>
-    <li><a href="https://www.ctco.blog/posts/openai-skydive-whos-on-the-ripcord/">CTCO — bình luận về prompt injection và giám sát</a></li>
+    <li><a href="https://openai.com/index/meet-skydive/">OpenAI — Meet Skydive (bài công bố, có ghi chú bản Windows)</a></li>
+    <li><a href="https://learn.chatgpt.com/docs/features/skydive">ChatGPT Docs — Skydive (yêu cầu Windows, cách dừng, cài đặt)</a></li>
+    <li><a href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive">OpenAI — phụ lục an toàn GPT-6.1 Terra cho Skydive</a></li>
+    <li><a href="https://tech.yahoo.com/ai/chatgpt/articles/chatgpt-skydive-lands-windows-chatgpt-235829319.html">Yahoo Tech — Skydive lên Windows, Plus dùng thử</a></li>
+    <li><a href="https://www.tomsguide.com/ai/chatgpt/openais-skydive-lets-chatgpt-control-your-windows-pc-heres-why-im-not-ready-to-trust-it">Tom's Guide — vì sao chưa vội tin trên Windows</a></li>
+    <li><a href="https://contextbolt.com/blog/chatgpt-skydive-windows/">ContextBolt — cài đặt trên Windows</a></li>
+    <li><a href="https://youmind.com/blog/fix-chatgpt-skydive-mac-permissions-and-shortcut-conflict">YouMind — sửa lỗi UIAccess</a> · <a href="https://github.com/openai/codex/issues/69331">GitHub openai/codex #69331</a></li>
+    <li><a href="https://limitdigest.com/guides/skydive-usage-limits/">Limit Digest — số giờ và credit theo gói</a> · <a href="https://www.pcworld.com/article/3313128/chatgpts-new-skydive-voice-controls-chew-through-a-weeks-usage-in-hours.html">PCWorld</a></li>
+    <li><a href="https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again/">MacStories — OSWorld 2.1, dùng thử</a></li>
+    <li><a href="https://www.androidauthority.com/chatgpt-skydive-hands-on-how-to-use-3748612/">Android Authority</a> · <a href="https://max-productive.ai/blog/chatgpt-skydive-review/">Max Productive</a> — bài dùng thử</li>
+    <li><a href="https://hol.org/blog/openai-skydive-security-analysis">HOL — Skydive hành động bằng tài khoản của anh</a></li>
+    <li><a href="https://dev.to/axrisi/openai-skydive-on-macos-26x-speed-27hwk-quotas-and-terra-red-team-numbers-5fj4">DEV — tóm tắt số liệu thử tấn công</a></li>
   </ul>
-  <p class="note">Tôi không mở trực tiếp được các trang này trong phiên; nội dung lấy qua kết quả tìm kiếm. Chưa kiểm chứng: việc Skydive tự dừng hỏi trước khi gửi tin hoặc xoá file, thời hạn lưu 30 ngày khi bị gắn cờ, tên mô hình chạy bên dưới. Anh xem bài chính thức của OpenAI trước khi quyết định nâng gói.</p>
+  <p class="note">Tôi chưa mở trực tiếp được các trang này trong phiên; nội dung lấy qua kết quả tìm kiếm. Các nguồn còn lệch nhau về cách nhấn Esc (một hay hai lần) và số giờ từng gói. Anh xem lại trang của OpenAI trước khi nâng gói.</p>
 </section>
 
 </main>
